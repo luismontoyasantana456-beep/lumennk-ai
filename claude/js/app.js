@@ -2,6 +2,8 @@ import { h, md, setMd, toast, wait, date, mdStream, confirmar, art, calm, confet
 import { logo, shrimp } from './logo.js';
 import { scene, SECTION, SUBJECTS } from './art.js';
 import * as app from './backend.js';
+import * as cuenta from './plan.js';
+import { plan } from './plan.js';
 
 const root = document.getElementById('app');
 const state = { user: null, aiReady: true, saved: true, subjects: [] };
@@ -10,9 +12,9 @@ let main, side, renderId = 0;
 
 const ICON = {
   tutor: 'M4 5h16v11H9l-5 4z', investigacion: 'M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM15 15l5 5', examenes: 'M6 3h12v18H6zM9 9l1.5 1.5L13 8M9 15l1.5 1.5L13 14M15 10h1M15 16h1',
-  documentos: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', progreso: 'M5 20v-6h3v6zM11 20V9h3v11zM17 20V4h3v16z',
+  documentos: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', enviar: 'M21 3L10 14M21 3l-7 18-4-7-7-4z', progreso: 'M5 20v-6h3v6zM11 20V9h3v11zM17 20V4h3v16z',
 };
-const icon = (k) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); for (const [a, v] of Object.entries({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'aria-hidden': 'true' })) s.setAttribute(a, v); const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', ICON[k]); s.append(p); return s; };
+const icon = (k) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); for (const [a, v] of Object.entries({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'aria-hidden': 'true' })) s.setAttribute(a, v); const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', ICON[k]); s.append(p); return s; };
 const NAV = [['tutor', 'Tutor'], ['investigacion', 'Investigación'], ['examenes', 'Exámenes'], ['documentos', 'Documentos'], ['progreso', 'Progreso']];
 const go = (hash, params = {}) => { pending = params; if (location.hash === hash) render(); else location.hash = hash; };
 const setHash = (hash) => { try { history.replaceState(null, '', hash); } catch { /* el marco no lo permite: la dirección se queda igual */ } };
@@ -20,7 +22,7 @@ const link = (path, params) => ({ href: `#${path}`, onclick: (e) => { e.preventD
 /** Encabezado de sección con su ilustración. */
 const hero = (kind, title, lead) => h('header', { className: 'hero' }, h('div', {}, h('h1', {}, title), h('p', { className: 'lead' }, lead)), art(SECTION[kind]()));
 const fail = (e) => toast(e.message, true);
-const errorBox = (e) => h('div', { className: 'error', role: 'alert' }, e.message);
+const errorBox = (e) => h('div', { className: 'error', role: 'alert' }, e.message, e.code === 'plan' && [' ', h('a', { href: '#pro' }, 'Ver el plan Pro')]);
 const subjectSelect = (value, props = {}) => h('select', { name: 'subject_id', ...props }, h('option', { value: '' }, 'Sin materia'), state.subjects.map((s) => h('option', { value: s.id, selected: s.id === value }, s.name)));
 const subjectName = (id) => state.subjects.find((s) => s.id === id)?.name;
 const remove = (what, fn, after) => async () => { if (!await confirmar(`¿Eliminar ${what}? No se puede deshacer.`, 'Eliminar')) return; try { await fn(); toast('Eliminado'); after(); } catch (e) { fail(e); } };
@@ -33,6 +35,50 @@ const submit = (fn, busyText) => async (ev) => {
   try { await fn(form(f), f); } catch (e) { f.append(errorBox(e)); } finally { b.disabled = false; b.textContent = label; }
 };
 
+/* ---------- plan ---------- */
+const clock = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function planBox() { const el = h('a', { className: 'plan', href: '#pro' }); paintPlan(el); return el; }
+function paintPlan(el) {
+  if (cuenta.isPro()) { if (el.dataset.is !== 'pro') { el.dataset.is = 'pro'; el.className = 'plan'; el.replaceChildren(h('div', { className: 'fila' }, h('b', {}, 'Pro'), h('span', { className: 'rot' }, `hasta el ${date(plan.until)}`))); } return; }
+  if (el.dataset.is !== 'gratis') { el.dataset.is = 'gratis'; el.replaceChildren(h('div', { className: 'fila' }, h('span', { className: 'rot' }, 'Prueba gratis'), h('b', { className: 'num' })), h('div', { className: 'via' }, h('i')), h('span', { className: 'mas' }, 'Pasar a Pro')); }
+  const ms = cuenta.left(); el.querySelector('.num').textContent = ms ? clock(ms) : 'Terminó'; el.querySelector('.via i').style.width = `${ms / cuenta.TRIAL * 100}%`; el.classList.toggle('poco', ms < 120_000);
+}
+let wasActive = false;
+setInterval(() => {
+  const el = root.querySelector('.plan'); if (el) paintPlan(el);
+  const now = cuenta.active(); if (wasActive && !now && main) toast('Terminaron tus 10 minutos gratis. Lo que hiciste quedó guardado.', true); wasActive = now;
+}, 1000);
+function proView() {
+  const pro = cuenta.isPro(), ended = !cuenta.active(), payable = plan.link || plan.transfer;
+  const receipt = plan.request ? h('div', { className: 'empty' }, h('b', {}, 'Tu pago está en revisión. '), `Recibimos el número de operación ${plan.request.reference}. Pro se activa aquí en cuanto se confirme.`)
+    : h('form', { className: 'panel grid', onsubmit: submit(async () => { await cuenta.sendReceipt(document.getElementById('operacion').value); toast('Comprobante enviado'); render(); }, 'Enviando') }, h('label', { className: 'f' }, 'Número de operación de tu pago', h('input', { id: 'operacion', maxLength: 80, required: true, autocomplete: 'off' })), h('button', { className: 'btn' }, 'Enviar comprobante'));
+  main.replaceChildren(h('div', { className: 'page' },
+    h('h1', {}, pro ? 'Ya tienes Lumennk Pro' : ended ? `${state.user.name ? `${state.user.name}, t` : 'T'}erminaron tus 10 minutos gratis` : 'Estudia sin reloj con Pro'),
+    h('p', { className: 'lead' }, pro ? `Tu plan está activo hasta el ${date(plan.until)}.` : ended ? 'Todo lo que hiciste está guardado y puedes leerlo en cada sección. Para seguir usando la IA, activa Pro.' : `Te quedan ${clock(cuenta.left())} de prueba. Puedes activar Pro cuando quieras.`),
+    h('div', { className: 'planes' },
+      h('section', { className: 'oferta' }, h('h2', {}, 'Gratis'), h('p', { className: 'precio' }, '$0'), h('p', { className: 'muted', style: 'margin:0' }, 'Una sola vez'), h('ul', {}, ['10 minutos con todas las funciones', 'Tu trabajo queda guardado', 'Puedes leerlo cuando quieras'].map((t) => h('li', {}, t)))),
+      h('section', { className: 'oferta pro' }, h('h2', {}, 'Pro'), h('p', { className: 'precio' }, `$${cuenta.PRICE} MXN`), h('p', { style: 'margin:0' }, `Por ${cuenta.MONTHS} meses. No se renueva solo.`),
+        h('ul', {}, ['Pláticas con el tutor sin límite de tiempo', 'Investigación con fuentes reales y referencias APA', 'Simulacros con calificación y repaso de errores', 'Tus PDF, Word y fotos de apuntes', 'Progreso por materia y tema'].map((t) => h('li', {}, t))),
+        !pro && plan.link.startsWith('https://') && h('a', { className: 'btn', href: plan.link, rel: 'noopener noreferrer' }, `Pagar $${cuenta.PRICE}`),
+        !pro && plan.transfer && h('p', { className: 'nota', style: 'white-space:pre-wrap' }, `Por transferencia:\n${plan.transfer}`),
+        !pro && !payable && h('p', { className: 'nota' }, plan.owner ? 'Falta tu enlace de cobro para que aparezca el botón de pago.' : 'El pago todavía no está disponible. Vuelve pronto.'),
+        h('p', { className: 'nota' }, 'Las respuestas usan tu cuenta de Claude y cuentan para sus límites de uso.'))),
+    !pro && payable && [h('h2', {}, '¿Ya pagaste?'), h('p', {}, 'Escribe el número de operación de tu comprobante para que activemos tu plan.'), receipt],
+    plan.owner && h('p', { style: 'margin-top:1.6rem' }, h('a', { className: 'ghost', href: '#administrar' }, 'Administrar cobros y cuentas'))));
+}
+async function adminView(id, q, alive) {
+  if (!plan.owner) throw new Error('Esta sección es solo para quien administra Lumennk.');
+  const rows = await cuenta.accounts(); if (!alive()) return;
+  const act = (fn, done) => async (e) => { const b = e.currentTarget; b.disabled = true; try { await fn(); toast(done); render(); } catch (x) { b.disabled = false; fail(x); } };
+  const link = h('input', { id: 'cobro-enlace', type: 'url', value: plan.link, placeholder: 'https://', maxLength: 500 }), transfer = h('textarea', { id: 'cobro-transferencia', rows: 3, maxLength: 400, value: plan.transfer, placeholder: 'Banco, titular y CLABE' });
+  main.replaceChildren(h('div', { className: 'page' }, h('a', { className: 'back', href: '#pro' }, 'Ver el plan como estudiante'), h('h1', {}, 'Cobros y cuentas'), h('p', { className: 'lead' }, `Pega el enlace de cobro de $${cuenta.PRICE} que creas en Mercado Pago u otro servicio. Cuando llegue un comprobante, revisa que el dinero esté en tu cuenta y activa Pro.`),
+    h('form', { className: 'panel pila', onsubmit: submit(async () => { await cuenta.savePayment({ link: link.value, transfer: transfer.value }); toast('Guardado'); }) }, h('label', { className: 'f' }, 'Enlace de cobro', link), h('label', { className: 'f' }, 'Datos para transferencia (opcional; los verán los estudiantes)', transfer), h('div', {}, h('button', { className: 'btn' }, 'Guardar cobro'))),
+    h('h2', {}, `Cuentas (${rows.length})`), rows.length ? h('ul', { className: 'items' }, rows.map((a) => h('li', { className: 'cuenta' }, h('div', { className: 't' }, h('b', {}, a.email), h('div', { className: 'small muted' }, `Entró el ${date(a.start)}`), a.request && h('div', {}, `Operación: ${a.request.reference}, ${date(a.request.at)}`)),
+      h('span', { className: `tag ${a.until > Date.now() ? 'good' : a.request ? 'bad' : ''}` }, a.until > Date.now() ? `Pro hasta el ${date(a.until)}` : a.request ? 'Pago por revisar' : Date.now() < a.start + cuenta.TRIAL ? 'En prueba' : 'Prueba terminada'),
+      h('button', { className: 'ghost', onclick: act(() => cuenta.grant(a), 'Pro activado') }, a.until > Date.now() ? 'Sumar 2 meses' : 'Activar Pro'), a.until > Date.now() && h('button', { className: 'link', onclick: act(() => cuenta.revoke(a), 'Pro desactivado') }, 'Quitar'))))
+      : h('p', { className: 'empty' }, 'Todavía no hay cuentas registradas.')));
+}
+
 /* ---------- marco ---------- */
 function frame() {
   side = h('div', { className: 'recent' });
@@ -41,7 +87,7 @@ function frame() {
     h('a', { className: 'brand', href: '#inicio', title: 'Volver al inicio' }, art(logo())),
     h('a', { className: 'btn nuevo', href: '#inicio' }, 'Estudiar otro tema'),
     h('nav', { className: 'nav', 'aria-label': 'Secciones' }, NAV.map(([k, t]) => h('a', { href: `#${k}`, 'data-k': k }, icon(k), t))), side,
-    h('div', { className: 'who' }, h('span', {}, state.user.name), h('a', { href: '#ajustes', 'data-k': 'ajustes' }, 'Ajustes'))), main));
+    planBox(), h('div', { className: 'who' }, h('span', {}, state.user.name), h('a', { href: '#ajustes', 'data-k': 'ajustes' }, 'Ajustes'))), main));
 }
 async function recent(section, id) {
   if (!['tutor', 'investigacion'].includes(section)) return side.replaceChildren();
@@ -60,11 +106,11 @@ async function tutorView(id, q, alive) {
   let ctl = null;
   const thread = h('div', { className: 'thread' });
   const input = h('textarea', { id: 'tutor-mensaje', rows: 1, maxLength: 20000, placeholder: chat ? 'Responde o pregunta algo más' : '¿Qué quieres entender hoy?', 'aria-label': 'Mensaje para el tutor' });
-  const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 220) + 'px'; };
+  const grow = () => { input.form?.classList.toggle('vacio', !input.value.trim()); input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 220) + 'px'; };
   const subject = subjectSelect(q.materia, { 'aria-label': 'Materia' });
   const doc = h('select', { 'aria-label': 'Documento' }, h('option', { value: '' }, 'Sin documento'), docs.map((d) => h('option', { value: d.id, selected: d.id === q.doc }, d.name)));
-  const send = h('button', { className: 'btn' }, 'Enviar');
-  const stop = h('button', { className: 'ghost', type: 'button', hidden: true, onclick: () => ctl?.abort() }, 'Detener');
+  const send = h('button', { className: 'btn enviar', 'aria-label': 'Enviar', title: 'Enviar' }, icon('enviar'));
+  const stop = h('button', { className: 'ghost detener', type: 'button', hidden: true, 'aria-label': 'Detener', title: 'Detener', onclick: () => ctl?.abort() });
   const context = h('div', { className: 'actions' }, chat ? h('span', { className: 'small muted' }, [subjectName(chat.subject_id), chat.document].filter(Boolean).join(', ')) : [state.subjects.length > 0 && subject, docs.length > 0 && doc]);
   const near = () => innerHeight + scrollY > document.documentElement.scrollHeight - 160;
 
@@ -72,8 +118,8 @@ async function tutorView(id, q, alive) {
     if (ctl) return;
     ctl = new AbortController();
     thread.querySelector('.intro')?.remove(); thread.querySelector('.error')?.remove();
-    const mine = h('div', { className: 'msg user' }, message), out = h('div', { className: 'md' }), w = wait('Pensando la explicación');
-    thread.append(mine, w, out); input.value = ''; grow(); send.hidden = true; stop.hidden = false;
+    const mine = h('div', { className: 'msg user' }, message), out = h('div', { className: 'md vivo' }), w = wait('Pensando la explicación');
+    thread.append(mine, w, out); input.value = ''; grow(); input.form.classList.add('enviando'); setTimeout(() => { input.form?.classList.remove('enviando'); if (ctl) { send.hidden = true; stop.hidden = false; } }, calm() ? 0 : 380);
     scrollTo(0, document.documentElement.scrollHeight);
     const s = mdStream(out), wasNew = !chat; let saved = null;
     try {
@@ -88,7 +134,7 @@ async function tutorView(id, q, alive) {
       if (e.code === 'refused') out.remove();
     }
     if (saved && wasNew) chat = { id: saved };
-    w.remove(); ctl = null; send.hidden = false; stop.hidden = true;
+    w.remove(); out.classList.remove('vivo'); ctl = null; send.hidden = false; stop.hidden = true;
     if (main.contains(thread) && chat) {
       if (wasNew) { setHash(`#tutor-${chat.id}`); context.replaceChildren(); input.placeholder = 'Responde o pregunta algo más'; }
       recent('tutor', chat.id).catch(() => {}); input.focus({ preventScroll: true });
@@ -103,6 +149,7 @@ async function tutorView(id, q, alive) {
   main.replaceChildren(h('div', { className: 'chat' }, thread, h('div', { className: 'composer' }, h('form', { onsubmit: (e) => { e.preventDefault(); const t = input.value.trim(); if (t) ask(t); } }, input, h('div', { className: 'bar' }, context, h('div', { className: 'actions' }, stop, send))))));
   input.addEventListener('input', grow);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); input.form.requestSubmit(); } });
+  grow();
   if (chat) scrollTo(0, document.documentElement.scrollHeight);
   if (q.auto && q.q) return ask(q.q);
   if (q.q) { input.value = q.q; grow(); }
@@ -311,9 +358,9 @@ function settingsView() {
   name.addEventListener('change', save(() => ({ name: name.value.trim() }))); level.addEventListener('change', save(() => ({ level: level.value })));
   main.replaceChildren(h('div', { className: 'page' }, hero('ajustes', 'Ajustes', 'El tutor y los simulacros se adaptan a tu nivel.'),
     h('div', { className: 'grid', style: 'max-width:560px' }, h('label', { className: 'f' }, 'Cómo te llamas (opcional)', name), h('label', { className: 'f' }, 'Nivel de estudios', level)),
-    h('h2', {}, 'Tus datos'), h('p', {}, 'Tus conversaciones, documentos, simulacros y resultados se guardan en tu espacio privado de esta página, que solo tu cuenta puede leer. No hay claves que configurar: Lumennk usa Claude con tu cuenta y cuenta para tus límites de uso.'),
+    h('h2', {}, 'Tu plan'), h('p', {}, cuenta.isPro() ? `Pro, activo hasta el ${date(plan.until)}.` : cuenta.active() ? 'Prueba gratis de 10 minutos.' : 'Tu prueba gratis terminó.', ' ', h('a', { href: '#pro' }, 'Ver plan'), plan.owner && [' ', h('a', { href: '#administrar' }, 'Administrar cobros')]), h('h2', {}, 'Tus datos'), h('p', {}, `Tu correo registrado es ${plan.email}. Lo ve quien administra Lumennk para gestionar tu plan.`), h('p', {}, 'Tus conversaciones, documentos, simulacros y resultados se guardan en tu espacio privado de esta página, que solo tu cuenta puede leer. No hay claves que configurar: Lumennk usa Claude con tu cuenta y cuenta para tus límites de uso.'),
     h('p', {}, 'Para responder, Claude recibe tus mensajes y el documento que elijas. Al investigar, las palabras de búsqueda pasan por tu conector TinyFish hacia las bases académicas; tu nombre y tus documentos no se envían ahí.'),
-    h('button', { className: 'link', style: 'color:var(--shrimp-dark)', onclick: async () => { if (!await confirmar('Se borrarán todas tus conversaciones, investigaciones, documentos, simulacros y resultados. No se puede deshacer.', 'Borrar todo')) return; try { await app.wipe(); toast('Todo quedó borrado'); setHash('#inicio'); await boot(); } catch (e) { fail(e); } } }, 'Borrar todos mis datos')));
+    h('button', { className: 'link', style: 'color:var(--bad)', onclick: async () => { if (!await confirmar('Se borrarán todas tus conversaciones, investigaciones, documentos, simulacros y resultados. Tu correo, la fecha de tu prueba y tu plan se conservan. No se puede deshacer.', 'Borrar todo')) return; try { await app.wipe(); toast('Todo quedó borrado'); setHash('#inicio'); await boot(); } catch (e) { fail(e); } } }, 'Borrar todos mis datos')));
 }
 
 /* ---------- bienvenida ---------- */
@@ -328,13 +375,15 @@ function welcomeView() {
   const askName = () => {
     const name = h('input', { id: 'bienvenida-nombre', maxLength: 60, autocomplete: 'given-name', placeholder: 'Tu nombre', required: true, value: state.user.name });
     const level = h('select', {}, [['secundaria', 'Secundaria'], ['preparatoria', 'Preparatoria o bachillerato'], ['universidad', 'Universidad']].map(([v, t]) => h('option', { value: v, selected: v === state.user.level }, t)));
-    show(h('h1', { tabIndex: -1 }, 'Hola, soy Lumennk. ¿Cómo te llamas?'), h('p', { className: 'lead' }, 'Así puedo hablarte por tu nombre y explicarte según tu nivel.'),
+    const email = h('input', { id: 'bienvenida-correo', type: 'email', maxLength: 120, autocomplete: 'email', placeholder: 'nombre@correo.com', required: true, value: plan.email });
+    show(h('h1', { tabIndex: -1 }, plan.start ? 'Tus datos' : 'Entra y estudia gratis 10 minutos'), h('p', { className: 'lead' }, plan.start ? 'Cambia tu nombre, correo o nivel.' : 'Escribe tu correo y empieza ahora mismo. El tiempo corre desde que entras, y lo que hagas queda guardado.'),
       h('form', { className: 'pila', onsubmit: submit(async () => {
         const next = { ...state.user, name: name.value.trim(), level: level.value }; if (!next.name) throw new Error('Escribe tu nombre para continuar.');
+        await cuenta.register(email.value);
         state.user = next; try { await app.saveProfile(next); } catch (e) { fail(e); }
         askTopic();
-      }) }, h('label', { className: 'f' }, 'Nombre', name), h('label', { className: 'f' }, 'Qué estudias', level), h('button', { className: 'btn grande' }, 'Continuar')));
-    name.focus({ preventScroll: true });
+      }) }, h('label', { className: 'f' }, 'Correo electrónico', email), h('label', { className: 'f' }, 'Nombre', name), h('label', { className: 'f' }, 'Qué estudias', level), h('button', { className: 'btn grande' }, plan.start ? 'Guardar' : 'Entrar gratis'), h('p', { className: 'small muted', style: 'margin:0' }, 'Quien administra Lumennk verá tu correo para gestionar tu plan. Tus conversaciones y documentos son privados.')));
+    email.focus({ preventScroll: true });
   };
   const askTopic = () => {
     const topic = h('input', { id: 'bienvenida-tema', maxLength: 200, placeholder: 'Por ejemplo: derivadas, la célula, la Revolución Mexicana' });
@@ -347,18 +396,21 @@ function welcomeView() {
         if (materia && !subject) { try { await app.addSubject({ name: materia }); await loadSubjects(); subject = state.subjects.find((s) => s.name === materia); } catch (e) { fail(e); } }
         go('#tutor', { auto: true, materia: subject?.id, q: tema ? `Hoy quiero estudiar ${tema}${materia ? ` (${materia})` : ''}. Empecemos paso a paso.` : `Hoy quiero estudiar ${materia}. Pregúntame qué tema necesito y propónme por dónde empezar.` });
       }, 'Preparando tu clase') },
-      h('div', { className: 'materias', role: 'radiogroup', 'aria-label': 'Materia' }, SUBJECTS.map((s) => option(s.name, art(s.art), s.bg)), own.map((s) => option(s.name, art(SECTION.ajustes()), '#F4EFE8'))),
-      h('label', { className: 'f' }, 'Tema', topic), h('div', { className: 'actions' }, h('button', { className: 'btn grande' }, 'Empezar a estudiar'), h('a', { className: 'ghost', ...link('tutor') }, 'Entrar sin elegir'), h('button', { type: 'button', className: 'link', onclick: askName }, 'Cambiar nombre'))));
+      h('div', { className: 'materias', role: 'radiogroup', 'aria-label': 'Materia' }, SUBJECTS.map((s) => option(s.name, art(s.art), s.bg)), own.map((s) => option(s.name, art(SECTION.ajustes()), '#F1EEFF'))),
+      h('label', { className: 'f' }, 'Tema', topic), h('div', { className: 'actions' }, h('button', { className: 'btn grande' }, 'Empezar a estudiar'), h('a', { className: 'ghost', ...link('tutor') }, 'Entrar sin elegir'), h('button', { type: 'button', className: 'link', onclick: askName }, 'Cambiar mis datos'))));
   };
   root.replaceChildren(h('div', { className: 'bienvenida' + (opened ? '' : ' estreno') }, h('div', { className: 'lado' }, art(logo('presenta')), art(scene())), panel));
   opened = true; scrollTo(0, 0);
-  state.user.name ? askTopic() : askName();
+  state.user.name && plan.start ? askTopic() : askName();
+  const side = root.querySelector('.bienvenida');
+  side.addEventListener('pointermove', (e) => { side.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(2)); side.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(2)); });
 }
 
 /* ---------- rutas ---------- */
-const VIEWS = { tutor: tutorView, investigacion: researchView, examenes: examsView, documentos: docsView, progreso: progressView, ajustes: settingsView };
+const VIEWS = { tutor: tutorView, investigacion: researchView, examenes: examsView, documentos: docsView, progreso: progressView, ajustes: settingsView, pro: proView, administrar: adminView };
 async function render() {
-  if (['', '#inicio'].includes(location.hash)) { renderId++; pending = {}; return welcomeView(); }
+  if (['', '#inicio'].includes(location.hash)) { renderId++; pending = {}; if (plan.start && !cuenta.active()) return go('#pro'); return welcomeView(); }
+  if (!plan.start) { renderId++; return welcomeView(); }
   if (!main) frame();
   const mine = ++renderId, alive = () => mine === renderId, params = pending; pending = {};
   const [name, id = null] = location.hash.slice(1).split('-'), section = Object.hasOwn(VIEWS, name) ? name : 'tutor';
@@ -376,14 +428,14 @@ function notice() {
   if (text) main.prepend(h('div', { className: 'banner', role: 'status' }, text));
 }
 async function boot() {
-  try { [state.user] = await Promise.all([app.profile(), loadSubjects()]); main = null; await render(); }
+  try { [state.user] = await Promise.all([app.profile(), loadSubjects(), cuenta.loadPlan(() => { if (cuenta.isPro()) toast('Tu plan Pro está activo'); if (main) { paintPlan(root.querySelector('.plan')); if (location.hash === '#pro') render(); } })]); main = null; await render(); }
   catch (e) { return root.replaceChildren(h('div', { className: 'page' }, errorBox(e), h('button', { className: 'btn', onclick: boot }, 'Reintentar'))); }
   app.persistent().then((v) => { state.saved = v; notice(); }); app.aiReady().then((v) => { state.aiReady = v; notice(); });
 }
 addEventListener('hashchange', () => render());
 
 // Si llega una versión nueva mientras escribes, se conserva el texto sin enviar.
-const FIELDS = ['bienvenida-nombre', 'bienvenida-tema', 'tutor-mensaje', 'pregunta', 'temas', 'materia-nueva'], hot = globalThis.claude?.hot;
+const FIELDS = ['bienvenida-nombre', 'bienvenida-tema', 'tutor-mensaje', 'bienvenida-correo', 'operacion', 'cobro-enlace', 'cobro-transferencia', 'pregunta', 'temas', 'materia-nueva'], hot = globalThis.claude?.hot;
 hot?.snapshot?.(() => ({ hash: location.hash, fields: Object.fromEntries(FIELDS.map((i) => [i, document.getElementById(i)?.value]).filter(([, v]) => v)) }));
 const start = async (d) => { if (d?.hash && !location.hash) setHash(d.hash); await boot(); for (const [i, v] of Object.entries(d?.fields ?? {})) { const el = document.getElementById(i); if (el && !el.value) { el.value = v; el.dispatchEvent(new Event('input')); } } };
 hot?.ready ? hot.ready(start) : start(hot?.data);

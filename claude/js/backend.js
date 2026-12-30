@@ -5,6 +5,7 @@ import { LEVELS, tutorSystem, summarySystem } from './prompts.js';
 import { runResearch } from './research.js';
 import { TYPES, generateExam, gradeExam, mastery, publicQuestion } from './exams.js';
 import { readFile } from './documents.js';
+import { requirePlan } from './plan.js';
 
 export const aiReady = async () => Boolean(await use('sample'));
 export const persistent = store.persistent;
@@ -43,6 +44,7 @@ export const removeChat = async (id) => { await store.del('chats', id); await st
 const size = (x) => new TextEncoder().encode(JSON.stringify(x)).length;
 
 export async function tutor({ message, chat_id, subject_id, document_id }, on, signal) {
+  requirePlan();
   const content = text(message, 20000, 'Escribe tu pregunta.');
   const user = await profile();
   const c = chat_id ? await chat(chat_id) : { id: store.newId(), subject_id: subject_id ?? null, document_id: document_id ?? null, title: content.slice(0, 60), messages: [] };
@@ -77,6 +79,7 @@ export const researches = async () => newest(await store.list('investigaciones')
 export const research = async (id) => ({ ...await need('investigaciones', id), ...await need('respuestas', id) });
 export const removeResearch = async (id) => { await store.del('investigaciones', id); await store.del('respuestas', id); };
 export async function investigate({ question, subject_id, from }, emit, signal) {
+  requirePlan();
   question = text(question, 1000, 'Escribe qué quieres investigar.');
   let out;
   try { out = await runResearch({ ai, question, from: Number(from) || null, level: (await profile()).level, fetchPages, emit, signal }); } catch (e) { if (signal.aborted) return null; throw e; }
@@ -91,6 +94,7 @@ export async function investigate({ question, subject_id, from }, emit, signal) 
 export const documents = async () => newest(await store.list('documentos'));
 export const document_ = (id) => need('documentos', id);
 export async function addDocument(file, subject_id, onStatus) {
+  requirePlan();
   const { text: t, notes } = await readFile(file, onStatus), id = store.newId();
   await store.put('textos', id, { text: t });
   await store.put('documentos', id, { name: file.name.slice(0, 150) || 'documento', size: file.size, subject_id: subject_id || null, notes, summary: null, created_at: Date.now() });
@@ -98,6 +102,7 @@ export async function addDocument(file, subject_id, onStatus) {
 }
 export const removeDocument = async (id) => { await store.del('documentos', id); await store.del('textos', id); };
 export async function summarize(id, onText, signal) {
+  requirePlan();
   const [d, t] = await Promise.all([need('documentos', id), docText(id)]);
   if (!t) throw new UserError('No encontré el texto de ese documento. Súbelo otra vez.');
   const summary = await ai.stream({ system: summarySystem((await profile()).level), messages: [{ role: 'user', content: `<documento nombre="${d.name.replace(/["<>]/g, '')}">\n${t}\n</documento>\n\nPrepara el resumen de estudio de este documento.` }] }, onText, signal);
@@ -110,6 +115,7 @@ export const exams = async () => newest(await store.list('examenes')).map((e) =>
 export async function exam(id) { const e = await need('examenes', id); return { ...e, questions: e.questions.map(publicQuestion) }; }
 export const removeExam = (id) => store.del('examenes', id);
 export async function createExam(b) {
+  requirePlan();
   const sid = b.subject_id || null, topics = String(b.topics ?? '').trim().slice(0, 1000);
   if (!sid && !b.document_id && !topics) throw new UserError('Elige una materia, escribe los temas o selecciona un documento.');
   const [user, subs, done, doc, t] = await Promise.all([profile(), subjects(), doneExams(), b.document_id ? need('documentos', b.document_id) : null, docText(b.document_id)]);
@@ -119,6 +125,7 @@ export async function createExam(b) {
   await store.put('examenes', id, { title: e.title, questions: e.questions, subject_id: sid ?? doc?.subject_id ?? null, minutes: Number(b.minutes) || null, created_at: Date.now() });
   return id;
 }
+// Calificar un simulacro ya empezado se permite aunque termine la prueba: no se pierde el trabajo.
 export async function submitExam(id, given) {
   const e = await need('examenes', id);
   if (e.submitted_at) return;

@@ -38,7 +38,7 @@ export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 /** Lluvia de confeti para celebrar un simulacro aprobado. */
 export function confetti() {
   if (calm()) return;
-  const box = h('div', { className: 'confeti', 'aria-hidden': 'true' }), colors = ['#D9381E', '#F2A73B', '#7C5CFC', '#5BC8E8', '#0F4C5C'];
+  const box = h('div', { className: 'confeti', 'aria-hidden': 'true' }), colors = ['#8A55FF', '#5FD3E8', '#4C6FFF', '#F0532A', '#C9B6FF'];
   for (let i = 0; i < 90; i++) { const b = h('i'); b.style.cssText = `left:${Math.random() * 100}%;background:${colors[i % 5]};--d:${(Math.random() * 1.1).toFixed(2)}s;--t:${(2.2 + Math.random() * 1.8).toFixed(2)}s;--x:${Math.round(Math.random() * 240 - 120)}px;--r:${Math.round(Math.random() * 1400 - 700)}deg`; box.append(b); }
   document.body.append(box); setTimeout(() => box.remove(), 5500);
 }

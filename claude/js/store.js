@@ -7,10 +7,12 @@ const timeout = (p, ms, v) => Promise.race([p, new Promise((r) => setTimeout(r, 
 const ready = (async () => {
   const [db, user] = await Promise.all([timeout(use('db'), 15000, null), timeout(use('user'), 15000, null)]);
   const id = db && user && await timeout(user.id().catch(() => null), 10000, null);
-  return id ? { db, base: `data/users/${id}` } : null;
+  return id ? { db, user, uid: id, base: `data/users/${id}` } : null;
 })();
+export const conn = () => ready;
 export const persistent = () => ready.then(Boolean);
 
+export const guard = (fn) => wrap(fn);
 const wrap = async (fn) => {
   const LATE = {}, go = async () => { const v = await timeout(fn(), 15000, LATE); if (v === LATE) throw { code: 'timeout' }; return v; };
   try { return await go(); } catch (e) {

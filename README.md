@@ -2,6 +2,8 @@
 
 Plataforma de estudio que corre en tu computadora: tutor IA, investigación con publicaciones reales, simulacros calificados, documentos y progreso.
 
+Hay tres formas de usarla: en tu computadora (esta guía), dentro de Claude (`claude/`) y en internet, con cuentas y cobro (`publica/`, guía en [PUBLICAR.md](PUBLICAR.md)).
+
 ## Abrirla
 
 1. Instala [Node.js](https://nodejs.org/es/download) (versión LTS, 22.13 o posterior).

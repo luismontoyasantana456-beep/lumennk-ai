@@ -12,19 +12,22 @@ import { MAX_BYTES, saveDocument, documentBlock, removeFile } from './documents.
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const Topic = z.object({ titulo: z.string(), materia: z.string(), tema: z.string() });
 
-export function createApp({ db, ai, config, fetchFn = fetch }) {
+/** `site` agrega lo propio de la versión pública (cuentas por correo, planes, pagos); sin él, la app es la local. */
+export function createApp({ db, ai: baseAI, config, fetchFn = fetch, site = null }) {
   const app = express();
-  const auth = createAuth(db);
+  const auth = site?.auth ?? createAuth(db);
+  const aiOf = (req) => baseAI.for?.(req.user.id) ?? baseAI;
   const uploads = path.join(config.dataDir, 'uploads');
   app.disable('x-powered-by');
+  site?.setup(app);
 
   app.use((req, res, next) => {
     res.set({
-      'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
       'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
     });
-    // Solo se atiende a esta computadora: evita que otra web alcance la app local.
-    if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host ?? '')) return res.status(403).send('Host no permitido');
+    // La app local solo atiende a esta computadora; la pública, solo a su propia dirección.
+    if (!(site ? site.hostOk(req) : /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host ?? ''))) return res.status(403).send('Host no permitido');
     if (req.method !== 'GET' && req.headers.origin && new URL(req.headers.origin === 'null' ? 'http://x' : req.headers.origin).host !== req.headers.host) return res.status(403).json({ error: 'Origen no permitido.' });
     next();
   });
@@ -36,17 +39,30 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
   };
   for (const [name, file] of Object.entries(vendor)) app.get(`/vendor/${name}`, (_q, res) => res.sendFile(path.join(ROOT, 'node_modules', file), { maxAge: '7d', ...(file.endsWith('.mjs') && { headers: { 'Content-Type': 'text/javascript' } }) }));
   app.use('/vendor/fonts', express.static(path.join(ROOT, 'node_modules/katex/dist/fonts'), { maxAge: '7d' }));
-  app.use(express.static(path.join(ROOT, 'public')));
+  if (site) site.statics(app, express); else app.use(express.static(path.join(ROOT, 'public')));
 
   const api = express.Router();
   app.use('/api', api);
   api.use((_q, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   const json = express.json({ limit: '1mb' });
+  const text = (v, max, msg) => { const s = String(v ?? '').trim(); if (!s) throw new UserError(msg); if (s.length > max) throw new UserError(`El texto supera ${max.toLocaleString('es-MX')} caracteres.`); return s; };
 
+  site?.open(api, json);
+  if (!site) {
   const status = () => ({ aiReady: Boolean(config.apiKey()), keyFromEnv: config.keyFromEnv(), model: config.model });
   api.get('/me', (req, res) => res.json({ user: auth.user(req) ?? null, ...status() }));
   api.post('/register', json, async (req, res) => { await auth.register(req.body ?? {}, res); res.json({ ok: true }); });
   api.post('/login', json, async (req, res) => { await auth.login(req.body ?? {}, res); res.json({ ok: true }); });
+
+  api.post('/settings/key', json, async (req, res) => {
+    if (!auth.user(req)) throw new UserError('Inicia sesión para continuar.', 401, 'login');
+    if (config.keyFromEnv()) throw new UserError('La clave está definida como variable de entorno. Cámbiala ahí.');
+    const key = text(req.body?.key, 300, 'Pega tu clave de IA.');
+    await baseAI.checkKey(key);
+    config.saveApiKey(key);
+    res.json(status());
+  });
+  }
 
   api.use((req, _res, next) => { req.user = auth.user(req); if (!req.user) throw new UserError('Inicia sesión para continuar.', 401, 'login'); next(); });
   api.post('/logout', (req, res) => { auth.logout(req, res); res.json({ ok: true }); });
@@ -58,8 +74,12 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
     return row;
   };
   const subjectId = (v, req) => v ? own('subjects', v, req).id : null;
-  const text = (v, max, msg) => { const s = String(v ?? '').trim(); if (!s) throw new UserError(msg); if (s.length > max) throw new UserError(`El texto supera ${max.toLocaleString('es-MX')} caracteres.`); return s; };
-  const needAI = () => { if (!config.apiKey()) throw new UserError('Falta conectar la IA. Agrega tu clave en Ajustes.', 409, 'api_key'); };
+  /** Antes de usar la IA: que haya clave y, en la versión pública, que el plan lo permita. */
+  const needAI = (req, res) => {
+    if (!config.apiKey()) throw new UserError(site ? 'La IA no está disponible en este momento. Inténtalo más tarde.' : 'Falta conectar la IA. Agrega tu clave en Ajustes.', 409, 'api_key');
+    site?.gate(req, res);
+  };
+  site?.member(api, json);
   const touchTopic = (uid, sid, name) => {
     name = name?.trim().slice(0, 80); if (!name) return;
     const t = db.get('SELECT id FROM topics WHERE user_id=? AND subject_id IS ? AND name=?', uid, sid, name);
@@ -79,26 +99,26 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
     };
     const ping = setInterval(() => { if (res.headersSent && !res.destroyed) res.write(': ping\n\n'); }, 15000);
     try { await fn(req, emit, ctl.signal); }
-    catch (err) { if (!ctl.signal.aborted) { if (!(err instanceof UserError)) console.error('[ia]', err.name, err.status ?? '', err.message); const e = explain(err); emit('error', { message: e.message, code: e.code }); } }
+    catch (err) { if (!ctl.signal.aborted) { if (!(err instanceof UserError)) console.error('[ia]', err.name, err.status ?? '', err.message); const e = explain(err, site); emit('error', { message: e.message, code: e.code }); } }
     finally { clearInterval(ping); res.end(); }
   };
 
   // ---------- ajustes ----------
-  api.post('/settings/key', json, async (req, res) => {
-    if (config.keyFromEnv()) throw new UserError('La clave está definida como variable de entorno. Cámbiala ahí.');
-    const key = text(req.body?.key, 300, 'Pega tu clave de IA.');
-    await ai.checkKey(key);
-    config.saveApiKey(key);
-    res.json(status());
-  });
   api.patch('/me', json, (req, res) => {
     const level = req.body?.level;
     if (!Object.hasOwn(LEVELS, level ?? '')) throw new UserError('Nivel no válido.');
     db.run('UPDATE users SET level=? WHERE id=?', level, req.user.id);
     res.json({ ok: true });
   });
+  /** Borra lo estudiado y conserva la cuenta. */
+  api.delete('/study', async (req, res) => {
+    for (const d of db.all('SELECT file FROM documents WHERE user_id=?', req.user.id)) await removeFile(uploads, d.file);
+    for (const t of ['chats', 'researches', 'exams', 'documents', 'topics', 'subjects']) db.run(`DELETE FROM ${t} WHERE user_id=?`, req.user.id);
+    res.json({ ok: true });
+  });
   api.delete('/me', json, async (req, res) => {
-    if (req.body?.confirm !== req.user.username) throw new UserError('Escribe tu usuario para confirmar.');
+    if (String(req.body?.confirm ?? '').trim().toLowerCase() !== req.user.username.toLowerCase()) throw new UserError('Escribe tu usuario para confirmar.');
+    site?.leaving(req.user);
     for (const d of db.all('SELECT file FROM documents WHERE user_id=?', req.user.id)) await removeFile(uploads, d.file);
     auth.logout(req, res);
     db.run('DELETE FROM users WHERE id=?', req.user.id);
@@ -127,7 +147,7 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
 
   const busy = new Set();
   api.post('/tutor', json, live(async (req, emit, signal) => {
-    needAI();
+    needAI(req, req.res);
     const b = req.body ?? {};
     const content = text(b.message, 20000, 'Escribe tu pregunta.');
     let chat = b.chat_id ? own('chats', b.chat_id, req) : null;
@@ -148,12 +168,12 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
       emit('chat', { id: chat.id });
       const subject = chat.subject_id && db.get('SELECT name FROM subjects WHERE id=?', chat.subject_id)?.name;
       const weak = mastery(doneExams(req.user.id)).filter((t) => t.reforzar && t.subject_id === chat.subject_id).slice(0, 6).map((t) => t.tema);
-      const naming = isNew ? ai.json({
+      const naming = isNew ? aiOf(req).json({
         effort: 'low', maxTokens: 4000,
         system: 'Clasifica el mensaje de un estudiante. "titulo": título de la conversación, máximo 6 palabras. "materia": asignatura escolar. "tema": tema concreto, de 2 a 5 palabras; cadena vacía si es un saludo o no trata de un tema de estudio. Responde en español.',
         messages: [{ role: 'user', content: `${doc ? `Documento: ${doc.name}\n` : ''}${content.slice(0, 2000)}` }],
       }, Topic).catch(() => null) : null;
-      reply = await ai.stream({ system: tutorSystem({ name: req.user.name, level: req.user.level, subject, weak, hasDoc: Boolean(doc) }), messages }, (t) => { shown += t; emit('delta', { text: t }); }, signal);
+      reply = await aiOf(req).stream({ system: tutorSystem({ name: req.user.name, level: req.user.level, subject, weak, hasDoc: Boolean(doc) }), messages }, (t) => { shown += t; emit('delta', { text: t }); }, signal);
       const info = await naming;
       if (info?.titulo) { db.run('UPDATE chats SET title=? WHERE id=?', info.titulo.slice(0, 80), chat.id); emit('title', { id: chat.id, title: info.titulo.slice(0, 80) }); }
       if (info?.tema) touchTopic(req.user.id, chat.subject_id, info.tema);
@@ -175,12 +195,12 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
   api.get('/research/:id', (req, res) => { const r = own('researches', req.params.id, req); res.json({ ...r, sources: JSON.parse(r.sources) }); });
   api.delete('/research/:id', (req, res) => { db.run('DELETE FROM researches WHERE id=?', own('researches', req.params.id, req).id); res.json({ ok: true }); });
   api.post('/research', json, live(async (req, emit, signal) => {
-    needAI();
+    needAI(req, req.res);
     const question = text(req.body?.question, 1000, 'Escribe qué quieres investigar.');
     const sid = subjectId(req.body?.subject_id, req);
     const from = Number(req.body?.from) || null;
     if (from && (from < 1900 || from > new Date().getFullYear())) throw new UserError('El año no es válido.');
-    const out = await runResearch({ ai, question, from, level: req.user.level, fetchFn, emit, signal });
+    const out = await runResearch({ ai: aiOf(req), question, from, level: req.user.level, fetchFn, emit, signal });
     if (!out) return;
     const { lastInsertRowid: id } = db.run('INSERT INTO researches(user_id,subject_id,question,answer,sources,created_at) VALUES(?,?,?,?,?,?)', req.user.id, sid, question, out.answer, JSON.stringify(out.sources), Date.now());
     emit('done', { id, question, ...out });
@@ -194,15 +214,16 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
     let name; try { name = decodeURIComponent(req.query.name ?? ''); } catch { name = String(req.query.name); }
     name = path.basename(name.replace(/[\x00-\x1f\\]/g, '')).slice(0, 150) || 'documento';
     const sid = subjectId(req.query.subject_id, req);
+    site?.upload(req);
     const f = await saveDocument(uploads, req.body, name);
     res.json({ id: db.run('INSERT INTO documents(user_id,subject_id,name,mime,size,file,created_at) VALUES(?,?,?,?,?,?,?)', req.user.id, sid, name, f.mime, f.size, f.file, Date.now()).lastInsertRowid });
   });
   api.delete('/documents/:id', async (req, res) => { const d = own('documents', req.params.id, req); db.run('DELETE FROM documents WHERE id=?', d.id); await removeFile(uploads, d.file); res.json({ ok: true }); });
   api.post('/documents/:id/summary', live(async (req, emit, signal) => {
-    needAI();
+    needAI(req, req.res);
     const d = own('documents', req.params.id, req);
     emit('step', { text: 'Leyendo el documento' });
-    const summary = await ai.stream({ system: summarySystem(req.user.level), messages: [{ role: 'user', content: [await documentBlock(uploads, d), { type: 'text', text: 'Prepara el resumen de estudio de este documento.' }] }] }, (t) => emit('delta', { text: t }), signal);
+    const summary = await aiOf(req).stream({ system: summarySystem(req.user.level), messages: [{ role: 'user', content: [await documentBlock(uploads, d), { type: 'text', text: 'Prepara el resumen de estudio de este documento.' }] }] }, (t) => emit('delta', { text: t }), signal);
     if (signal.aborted) return;
     db.run('UPDATE documents SET summary=? WHERE id=?', summary, d.id);
     emit('done', { summary });
@@ -216,7 +237,7 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
   });
   api.delete('/exams/:id', (req, res) => { db.run('DELETE FROM exams WHERE id=?', own('exams', req.params.id, req).id); res.json({ ok: true }); });
   api.post('/exams', json, async (req, res) => {
-    needAI();
+    needAI(req, req.res);
     const b = req.body ?? {};
     const sid = subjectId(b.subject_id, req);
     const doc = b.document_id ? own('documents', b.document_id, req) : null;
@@ -227,7 +248,7 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
     const minutes = Number(b.minutes) > 0 ? Math.min(180, Math.round(Number(b.minutes))) : null;
     const subject = sid && db.get('SELECT name FROM subjects WHERE id=?', sid).name;
     const knownTopics = mastery(doneExams(req.user.id)).filter((t) => t.subject_id === sid).map((t) => t.tema).slice(0, 30);
-    const e = await generateExam(ai, { subject, topics, count, type, level: req.user.level, knownTopics, docBlock: doc && await documentBlock(uploads, doc) });
+    const e = await generateExam(aiOf(req), { subject, topics, count, type, level: req.user.level, knownTopics, docBlock: doc && await documentBlock(uploads, doc) });
     res.json({ id: db.run('INSERT INTO exams(user_id,subject_id,title,questions,minutes,created_at) VALUES(?,?,?,?,?,?)', req.user.id, sid ?? doc?.subject_id ?? null, e.title, JSON.stringify(e.questions), minutes, Date.now()).lastInsertRowid });
   });
   const grading = new Set();
@@ -240,7 +261,7 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
     const answers = questions.map((q, i) => q.tipo === 'abierta' ? (typeof given[i] === 'string' ? given[i].slice(0, 5000) : null) : (Number.isInteger(given[i]) && q.opciones[given[i]] !== undefined ? given[i] : null));
     grading.add(e.id);
     try {
-      const r = await gradeExam(ai, questions, answers, req.user.level);
+      const r = await gradeExam(aiOf(req), questions, answers, req.user.level);
       db.run('UPDATE exams SET answers=?,result=?,score=?,submitted_at=? WHERE id=?', JSON.stringify(answers), JSON.stringify(r), r.score, Date.now(), e.id);
       for (const t of r.topics) touchTopic(req.user.id, e.subject_id, t.tema);
       res.json({ ok: true });
@@ -261,7 +282,7 @@ export function createApp({ db, ai, config, fetchFn = fetch }) {
 
   api.use((_q, res) => res.status(404).json({ error: 'No existe esa ruta.' }));
   app.use((err, _req, res, _next) => {
-    const e = explain(err);
+    const e = explain(err, site);
     if (e.status >= 500 && !(err instanceof UserError)) console.error('[error]', err.name, err.message);
     if (res.headersSent) return res.end();
     res.status(e.status).json({ error: e.message, code: e.code });

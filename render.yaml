@@ -1,0 +1,25 @@
+# Publica Lumennk en Render. Guía paso a paso: PUBLICAR.md
+services:
+  - type: web
+    name: lumennk
+    runtime: node
+    region: virginia
+    plan: 0.5c-512mb
+    buildCommand: npm ci --omit=dev
+    startCommand: node --disable-warning=ExperimentalWarning publica/index.js
+    healthCheckPath: /salud
+    maxShutdownDelaySeconds: 60
+    autoDeployTrigger: "off"
+    disk:
+      name: datos
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: LUMENNK_DATA, value: /var/data }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: LUMENNK_ADMIN_CORREO, sync: false }
+      - { key: LUMENNK_ADMIN_CLAVE, sync: false }
+      - { key: LUMENNK_RESPONSABLE, sync: false }
+      - { key: LUMENNK_CONTACTO, sync: false }

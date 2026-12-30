@@ -36,9 +36,12 @@ const submit = (fn, busyText) => async (ev) => {
 };
 
 /* ---------- plan ---------- */
+// La versión pública (publica/web/js/plan.js) aporta sus propias pantallas de acceso, pago y administración en `cuenta.web`.
+const web = cuenta.web, ctx = () => ({ main, state, submit, render, boot, go, setHash, clock, fail, link });
 const clock = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function planBox() { const el = h('a', { className: 'plan', href: '#pro' }); paintPlan(el); return el; }
 function paintPlan(el) {
+  if (plan.admin) { el.href = '#administrar'; el.replaceChildren(h('div', { className: 'fila' }, h('b', {}, 'Administrar'))); return; }
   if (cuenta.isPro()) { if (el.dataset.is !== 'pro') { el.dataset.is = 'pro'; el.className = 'plan'; el.replaceChildren(h('div', { className: 'fila' }, h('b', {}, 'Pro'), h('span', { className: 'rot' }, `hasta el ${date(plan.until)}`))); } return; }
   if (el.dataset.is !== 'gratis') { el.dataset.is = 'gratis'; el.replaceChildren(h('div', { className: 'fila' }, h('span', { className: 'rot' }, 'Prueba gratis'), h('b', { className: 'num' })), h('div', { className: 'via' }, h('i')), h('span', { className: 'mas' }, 'Pasar a Pro')); }
   const ms = cuenta.left(); el.querySelector('.num').textContent = ms ? clock(ms) : 'Terminó'; el.querySelector('.via i').style.width = `${ms / cuenta.TRIAL * 100}%`; el.classList.toggle('poco', ms < 120_000);
@@ -49,6 +52,7 @@ setInterval(() => {
   const now = cuenta.active(); if (wasActive && !now && main) toast('Terminaron tus 10 minutos gratis. Lo que hiciste quedó guardado.', true); wasActive = now;
 }, 1000);
 function proView() {
+  if (web) return web.pro(ctx());
   const pro = cuenta.isPro(), ended = !cuenta.active(), payable = plan.link || plan.transfer;
   const receipt = plan.request ? h('div', { className: 'empty' }, h('b', {}, 'Tu pago está en revisión. '), `Recibimos el número de operación ${plan.request.reference}. Pro se activa aquí en cuanto se confirme.`)
     : h('form', { className: 'panel grid', onsubmit: submit(async () => { await cuenta.sendReceipt(document.getElementById('operacion').value); toast('Comprobante enviado'); render(); }, 'Enviando') }, h('label', { className: 'f' }, 'Número de operación de tu pago', h('input', { id: 'operacion', maxLength: 80, required: true, autocomplete: 'off' })), h('button', { className: 'btn' }, 'Enviar comprobante'));
@@ -67,6 +71,7 @@ function proView() {
     plan.owner && h('p', { style: 'margin-top:1.6rem' }, h('a', { className: 'ghost', href: '#administrar' }, 'Administrar cobros y cuentas'))));
 }
 async function adminView(id, q, alive) {
+  if (web) return web.admin(ctx(), alive);
   if (!plan.owner) throw new Error('Esta sección es solo para quien administra Lumennk.');
   const rows = await cuenta.accounts(); if (!alive()) return;
   const act = (fn, done) => async (e) => { const b = e.currentTarget; b.disabled = true; try { await fn(); toast(done); render(); } catch (x) { b.disabled = false; fail(x); } };
@@ -212,7 +217,7 @@ async function researchView(id, q, alive) {
     state.subjects.length > 0 && h('label', { className: 'f' }, 'Materia', subjectSelect()),
     h('label', { className: 'f' }, 'Publicado desde', h('select', { name: 'from' }, h('option', { value: '' }, 'Cualquier año'), [3, 5, 10, 20].map((n) => h('option', { value: year - n }, `${year - n}`)))),
     h('div', { className: 'actions' }, h('button', { className: 'btn' }, 'Investigar'), stop));
-  main.replaceChildren(h('div', { className: 'page' }, hero('investigacion', 'Investiga con publicaciones reales', 'Busca en OpenAlex, Crossref, Europe PMC y DOAJ a través de tu conector TinyFish. Cada afirmación lleva a la publicación que la respalda, y si no hay evidencia suficiente te lo dice.'), f, out));
+  main.replaceChildren(h('div', { className: 'page' }, hero('investigacion', 'Investiga con publicaciones reales', 'Busca en OpenAlex, Crossref, Europe PMC y DOAJ' + (web ? '' : ' a través de tu conector TinyFish') + '. Cada afirmación lleva a la publicación que la respalda, y si no hay evidencia suficiente te lo dice.'), f, out));
 }
 
 /* ---------- exámenes ---------- */
@@ -310,7 +315,7 @@ async function docsView(id, q, alive) {
     status.replaceChildren(...errors); if (last && drop.isConnected && !errors.length) files.length === 1 ? go(`#documentos-${last}`) : render();
   };
   const drop = h('label', { className: 'drop', ondragover: (e) => { e.preventDefault(); drop.classList.add('over'); }, ondragleave: () => drop.classList.remove('over'), ondrop: (e) => { e.preventDefault(); drop.classList.remove('over'); upload([...e.dataTransfer.files]); } },
-    h('strong', {}, 'Elige archivos o arrástralos aquí'), h('span', { className: 'small muted' }, 'PDF, Word, texto o fotos de tus apuntes. Hasta 40 MB. Se guarda el texto, no el archivo.'), h('input', { type: 'file', className: 'sr', multiple: true, accept: '.pdf,.docx,.txt,.md,.csv,.jpg,.jpeg,.png,.webp', onchange: (e) => upload([...e.target.files]) }));
+    h('strong', {}, 'Elige archivos o arrástralos aquí'), h('span', { className: 'small muted' }, web ? 'PDF, Word, texto o fotos de tus apuntes. Hasta 20 MB cada uno.' : 'PDF, Word, texto o fotos de tus apuntes. Hasta 40 MB. Se guarda el texto, no el archivo.'), h('input', { type: 'file', className: 'sr', multiple: true, accept: '.pdf,.docx,.txt,.md,.csv,.jpg,.jpeg,.png,.webp', onchange: (e) => upload([...e.target.files]) }));
   main.replaceChildren(h('div', { className: 'page' }, hero('documentos', 'Estudia con tus propios apuntes', 'Sube tus materiales para resumirlos, hacer preguntas sobre ellos o convertirlos en un simulacro.'),
     state.subjects.length > 0 && h('label', { className: 'f', style: 'max-width:300px;margin-bottom:1rem' }, 'Guardar en la materia', sel), drop, status, h('h2', {}, 'Tus documentos'),
     docs.length ? h('ul', { className: 'items' }, docs.map((d) => h('li', {}, h('div', { className: 't' }, h('a', { href: `#documentos-${d.id}` }, d.name), h('div', { className: 'small muted' }, [subjectName(d.subject_id), kb(d.size), date(d.created_at), d.summary && 'con resumen'].filter(Boolean).join(', '))), h('button', { className: 'x', 'aria-label': `Eliminar ${d.name}`, onclick: remove('este documento', () => app.removeDocument(d.id), render) }, '×')))) : h('p', { className: 'empty' }, 'Aún no hay documentos. El primero que subas aparecerá aquí.')));
@@ -358,8 +363,8 @@ function settingsView() {
   name.addEventListener('change', save(() => ({ name: name.value.trim() }))); level.addEventListener('change', save(() => ({ level: level.value })));
   main.replaceChildren(h('div', { className: 'page' }, hero('ajustes', 'Ajustes', 'El tutor y los simulacros se adaptan a tu nivel.'),
     h('div', { className: 'grid', style: 'max-width:560px' }, h('label', { className: 'f' }, 'Cómo te llamas (opcional)', name), h('label', { className: 'f' }, 'Nivel de estudios', level)),
-    h('h2', {}, 'Tu plan'), h('p', {}, cuenta.isPro() ? `Pro, activo hasta el ${date(plan.until)}.` : cuenta.active() ? 'Prueba gratis de 10 minutos.' : 'Tu prueba gratis terminó.', ' ', h('a', { href: '#pro' }, 'Ver plan'), plan.owner && [' ', h('a', { href: '#administrar' }, 'Administrar cobros')]), h('h2', {}, 'Tus datos'), h('p', {}, `Tu correo registrado es ${plan.email}. Lo ve quien administra Lumennk para gestionar tu plan.`), h('p', {}, 'Tus conversaciones, documentos, simulacros y resultados se guardan en tu espacio privado de esta página, que solo tu cuenta puede leer. No hay claves que configurar: Lumennk usa Claude con tu cuenta y cuenta para tus límites de uso.'),
-    h('p', {}, 'Para responder, Claude recibe tus mensajes y el documento que elijas. Al investigar, las palabras de búsqueda pasan por tu conector TinyFish hacia las bases académicas; tu nombre y tus documentos no se envían ahí.'),
+    web ? web.settings(ctx()) : [h('h2', {}, 'Tu plan'), h('p', {}, cuenta.isPro() ? `Pro, activo hasta el ${date(plan.until)}.` : cuenta.active() ? 'Prueba gratis de 10 minutos.' : 'Tu prueba gratis terminó.', ' ', h('a', { href: '#pro' }, 'Ver plan'), plan.owner && [' ', h('a', { href: '#administrar' }, 'Administrar cobros')]), h('h2', {}, 'Tus datos'), h('p', {}, `Tu correo registrado es ${plan.email}. Lo ve quien administra Lumennk para gestionar tu plan.`), h('p', {}, 'Tus conversaciones, documentos, simulacros y resultados se guardan en tu espacio privado de esta página, que solo tu cuenta puede leer. No hay claves que configurar: Lumennk usa Claude con tu cuenta y cuenta para tus límites de uso.'),
+    h('p', {}, 'Para responder, Claude recibe tus mensajes y el documento que elijas. Al investigar, las palabras de búsqueda pasan por tu conector TinyFish hacia las bases académicas; tu nombre y tus documentos no se envían ahí.')],
     h('button', { className: 'link', style: 'color:var(--bad)', onclick: async () => { if (!await confirmar('Se borrarán todas tus conversaciones, investigaciones, documentos, simulacros y resultados. Tu correo, la fecha de tu prueba y tu plan se conservan. No se puede deshacer.', 'Borrar todo')) return; try { await app.wipe(); toast('Todo quedó borrado'); setHash('#inicio'); await boot(); } catch (e) { fail(e); } } }, 'Borrar todos mis datos')));
 }
 
@@ -373,10 +378,11 @@ function welcomeView() {
   const panel = h('div', { className: 'panel-b' });
   const show = (...kids) => { panel.replaceChildren(h('div', { className: 'paso' }, kids)); panel.querySelector('h1').focus({ preventScroll: true }); };
   const askName = () => {
+    if (web && !plan.start) return web.entry(ctx(), show, askTopic);
     const name = h('input', { id: 'bienvenida-nombre', maxLength: 60, autocomplete: 'given-name', placeholder: 'Tu nombre', required: true, value: state.user.name });
     const level = h('select', {}, [['secundaria', 'Secundaria'], ['preparatoria', 'Preparatoria o bachillerato'], ['universidad', 'Universidad']].map(([v, t]) => h('option', { value: v, selected: v === state.user.level }, t)));
-    const email = h('input', { id: 'bienvenida-correo', type: 'email', maxLength: 120, autocomplete: 'email', placeholder: 'nombre@correo.com', required: true, value: plan.email });
-    show(h('h1', { tabIndex: -1 }, plan.start ? 'Tus datos' : 'Entra y estudia gratis 10 minutos'), h('p', { className: 'lead' }, plan.start ? 'Cambia tu nombre, correo o nivel.' : 'Escribe tu correo y empieza ahora mismo. El tiempo corre desde que entras, y lo que hagas queda guardado.'),
+    const email = h('input', { id: 'bienvenida-correo', type: 'email', maxLength: 120, autocomplete: 'email', placeholder: 'nombre@correo.com', required: true, value: plan.email, disabled: Boolean(web) });
+    show(h('h1', { tabIndex: -1 }, plan.start ? 'Tus datos' : 'Entra y estudia gratis 10 minutos'), h('p', { className: 'lead' }, plan.start ? web ? 'Cambia tu nombre o tu nivel.' : 'Cambia tu nombre, correo o nivel.' : 'Escribe tu correo y empieza ahora mismo. El tiempo corre desde que entras, y lo que hagas queda guardado.'),
       h('form', { className: 'pila', onsubmit: submit(async () => {
         const next = { ...state.user, name: name.value.trim(), level: level.value }; if (!next.name) throw new Error('Escribe tu nombre para continuar.');
         await cuenta.register(email.value);
@@ -407,8 +413,9 @@ function welcomeView() {
 }
 
 /* ---------- rutas ---------- */
-const VIEWS = { tutor: tutorView, investigacion: researchView, examenes: examsView, documentos: docsView, progreso: progressView, ajustes: settingsView, pro: proView, administrar: adminView };
+const VIEWS = { tutor: tutorView, investigacion: researchView, examenes: examsView, documentos: docsView, progreso: progressView, ajustes: settingsView, pro: proView, ...web?.views, administrar: adminView };
 async function render() {
+  if (web?.open(ctx(), root)) { renderId++; main = null; return; }
   if (['', '#inicio'].includes(location.hash)) { renderId++; pending = {}; if (plan.start && !cuenta.active()) return go('#pro'); return welcomeView(); }
   if (!plan.start) { renderId++; return welcomeView(); }
   if (!main) frame();

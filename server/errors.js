@@ -4,8 +4,14 @@ export class UserError extends Error {
   constructor(message, status = 400, code) { super(message); this.status = status; this.code = code; }
 }
 
-export function explain(err) {
+/** En la versión pública, el estudiante no ve problemas de la clave o del saldo: esos los resuelve quien administra. */
+export function explain(err, site = false) {
   if (err instanceof UserError) return { status: err.status, message: err.message, code: err.code };
+  if (site && err instanceof Anthropic.APIError && ([401, 403, 404].includes(err.status) || /credit balance/i.test(err.message))) {
+    site.aiDown(err.message);
+    return { status: 503, message: 'La IA no está disponible en este momento. Inténtalo más tarde.' };
+  }
+  if (site && err instanceof Anthropic.RateLimitError) return { status: 429, message: 'Hay muchas personas estudiando ahora. Espera un minuto e inténtalo otra vez.' };
   if (err instanceof Anthropic.AuthenticationError) return { status: 502, code: 'api_key', message: 'La clave de IA no es válida o fue revocada. Cámbiala en Ajustes.' };
   if (err instanceof Anthropic.PermissionDeniedError) return { status: 502, code: 'api_key', message: 'Tu clave de IA no tiene permiso para usar este modelo.' };
   if (err instanceof Anthropic.NotFoundError) return { status: 502, message: 'El modelo de IA configurado no está disponible para tu cuenta.' };

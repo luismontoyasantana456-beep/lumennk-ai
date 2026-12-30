@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
     "abrir": "node --disable-warning=ExperimentalWarning server/index.js --open",
+    "publico": "node --disable-warning=ExperimentalWarning publica/index.js",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "dependencies": {

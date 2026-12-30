@@ -1,0 +1,5 @@
+@font-face{font-family:Poppins;font-weight:500;src:url(/vendor/poppins-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:600;src:url(/vendor/poppins-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(/vendor/atkinson-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;font-style:italic;src:url(/vendor/atkinson-400i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(/vendor/atkinson-700.woff2) format("woff2");font-display:swap}

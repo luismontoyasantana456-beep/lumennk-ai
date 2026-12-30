@@ -18,14 +18,14 @@ export async function verifyPassword(pw, stored) {
 }
 const readCookie = (req) => (req.headers.cookie ?? '').split(/;\s*/).find((c) => c.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);
 
-export function createAuth(db) {
+export function createAuth(db, { secure = false } = {}) {
   const fails = new Map();
   const DUMMY = hashPassword(crypto.randomBytes(16).toString('hex'));
   const start = (res, userId) => {
     const token = crypto.randomBytes(32).toString('base64url');
     db.run('DELETE FROM sessions WHERE expires_at < ?', Date.now());
     db.run('INSERT INTO sessions VALUES(?,?,?)', sha(token), userId, Date.now() + DAYS * 864e5);
-    res.cookie(COOKIE, token, { httpOnly: true, sameSite: 'strict', maxAge: DAYS * 864e5, path: '/' });
+    res.cookie(COOKIE, token, { httpOnly: true, secure, sameSite: 'strict', maxAge: DAYS * 864e5, path: '/' });
   };
   return {
     start,
@@ -54,7 +54,7 @@ export function createAuth(db) {
     logout(req, res) {
       const t = readCookie(req);
       if (t) db.run('DELETE FROM sessions WHERE token_hash=?', sha(t));
-      res.clearCookie(COOKIE, { path: '/' });
+      res.clearCookie(COOKIE, { path: '/', httpOnly: true, secure, sameSite: 'strict' });
     },
     user(req) {
       const t = readCookie(req);

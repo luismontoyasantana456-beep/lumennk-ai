@@ -22,6 +22,8 @@ const link = (path, params) => ({ href: `#${path}`, onclick: (e) => { e.preventD
 /** Encabezado de sección con su ilustración. */
 const hero = (kind, title, lead) => h('header', { className: 'hero' }, h('div', {}, h('h1', {}, title), h('p', { className: 'lead' }, lead)), art(SECTION[kind]()));
 const fail = (e) => toast(e.message, true);
+/** Reportar una respuesta de la IA (solo versión pública; Google Play lo exige). */
+const flag = (kind, text) => web?.flag(ctx(), kind, text) ?? '';
 const errorBox = (e) => h('div', { className: 'error', role: 'alert' }, e.message, e.code === 'plan' && [' ', h('a', { href: '#pro' }, 'Ver el plan Pro')]);
 const subjectSelect = (value, props = {}) => h('select', { name: 'subject_id', ...props }, h('option', { value: '' }, 'Sin materia'), state.subjects.map((s) => h('option', { value: s.id, selected: s.id === value }, s.name)));
 const subjectName = (id) => state.subjects.find((s) => s.id === id)?.name;
@@ -138,6 +140,7 @@ async function tutorView(id, q, alive) {
       if (!saved && !s.text) { mine.remove(); input.value = message; grow(); }
       if (e.code === 'refused') out.remove();
     }
+    if (s.text && out.isConnected) out.after(flag('tutor', () => s.text));
     if (saved && wasNew) chat = { id: saved };
     w.remove(); out.classList.remove('vivo'); ctl = null; send.hidden = false; stop.hidden = true;
     if (main.contains(thread) && chat) {
@@ -145,7 +148,7 @@ async function tutorView(id, q, alive) {
       recent('tutor', chat.id).catch(() => {}); input.focus({ preventScroll: true });
     }
   };
-  if (chat) thread.append(...chat.messages.map((m) => m.role === 'user' ? h('div', { className: 'msg user' }, m.content) : md(m.content)));
+  if (chat) thread.append(...chat.messages.map((m) => m.role === 'user' ? h('div', { className: 'msg user' }, m.content) : h('div', {}, md(m.content), flag('tutor', () => m.content))));
   else {
     const starts = [[3, 'Explícame la fotosíntesis paso a paso'], [0, 'Enséñame a resolver ecuaciones de segundo grado'], [1, 'Ponme un ejercicio de leyes de Newton y revisa mi respuesta'], [5, 'Ayúdame a armar un plan para un extraordinario en 7 días']];
     thread.append(h('div', { className: 'intro' }, h('div', { className: 'welcome' }, art(scene()), h('div', {}, h('h1', {}, `Hola${state.user.name ? `, ${state.user.name}` : ''}. ¿Qué tema se te está atorando?`), h('p', { className: 'lead', style: 'margin:0' }, 'Pregunta como te salga. Lo vemos por pasos, con un ejemplo y un ejercicio para comprobar que quedó claro.'))),
@@ -184,7 +187,7 @@ function linkCites(el, cited) {
 }
 function researchResult(r) {
   const { cited, others, queries } = r.sources;
-  return h('div', {}, linkCites(md(r.answer), cited),
+  return h('div', {}, linkCites(md(r.answer), cited), flag('investigación', () => r.answer),
     cited.length > 0 && [h('div', { className: 'actions', style: 'justify-content:space-between;margin-top:2.4rem' }, h('h2', { style: 'margin:0' }, `Fuentes citadas (${cited.length})`), h('button', { className: 'ghost', onclick: () => copy(cited.map((s) => s.apa).join('\n\n')) }, 'Copiar todas en APA')),
       h('p', { className: 'small muted' }, 'Los datos vienen directo de las bases académicas. Abre el enlace para comprobar la publicación antes de citarla.'), h('ol', { className: 'sources' }, cited.map((s, i) => sourceItem(s, i + 1)))],
     others.length > 0 && h('details', { style: 'margin-top:1.5rem' }, h('summary', {}, `Otras ${others.length} publicaciones encontradas que no se citaron`), h('ul', { className: 'sources' }, others.map((s) => sourceItem(s)))),
@@ -293,7 +296,7 @@ function examResult(e) {
       const d = r.detail[i], a = e.answers[i];
       return h('section', { className: 'q' }, h('p', { className: 'actions', style: 'margin:0 0 .5rem' }, h('strong', {}, `Pregunta ${i + 1}`), h('span', { className: `tag ${d.puntaje >= 70 ? 'good' : 'bad'}` }, d.sin_responder ? 'Sin responder' : d.puntaje === 100 ? 'Correcta' : d.puntaje === 0 ? 'Incorrecta' : `${d.puntaje} de 100`), h('span', { className: 'small muted' }, d.tema)), md(q.enunciado),
         q.tipo === 'abierta' ? !d.sin_responder && h('div', { className: 'ref', style: 'white-space:pre-wrap' }, a) : q.opciones.map((o, j) => h('div', { className: `opt done ${j === d.indice_correcto ? 'good' : j === a ? 'bad' : ''}` }, h('div', { style: 'flex:1' }, md(o)), j === d.indice_correcto ? h('span', { className: 'small' }, 'Correcta') : j === a && h('span', { className: 'small' }, 'Tu respuesta'))),
-        d.explicacion && md(d.explicacion), h('details', {}, h('summary', {}, 'Ver la solución paso a paso'), md(d.solucion)));
+        d.explicacion && md(d.explicacion), h('details', {}, h('summary', {}, 'Ver la solución paso a paso'), md(d.solucion)), flag('simulacro', () => [q.enunciado, d.explicacion, d.solucion].filter(Boolean).join('\n\n')));
     })));
 }
 const meter = (t, sid) => h('div', { className: 'meter' }, h('span', {}, t.tema, t.dominio < 70 && [' ', h('span', { className: 'tag bad' }, 'Reforzar')]),
@@ -323,10 +326,10 @@ async function docsView(id, q, alive) {
 async function docView(id, alive) {
   const d = await app.document_(id);
   if (!alive()) return;
-  const out = h('div', { style: 'margin-top:2rem' }, d.summary ? md(d.summary) : null);
+  const out = h('div', { style: 'margin-top:2rem' }, d.summary ? [md(d.summary), flag('resumen', () => d.summary)] : null);
   const b = h('button', { className: 'btn', onclick: async () => {
     b.disabled = true; const w = wait('Leyendo el documento'), t = h('div', { className: 'md' }), s = mdStream(t); out.replaceChildren(w, t);
-    try { d.summary = await app.summarize(id, (x) => { w.remove(); s.set(x); }); w.remove(); setMd(t, d.summary); b.textContent = 'Rehacer resumen'; } catch (e) { w.remove(); out.replaceChildren(errorBox(e), d.summary ? md(d.summary) : ''); } finally { b.disabled = false; }
+    try { d.summary = await app.summarize(id, (x) => { w.remove(); s.set(x); }); w.remove(); setMd(t, d.summary); t.after(flag('resumen', () => d.summary)); b.textContent = 'Rehacer resumen'; } catch (e) { w.remove(); out.replaceChildren(errorBox(e), d.summary ? md(d.summary) : ''); } finally { b.disabled = false; }
   } }, d.summary ? 'Rehacer resumen' : 'Resumir');
   main.replaceChildren(h('div', { className: 'page' }, h('a', { className: 'back', href: '#documentos' }, 'Todos los documentos'), h('h1', {}, d.name), h('p', { className: 'muted small' }, [subjectName(d.subject_id), kb(d.size), date(d.created_at)].filter(Boolean).join(', ')),
     d.notes?.map((n) => h('p', { className: 'error' }, n)), h('div', { className: 'actions' }, b, h('a', { className: 'ghost', ...link('tutor', { doc: d.id, materia: d.subject_id }) }, 'Preguntar al tutor'), h('a', { className: 'ghost', ...link('examenes', { doc: d.id, materia: d.subject_id }) }, 'Crear ejercicios')), out));

@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' }
+
+// Dirección de tu sitio, sin https:// (obligatoria): ./gradlew bundleRelease -PlumennkHost=lumennk.onrender.com
+def host = providers.gradleProperty('lumennkHost').orNull
+if (!host || !(host ==~ /[a-z0-9.-]+\.[a-z]{2,}/)) throw new GradleException('Falta la dirección del sitio: -PlumennkHost=tu-sitio.com')
+// La clave de firma nunca va en el proyecto; se pasa por variables de entorno.
+def keyFile = System.getenv('LUMENNK_FIRMA')
+
+android {
+    namespace 'com.lumennk.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.lumennk.app' // permanente: no se puede cambiar después de publicar
+        minSdk 24
+        targetSdk 36
+        versionCode((providers.gradleProperty('lumennkVersion').orNull ?: '1') as int) // sube en cada actualización
+        versionName "1.${versionCode}"
+        resValue 'string', 'url', "https://${host}/?app=android"
+        resValue 'string', 'manifiesto', "https://${host}/manifest.webmanifest"
+        resValue 'string', 'sitio', '[{\\"relation\\":[\\"delegate_permission/common.handle_all_urls\\"],\\"target\\":{\\"namespace\\":\\"web\\",\\"site\\":\\"https://' + host + '\\"}}]'
+        manifestPlaceholders = [host: host]
+    }
+    signingConfigs {
+        subida {
+            if (keyFile) { storeFile file(keyFile); storePassword System.getenv('LUMENNK_FIRMA_CLAVE'); keyAlias 'subida'; keyPassword System.getenv('LUMENNK_FIRMA_CLAVE') }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (keyFile) signingConfig signingConfigs.subida
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+    implementation 'com.google.androidbrowserhelper:billing:1.2.0'
+}

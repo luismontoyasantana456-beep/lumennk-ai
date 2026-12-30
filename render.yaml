@@ -19,6 +19,8 @@ services:
       - { key: NODE_ENV, value: production }
       - { key: LUMENNK_DATA, value: /var/data }
       - { key: ANTHROPIC_API_KEY, sync: false }
+      # Modelo económico. Para respuestas más cuidadas: claude-sonnet-5-6 (cuesta unas 20 veces más).
+      - { key: LUMENNK_MODEL, value: claude-haiku-5-5 }
       - { key: LUMENNK_ADMIN_CORREO, sync: false }
       - { key: LUMENNK_ADMIN_CLAVE, sync: false }
       - { key: LUMENNK_RESPONSABLE, sync: false }

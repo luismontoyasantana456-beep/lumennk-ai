@@ -2,7 +2,7 @@
 
 Plataforma de estudio que corre en tu computadora: tutor IA, investigación con publicaciones reales, simulacros calificados, documentos y progreso.
 
-Hay tres formas de usarla: en tu computadora (esta guía), dentro de Claude (`claude/`) y en internet, con cuentas y cobro (`publica/`, guía en [PUBLICAR.md](PUBLICAR.md)).
+Hay tres formas de usarla: en tu computadora (esta guía), dentro de Claude (`claude/`) y en internet, con cuentas y cobro (`publica/`, guía en [PUBLICAR.md](PUBLICAR.md)). La app para Google Play está en `android/` (guía en [PLAY-STORE.md](PLAY-STORE.md)).
 
 ## Abrirla
 

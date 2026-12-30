@@ -16,13 +16,14 @@ import { addMonths, validSignature } from '../publica/pagos.js';
 const SECRET = 'secreto-de-avisos', MIN = 60_000;
 const sign = (id, rid, ts = '1742505638683') => `ts=${ts},v1=${crypto.createHmac('sha256', SECRET).update(`id:${id};request-id:${rid};ts:${ts};`).digest('hex')}`;
 
-async function setup(t, env = {}) {
+async function setup(t, env = {}, gp = null) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lumpub-')), clock = { t: Date.parse('2026-12-31T12:00:00Z') };
   const probe = http.createServer().listen(0, '127.0.0.1'); await new Promise((r) => probe.once('listening', r)); const { port } = probe.address(); await new Promise((r) => probe.close(r));
   const { s, problems } = readSettings({ LUMENNK_URL: `http://127.0.0.1:${port}`, LUMENNK_ADMIN_CORREO: 'jefe@example.com', LUMENNK_ADMIN_CLAVE: 'clave-larga-de-admin', MP_ACCESS_TOKEN: 'tok', MP_WEBHOOK_SECRET: SECRET, LUMENNK_DATA: dir, ...env });
   assert.deepEqual(problems, []);
   const mp = { payments: new Map(), prefs: [], down: false };
   const fetchFn = async (u, init) => {
+    if (gp && !String(u).includes('mercadopago')) return gp(new URL(u), init);
     u = new URL(u); assert.equal(u.host, 'api.mercadopago.com'); assert.equal(init.headers.Authorization, 'Bearer tok');
     if (mp.down) throw new Error('caído');
     if (u.pathname === '/checkout/preferences') { const b = JSON.parse(init.body); mp.prefs.push(b); return Response.json({ id: 'p', init_point: 'https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=p' }); }
@@ -159,4 +160,62 @@ test('programa real con https: dirección única, cookie segura y cierre limpio'
   assert.equal((await get('POST', '/api/avisos/mercadopago?data.id=1&type=payment', json, '{}')).status, 401, 'sin clave de avisos nada entra');
   assert.equal((await get('POST', '/api/settings/key', json, '{"key":"x"}')).status, 401);
   child.kill('SIGTERM'); assert.equal(await new Promise((r) => child.once('exit', r)), 0);
+});
+
+test('Google Play: valida con Google, liga la compra a la cuenta, entrega y descuenta reembolsos', async (t) => {
+  const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }), G = { buys: new Map(), voided: [], consumed: [], failConsume: false, down: false, orders: {} };
+  const account = JSON.stringify({ client_email: 'robot@x.iam.gserviceaccount.com', private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }) });
+  const gp = async (u, init) => {
+    if (G.down) throw new Error('caído');
+    if (u.host === 'oauth2.googleapis.com') { const [h, p, sig] = init.body.get('assertion').split('.'); assert.ok(crypto.verify('RSA-SHA256', Buffer.from(`${h}.${p}`), publicKey, Buffer.from(sig, 'base64url'))); return Response.json({ access_token: 'ya29', expires_in: 3600 }); }
+    assert.equal(u.host, 'androidpublisher.googleapis.com'); assert.equal(init.headers.Authorization, 'Bearer ya29'); assert.ok(u.pathname.startsWith('/androidpublisher/v3/applications/com.lumennk.app/'));
+    if (u.pathname.endsWith('/voidedpurchases')) return Response.json({ voidedPurchases: G.voided.map((purchaseToken) => ({ purchaseToken })) });
+    const o = /orders\/(.+)$/.exec(u.pathname)?.[1]; if (o) return G.orders[o] ? Response.json({ total: G.orders[o] }) : Response.json({}, { status: 403 });
+    const c = /products\/lumennk_pro_2_meses\/tokens\/(.+):consume$/.exec(u.pathname)?.[1];
+    if (c) { if (G.failConsume) return Response.json({}, { status: 500 }); G.consumed.push(c); G.buys.get(c).productLineItem[0].productOfferDetails.consumptionState = 'CONSUMPTION_STATE_CONSUMED'; return new Response('', { status: 200 }); }
+    const b = G.buys.get(u.pathname.split('/').pop()); return b ? Response.json(b) : Response.json({}, { status: 404 });
+  };
+  const HU = Array(32).fill('AB').join(':'), x = await setup(t, { LUMENNK_PLAY_CUENTA: account, LUMENNK_PLAY_HUELLAS: HU }, gp);
+  const ana = (await x.enter('ana@example.com')).cookie, beto = (await x.enter('beto@example.com')).cookie, tag = (await x.me(ana)).plan.tag;
+  assert.doesNotMatch(tag, /ana/); assert.notEqual(tag, (await x.me(beto)).plan.tag);
+  const sell = (k, o = {}, state = 'PURCHASED') => G.buys.set(k, { orderId: `GPA.${k}`, obfuscatedExternalAccountId: tag, purchaseCompletionTime: new Date(x.clock.t).toISOString(), purchaseStateContext: { purchaseState: state }, productLineItem: [{ productId: 'lumennk_pro_2_meses', productOfferDetails: { quantity: 1, consumptionState: 'CONSUMPTION_STATE_YET_TO_BE_CONSUMED' } }], ...o });
+  const buy = (c, token) => x.call('POST', '/api/play/comprar', { token }, c), until = async (c = ana) => (await x.me(c)).plan.until, two = addMonths(x.clock.t, 2);
+
+  for (const bad of ['', 'corto', '../../orders/1', 'token-inventado']) assert.equal((await buy(ana, bad)).status, 400);
+  sell('otro-producto', { productLineItem: [{ productId: 'monedas' }] }); assert.equal((await buy(ana, 'otro-producto')).status, 400);
+  sell('token-cancelado', {}, 'CANCELLED'); await buy(ana, 'token-cancelado'); assert.equal(await until(), 0);
+  sell('token-bueno-1'); G.orders['GPA.token-bueno-1'] = { currencyCode: 'MXN', units: '199', nanos: 5e8 };
+  assert.equal((await buy(beto, 'token-bueno-1')).status, 409, 'otra cuenta no puede usar el comprobante'); assert.equal(await until(beto), 0);
+  assert.equal((await buy(null, 'token-bueno-1')).status, 401);
+  await Promise.all([buy(ana, 'token-bueno-1'), buy(ana, 'token-bueno-1')]); assert.equal(await until(), two); assert.ok(G.consumed.includes('token-bueno-1'));
+  await buy(ana, 'token-bueno-1'); assert.equal(await until(), two, 'repetido no suma');
+  assert.equal(x.db.get(`SELECT SUM(amount) t FROM payments WHERE status='approved'`).t, 199.5);
+
+  G.failConsume = true; sell('token-bueno-2', { testPurchaseContext: { fopType: 'TEST' } }); assert.equal((await buy(ana, 'token-bueno-2')).status, 200); assert.equal(await until(), addMonths(two, 2));
+  G.failConsume = false; await x.site.tick(); assert.ok(G.consumed.includes('token-bueno-2'), 'la entrega se reintenta'); assert.equal(await until(), addMonths(two, 2));
+  G.voided = ['token-bueno-2']; await x.site.tick(); assert.equal(await until(), two, 'el reembolso descuenta');
+  await buy(ana, 'token-bueno-2'); assert.equal(await until(), two, 'devuelta no revive');
+
+  sell('token-efectivo', { obfuscatedExternalAccountId: (await x.me(beto)).plan.tag }, 'PENDING'); assert.equal((await buy(beto, 'token-efectivo')).data.state, 'PENDING');
+  assert.equal((await x.me(beto)).plan.waiting, true); assert.equal(await until(beto), 0);
+  G.buys.get('token-efectivo').purchaseStateContext.purchaseState = 'PURCHASED'; await x.site.tick(); assert.equal(await until(beto), two, 'el pago en efectivo se activa solo');
+
+  await x.call('DELETE', '/api/me', { confirm: 'ana@example.com' }, ana); const nueva = (await x.enter('ana@example.com')).cookie;
+  assert.equal((await buy(nueva, 'token-bueno-1')).status, 409, 'un comprobante usado no sirve en otra cuenta');
+  G.down = true; assert.equal((await buy(beto, 'token-sin-red')).status, 502);
+
+  const links = (await x.call('GET', '/.well-known/assetlinks.json')).data[0]; assert.deepEqual(links.target, { namespace: 'android_app', package_name: 'com.lumennk.app', sha256_cert_fingerprints: [HU] });
+  assert.match((await x.call('GET', '/eliminar-cuenta')).txt, /Eliminar mi cuenta/);
+});
+
+test('reportes de respuestas y ajustes de Google Play mal escritos', async (t) => {
+  const x = await setup(t), ana = (await x.enter('ana@example.com')).cookie, r = { kind: 'tutor', reason: 'ofensivo', text: 'respuesta mala' };
+  assert.equal((await x.call('POST', '/api/reportes', r)).status, 401); assert.equal((await x.call('POST', '/api/reportes', { ...r, reason: 'x' }, ana)).status, 400);
+  assert.equal((await x.call('POST', '/api/reportes', r, ana)).status, 200);
+  assert.equal((await x.call('POST', '/api/play/comprar', { token: 'token-largo-1' }, ana)).status, 503);
+  const boss = (await x.call('POST', '/api/login', { email: 'jefe@example.com', password: 'clave-larga-de-admin' })).cookie, list = async () => (await x.call('GET', '/api/admin', null, boss)).data.reports;
+  assert.equal((await list())[0].text, 'respuesta mala'); assert.equal((await x.call('POST', '/api/admin/reportes/1', {}, ana)).status, 403);
+  await x.call('POST', '/api/admin/reportes/1', {}, boss); assert.equal((await list()).length, 0);
+  const env = { LUMENNK_URL: 'https://a.mx', LUMENNK_ADMIN_CORREO: 'a@b.mx', LUMENNK_ADMIN_CLAVE: 'clave-larga-de-admin' };
+  assert.match(readSettings({ ...env, LUMENNK_PLAY_CUENTA: '{"a":1}', LUMENNK_PLAY_HUELLAS: 'AB:CD' }).problems.join(), /CUENTA.*HUELLAS/);
 });

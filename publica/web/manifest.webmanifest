@@ -1,1 +1,1 @@
-{"name":"Lumennk AI","short_name":"Lumennk","lang":"es-MX","start_url":"/","display":"standalone","background_color":"#F6F4FF","theme_color":"#F6F4FF","icons":[{"src":"/icono-512.png","sizes":"512x512","type":"image/png"}]}
+{"name": "Lumennk AI", "short_name": "Lumennk", "lang": "es-MX", "start_url": "/", "display": "standalone", "background_color": "#F6F4FF", "theme_color": "#F6F4FF", "icons": [{"src": "/icono-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/icono-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}], "id": "/"}

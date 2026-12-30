@@ -47,7 +47,7 @@ Entra con tu cuenta y toca **Administrar**. Ahí ves cuentas, ingresos y gasto e
 
 | Variable | Qué hace | Si no la pones |
 | --- | --- | --- |
-| `LUMENNK_MODEL` | Modelo de IA. `claude-sonnet-5-6` cuesta la mitad; `claude-haiku-5-5` cuesta mucho menos y razona menos | `claude-opus-5-6` |
+| `LUMENNK_MODEL` | Modelo de IA. En Render viene puesto el económico, `claude-haiku-5-5`. `claude-sonnet-5-6` cuesta unas 20 veces más y `claude-opus-5-6` unas 40, y razonan mejor | `claude-opus-5-6` |
 | `LUMENNK_PRECIO` | Precio de Pro en pesos | 200 |
 | `LUMENNK_PRUEBAS_USD_DIA` | Gasto diario máximo de IA en pruebas gratis. Al llegar, las pruebas se pausan hasta el día siguiente; Pro sigue igual | 5 |
 | `LUMENNK_PRUEBAS_POR_RED` | Pruebas gratis por red cada 24 horas. Súbelo si una escuela comparte internet | 15 |

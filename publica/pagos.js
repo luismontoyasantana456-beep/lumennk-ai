@@ -50,6 +50,12 @@ export function createPayments({ db, s, fetchFn = fetch, now = Date.now }) {
   return {
     ready: () => Boolean(s.mpToken && s.mpSecret),
     until, record,
+    /** Pago confirmado por Google Play. Un pago devuelto no revive y uno anulado al administrar sigue anulado. */
+    put({ id, uid, status, amount, months, at }) {
+      db.run(`INSERT INTO payments(id,user_id,status,amount,months,at) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status, amount=excluded.amount, at=excluded.at
+        WHERE payments.status NOT IN ('refunded','charged_back','cancelled') AND payments.status<>excluded.status AND NOT (payments.status='approved' AND excluded.status='pending')`, id, uid, status, amount, months, at);
+    },
+    reverse: (id) => db.run(`UPDATE payments SET status='refunded' WHERE id=?`, id),
     async checkout(user) {
       const ref = crypto.randomUUID(), back = (r) => `${s.url}/?pago=${r}`;
       db.run('INSERT INTO orders VALUES(?,?,?,?,?)', ref, user.id, s.price, s.months, now());

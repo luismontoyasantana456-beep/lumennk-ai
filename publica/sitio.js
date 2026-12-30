@@ -7,7 +7,8 @@ import { createAuth, hashPassword, verifyPassword } from '../server/auth.js';
 import { UserError } from '../server/errors.js';
 import { LEVELS } from '../server/prompts.js';
 import { createPayments, validSignature } from './pagos.js';
-import { privacy, terms } from './legal.js';
+import { createPlay } from './google.js';
+import { privacy, terms, erase } from './legal.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), UI = path.join(HERE, '..', 'claude');
 const sha = (t) => crypto.createHash('sha256').update(t).digest('hex');
@@ -23,7 +24,10 @@ export async function createSite({ db, s, fetchFn, now = Date.now }) {
   // Correos de cuentas borradas y redes se guardan solo como huella, para no repetir la prueba gratis.
   const pepper = db.get(`SELECT v FROM keep WHERE k='pepper'`).v, mark = (v) => crypto.createHmac('sha256', pepper).update(v).digest('hex');
 
+  db.run(`CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, kind TEXT NOT NULL, reason TEXT NOT NULL, text TEXT NOT NULL, at INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0)`);
   const auth = createAuth(db, { secure: s.https }), pay = createPayments({ db, s, fetchFn, now });
+  // Identifica a quien compra ante Google sin darle el correo.
+  const tag = (uid) => mark(`play:${uid}`).slice(0, 40), play = createPlay({ db, s, pay, tag, fetchFn, now });
   const member = (id) => db.get('SELECT * FROM members WHERE user_id=?', id);
   const isAdmin = (u) => u.username.toLowerCase() === s.admin;
   const today = () => new Date(now()).toISOString().slice(0, 10);
@@ -46,8 +50,8 @@ export async function createSite({ db, s, fetchFn, now = Date.now }) {
     const m = member(u.id), until = pay.until(u.id), admin = isAdmin(u), left = Math.max(0, m.trial_start + s.trial - now());
     return { admin, start: m.trial_start, until, left, active: admin || until > now() || left > 0, paying: admin || until > now(), hasPass: Boolean(m.has_pass) };
   };
-  const me = (u) => ({ user: { id: String(u.id), name: u.name, level: u.level, email: u.username }, plan: { ...plan(u), waiting: pay.waiting(u.id) } });
-  const about = () => ({ price: s.price, months: s.months, trial: s.trial, payable: pay.ready(), contact: s.contact, now: now() });
+  const me = (u) => ({ user: { id: String(u.id), name: u.name, level: u.level, email: u.username }, plan: { ...plan(u), waiting: pay.waiting(u.id), tag: tag(u.id) } });
+  const about = () => ({ price: s.price, months: s.months, trial: s.trial, payable: pay.ready(), play: play.ready() ? play.sku : null, contact: s.contact, now: now() });
   const trialSpent = () => db.get('SELECT COALESCE(SUM(usd),0) t FROM usage WHERE day=? AND trial=1', today()).t;
   const person = (b) => {
     const name = String(b.name ?? '').trim();
@@ -60,7 +64,9 @@ export async function createSite({ db, s, fetchFn, now = Date.now }) {
   const busy = new Map();
 
   return {
-    auth, pay,
+    auth, pay, play,
+    /** Tarea de cada hora: pagos pendientes y reembolsos de Google Play. */
+    async tick() { if (play.ready()) { await play.pending(); await play.refunds(); } },
     onUsage: (uid, usd) => { const u = db.get('SELECT id,username FROM users WHERE id=?', uid); if (!u) return; const trial = plan(u).paying ? 0 : 1; db.run('INSERT INTO usage VALUES(?,?,?,?,1) ON CONFLICT(user_id,day,trial) DO UPDATE SET usd=usd+excluded.usd, calls=calls+1', uid, today(), trial, usd); },
     aiDown: (m) => { aiError = { at: now(), message: String(m).slice(0, 300) }; },
     hostOk: (req) => req.headers.host === s.host,
@@ -76,6 +82,9 @@ export async function createSite({ db, s, fetchFn, now = Date.now }) {
       app.get('/js/lib.js', (_q, res) => res.type('text/javascript').set('Cache-Control', 'no-cache').send(lib));
       app.get('/privacidad', (_q, res) => res.type('html').send(privacy(s)));
       app.get('/terminos', (_q, res) => res.type('html').send(terms(s)));
+      app.get('/eliminar-cuenta', (_q, res) => res.type('html').send(erase(s)));
+      // Demuestra a Android que la app y este sitio son del mismo dueño: sin esto se vería la barra del navegador.
+      app.get('/.well-known/assetlinks.json', (_q, res) => res.json(s.play.prints.length ? [{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: s.play.pkg, sha256_cert_fingerprints: s.play.prints } }] : []));
       const opts = { setHeaders: (res, f) => res.set('Cache-Control', /\/vendor\//.test(f) ? 'public, max-age=604800' : 'no-cache') };
       app.use(express.static(path.join(HERE, 'web'), opts));
       for (const d of ['js', 'img', 'vendor']) app.use(`/${d}`, express.static(path.join(UI, d), opts));
@@ -140,8 +149,24 @@ export async function createSite({ db, s, fetchFn, now = Date.now }) {
         res.json({ url: await pay.checkout(req.user) });
       });
       api.post('/pago/revisar', async (req, res) => {
-        if (pay.ready()) { limit(`revisar:${req.user.id}`, 40, 10 * 60_000); await pay.sync(req.user.id); }
+        limit(`revisar:${req.user.id}`, 40, 10 * 60_000);
+        if (pay.ready()) await pay.sync(req.user.id);
+        if (play.ready()) await play.pending(req.user.id);
         res.json(me(req.user));
+      });
+
+      api.post('/play/comprar', json, async (req, res) => {
+        if (!play.ready()) throw new UserError('El pago con Google Play todavía no está disponible.', 503);
+        limit(`play:${req.user.id}`, 40, 10 * 60_000);
+        const state = await play.confirm(req.user.id, req.body?.token);
+        res.json({ ...me(req.user), state });
+      });
+      api.post('/reportes', json, (req, res) => {
+        limit(`reporte:${req.user.id}`, 20, 864e5, 'Ya enviaste muchos reportes hoy. Gracias, los revisaremos.');
+        const { kind, reason, text } = req.body ?? {}, REASONS = ['ofensivo', 'peligroso', 'incorrecto', 'otro'];
+        if (!REASONS.includes(reason) || !String(text ?? '').trim()) throw new UserError('Elige un motivo para enviar el reporte.');
+        db.run('INSERT INTO reports(user_id,kind,reason,text,at) VALUES(?,?,?,?,?)', req.user.id, String(kind ?? '').slice(0, 30), reason, String(text).slice(0, 6000), now());
+        res.json({ ok: true });
       });
 
       const boss = (req, _res, next) => { if (!isAdmin(req.user)) throw new UserError('Esta sección es solo para quien administra Lumennk.', 403); next(); };
@@ -150,7 +175,8 @@ export async function createSite({ db, s, fetchFn, now = Date.now }) {
         const month = today().slice(0, 7), q = `%${String(req.query.q ?? '').trim().slice(0, 100).replace(/[%_\\]/g, '\\$&')}%`;
         const rows = db.all(`SELECT u.id,u.username,u.name FROM users u WHERE u.id<>? AND (u.username LIKE ? ESCAPE '\\' OR u.name LIKE ? ESCAPE '\\') ORDER BY u.id DESC LIMIT 200`, req.user.id, q, q);
         res.json({
-          ready: { ai: Boolean(process.env.ANTHROPIC_API_KEY), pay: pay.ready(), error: aiError },
+          ready: { ai: Boolean(process.env.ANTHROPIC_API_KEY), pay: pay.ready(), play: play.ready(), playError: play.error(), error: aiError },
+          reports: db.all('SELECT r.id,r.kind,r.reason,r.text,r.at,u.username email FROM reports r JOIN users u ON u.id=r.user_id WHERE r.done=0 ORDER BY r.id DESC LIMIT 50'),
           totals: {
             accounts: db.get('SELECT COUNT(*) n FROM users').n - 1,
             pro: db.all(`SELECT DISTINCT user_id id FROM payments WHERE status='approved' AND voided=0 AND user_id IS NOT NULL`).filter((x) => pay.until(x.id) > now()).length,
@@ -162,6 +188,7 @@ export async function createSite({ db, s, fetchFn, now = Date.now }) {
       });
       api.post('/admin/:id/pro', boss, (req, res) => { pay.grant(target(req).id); res.json({ ok: true }); });
       api.delete('/admin/:id/pro', boss, (req, res) => { pay.revoke(target(req).id); res.json({ ok: true }); });
+      api.post('/admin/reportes/:id', boss, (req, res) => { db.run('UPDATE reports SET done=1 WHERE id=?', Number(req.params.id) || 0); res.json({ ok: true }); });
       api.post('/admin/:id/enlace', boss, (req, res) => {
         const u = target(req), token = crypto.randomBytes(24).toString('hex');
         if (isAdmin(u)) throw new UserError('Esa cuenta no usa enlaces.');

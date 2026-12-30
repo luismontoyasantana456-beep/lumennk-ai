@@ -1,4 +1,6 @@
-import { h, md, setMd, toast, wait, date, mdStream, confirmar } from './lib.js';
+import { h, md, setMd, toast, wait, date, mdStream, confirmar, art, calm, confetti } from './lib.js';
+import { logo, shrimp } from './logo.js';
+import { scene, SECTION, SUBJECTS } from './art.js';
 import * as app from './backend.js';
 
 const root = document.getElementById('app');
@@ -15,6 +17,8 @@ const NAV = [['tutor', 'Tutor'], ['investigacion', 'Investigación'], ['examenes
 const go = (hash, params = {}) => { pending = params; if (location.hash === hash) render(); else location.hash = hash; };
 const setHash = (hash) => { try { history.replaceState(null, '', hash); } catch { /* el marco no lo permite: la dirección se queda igual */ } };
 const link = (path, params) => ({ href: `#${path}`, onclick: (e) => { e.preventDefault(); go(`#${path}`, params); } });
+/** Encabezado de sección con su ilustración. */
+const hero = (kind, title, lead) => h('header', { className: 'hero' }, h('div', {}, h('h1', {}, title), h('p', { className: 'lead' }, lead)), art(SECTION[kind]()));
 const fail = (e) => toast(e.message, true);
 const errorBox = (e) => h('div', { className: 'error', role: 'alert' }, e.message);
 const subjectSelect = (value, props = {}) => h('select', { name: 'subject_id', ...props }, h('option', { value: '' }, 'Sin materia'), state.subjects.map((s) => h('option', { value: s.id, selected: s.id === value }, s.name)));
@@ -34,7 +38,8 @@ function frame() {
   side = h('div', { className: 'recent' });
   main = h('main');
   root.replaceChildren(h('div', { className: 'shell' }, h('aside', { className: 'side' },
-    h('a', { className: 'brand', href: '#tutor' }, h('img', { src: 'img/camaron.png', alt: '' }), 'Lumennk'),
+    h('a', { className: 'brand', href: '#inicio', title: 'Volver al inicio' }, art(logo())),
+    h('a', { className: 'btn nuevo', href: '#inicio' }, 'Estudiar otro tema'),
     h('nav', { className: 'nav', 'aria-label': 'Secciones' }, NAV.map(([k, t]) => h('a', { href: `#${k}`, 'data-k': k }, icon(k), t))), side,
     h('div', { className: 'who' }, h('span', {}, state.user.name), h('a', { href: '#ajustes', 'data-k': 'ajustes' }, 'Ajustes'))), main));
 }
@@ -91,14 +96,15 @@ async function tutorView(id, q, alive) {
   };
   if (chat) thread.append(...chat.messages.map((m) => m.role === 'user' ? h('div', { className: 'msg user' }, m.content) : md(m.content)));
   else {
-    const starts = ['Explícame la fotosíntesis paso a paso', 'Enséñame a resolver ecuaciones de segundo grado', 'Ponme un ejercicio de leyes de Newton y revisa mi respuesta', 'Ayúdame a armar un plan para un extraordinario en 7 días'];
-    thread.append(h('div', { className: 'intro' }, h('div', { className: 'welcome' }, h('img', { src: 'img/camaron.png', alt: '' }), h('div', {}, h('h1', {}, `Hola${state.user.name ? `, ${state.user.name}` : ''}. ¿Qué tema se te está atorando?`), h('p', { className: 'lead', style: 'margin:0' }, 'Pregunta como te salga. Lo vemos por pasos, con un ejemplo y un ejercicio para comprobar que quedó claro.'))),
-      h('div', { className: 'starts' }, starts.map((t) => h('button', { onclick: () => ask(t) }, t)))));
+    const starts = [[3, 'Explícame la fotosíntesis paso a paso'], [0, 'Enséñame a resolver ecuaciones de segundo grado'], [1, 'Ponme un ejercicio de leyes de Newton y revisa mi respuesta'], [5, 'Ayúdame a armar un plan para un extraordinario en 7 días']];
+    thread.append(h('div', { className: 'intro' }, h('div', { className: 'welcome' }, art(scene()), h('div', {}, h('h1', {}, `Hola${state.user.name ? `, ${state.user.name}` : ''}. ¿Qué tema se te está atorando?`), h('p', { className: 'lead', style: 'margin:0' }, 'Pregunta como te salga. Lo vemos por pasos, con un ejemplo y un ejercicio para comprobar que quedó claro.'))),
+      h('div', { className: 'starts' }, starts.map(([k, t]) => h('button', { onclick: () => ask(t) }, art(SUBJECTS[k].art), h('span', {}, t))))));
   }
   main.replaceChildren(h('div', { className: 'chat' }, thread, h('div', { className: 'composer' }, h('form', { onsubmit: (e) => { e.preventDefault(); const t = input.value.trim(); if (t) ask(t); } }, input, h('div', { className: 'bar' }, context, h('div', { className: 'actions' }, stop, send))))));
   input.addEventListener('input', grow);
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); input.form.requestSubmit(); } });
   if (chat) scrollTo(0, document.documentElement.scrollHeight);
+  if (q.auto && q.q) return ask(q.q);
   if (q.q) { input.value = q.q; grow(); }
   input.focus({ preventScroll: true });
 }
@@ -159,17 +165,25 @@ async function researchView(id, q, alive) {
     state.subjects.length > 0 && h('label', { className: 'f' }, 'Materia', subjectSelect()),
     h('label', { className: 'f' }, 'Publicado desde', h('select', { name: 'from' }, h('option', { value: '' }, 'Cualquier año'), [3, 5, 10, 20].map((n) => h('option', { value: year - n }, `${year - n}`)))),
     h('div', { className: 'actions' }, h('button', { className: 'btn' }, 'Investigar'), stop));
-  main.replaceChildren(h('div', { className: 'page' }, h('h1', {}, 'Investiga con publicaciones reales'), h('p', { className: 'lead' }, 'Busca en OpenAlex, Crossref, Europe PMC y DOAJ a través de tu conector TinyFish. Cada afirmación lleva a la publicación que la respalda, y si no hay evidencia suficiente te lo dice.'), f, out));
+  main.replaceChildren(h('div', { className: 'page' }, hero('investigacion', 'Investiga con publicaciones reales', 'Busca en OpenAlex, Crossref, Europe PMC y DOAJ a través de tu conector TinyFish. Cada afirmación lleva a la publicación que la respalda, y si no hay evidencia suficiente te lo dice.'), f, out));
 }
 
 /* ---------- exámenes ---------- */
+const celebrated = new Set();
+/** Calificación que sube hasta su valor la primera vez que se muestra. */
+function countUp(score, id, pass) {
+  const el = h('strong', { className: 'num' }, score.toFixed(1)); if (calm() || celebrated.has(id)) return el;
+  celebrated.add(id); if (pass) setTimeout(confetti, 500);
+  const from = performance.now(), step = (now) => { const p = Math.max(0, Math.min(1, (now - from) / 1000)); el.textContent = (score * (1 - (1 - p) ** 3)).toFixed(1); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); return el;
+}
 const scoreTag = (s) => h('span', { className: `tag num ${s >= 6 ? 'good' : 'bad'}` }, `${s.toFixed(1)} ${s >= 6 ? 'aprobado' : 'no aprobado'}`);
 async function examsView(id, q, alive) {
   if (id) return examView(id, alive);
   const [exams, docs] = await Promise.all([app.exams(), app.documents()]);
   if (!alive()) return;
   const status = h('div', { className: 'wide' });
-  main.replaceChildren(h('div', { className: 'page' }, h('h1', {}, 'Practica antes del examen'), h('p', { className: 'lead' }, 'Arma un simulacro nuevo, respóndelo y recibe calificación sobre 10 con la explicación de cada error.'),
+  main.replaceChildren(h('div', { className: 'page' }, hero('examenes', 'Practica antes del examen', 'Arma un simulacro nuevo, respóndelo y recibe calificación sobre 10 con la explicación de cada error.'),
     h('form', { className: 'panel grid', onsubmit: submit(async (d) => {
       const w = wait('Escribiendo y resolviendo las preguntas. Puede tardar uno o dos minutos.'); status.replaceChildren(w);
       try { const id = await app.createExam(d); if (status.isConnected) go(`#examenes-${id}`); else toast('Tu simulacro está listo en Exámenes'); } finally { w.remove(); }
@@ -220,7 +234,7 @@ const tutorLink = (tema, sid) => link('tutor', { q: `Fallé en «${tema}» en un
 function examResult(e) {
   const { result: r } = e, pass = e.score >= 6, weak = r.topics.filter((t) => t.dominio < 70);
   main.replaceChildren(h('div', { className: 'page' }, h('a', { className: 'back', href: '#examenes' }, 'Todos los simulacros'), h('h1', {}, e.title),
-    h('div', { className: `score ${pass ? 'pass' : ''}` }, pass && h('img', { src: 'img/camaron.png', alt: '' }), h('strong', { className: 'num' }, e.score.toFixed(1)), h('div', {}, h('p', {}, h('b', {}, pass ? 'Aprobado' : 'Aún no alcanza para aprobar'), ` sobre 10, el mínimo es 6.`), r.advice && h('p', {}, r.advice))),
+    h('div', { className: `score ${pass ? 'pass' : ''}` }, pass && art(shrimp()), countUp(e.score, e.id, pass), h('div', {}, h('p', {}, h('b', {}, pass ? 'Aprobado' : 'Aún no alcanza para aprobar'), ` sobre 10, el mínimo es 6.`), r.advice && h('p', {}, r.advice))),
     h('h2', {}, 'Dominio por tema'), r.topics.map((t) => meter(t, e.subject_id)),
     weak.length > 0 && h('p', { style: 'margin-top:1.2rem' }, h('a', { className: 'btn', ...link('examenes', { temas: weak.map((t) => t.tema).join(', '), materia: e.subject_id }) }, 'Practicar los temas débiles')),
     h('h2', {}, 'Revisión'), e.questions.map((q, i) => {
@@ -231,7 +245,7 @@ function examResult(e) {
     })));
 }
 const meter = (t, sid) => h('div', { className: 'meter' }, h('span', {}, t.tema, t.dominio < 70 && [' ', h('span', { className: 'tag bad' }, 'Reforzar')]),
-  h('span', { className: 'px', role: 'img', 'aria-label': `Dominio ${t.dominio} por ciento`, title: `${t.dominio}% en ${t.total ?? t.preguntas} preguntas` }, Array.from({ length: 10 }, (_, i) => h('b', { className: i < Math.round(t.dominio / 10) ? 'on' : '' }))), h('span', { className: 'num' }, `${t.dominio}%`), h('a', { className: 'link', ...tutorLink(t.tema, sid) }, 'Repasar'));
+  h('span', { className: 'px', role: 'img', 'aria-label': `Dominio ${t.dominio} por ciento`, title: `${t.dominio}% en ${t.total ?? t.preguntas} preguntas` }, h('b', { className: t.dominio < 70 ? 'low' : '', style: `width:${t.dominio}%` })), h('span', { className: 'num' }, `${t.dominio}%`), h('a', { className: 'link', ...tutorLink(t.tema, sid) }, 'Repasar'));
 
 /* ---------- documentos ---------- */
 const kb = (n) => n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1000))} KB`;
@@ -250,7 +264,7 @@ async function docsView(id, q, alive) {
   };
   const drop = h('label', { className: 'drop', ondragover: (e) => { e.preventDefault(); drop.classList.add('over'); }, ondragleave: () => drop.classList.remove('over'), ondrop: (e) => { e.preventDefault(); drop.classList.remove('over'); upload([...e.dataTransfer.files]); } },
     h('strong', {}, 'Elige archivos o arrástralos aquí'), h('span', { className: 'small muted' }, 'PDF, Word, texto o fotos de tus apuntes. Hasta 40 MB. Se guarda el texto, no el archivo.'), h('input', { type: 'file', className: 'sr', multiple: true, accept: '.pdf,.docx,.txt,.md,.csv,.jpg,.jpeg,.png,.webp', onchange: (e) => upload([...e.target.files]) }));
-  main.replaceChildren(h('div', { className: 'page' }, h('h1', {}, 'Estudia con tus propios apuntes'), h('p', { className: 'lead' }, 'Sube tus materiales para resumirlos, hacer preguntas sobre ellos o convertirlos en un simulacro.'),
+  main.replaceChildren(h('div', { className: 'page' }, hero('documentos', 'Estudia con tus propios apuntes', 'Sube tus materiales para resumirlos, hacer preguntas sobre ellos o convertirlos en un simulacro.'),
     state.subjects.length > 0 && h('label', { className: 'f', style: 'max-width:300px;margin-bottom:1rem' }, 'Guardar en la materia', sel), drop, status, h('h2', {}, 'Tus documentos'),
     docs.length ? h('ul', { className: 'items' }, docs.map((d) => h('li', {}, h('div', { className: 't' }, h('a', { href: `#documentos-${d.id}` }, d.name), h('div', { className: 'small muted' }, [subjectName(d.subject_id), kb(d.size), date(d.created_at), d.summary && 'con resumen'].filter(Boolean).join(', '))), h('button', { className: 'x', 'aria-label': `Eliminar ${d.name}`, onclick: remove('este documento', () => app.removeDocument(d.id), render) }, '×')))) : h('p', { className: 'empty' }, 'Aún no hay documentos. El primero que subas aparecerá aquí.')));
 }
@@ -274,13 +288,13 @@ async function progressView(_id, _q, alive) {
   const days = (d) => Math.round((new Date(d + 'T00:00') - today) / 864e5);
   const when = (d) => { const n = days(d); return n > 1 ? `Examen en ${n} días` : n === 1 ? 'Examen mañana' : n === 0 ? 'Examen hoy' : `Examen el ${date(d)}`; };
   const groups = [...state.subjects, { id: null, name: 'Sin materia' }];
-  main.replaceChildren(h('div', { className: 'page' }, h('h1', {}, 'Tu avance por materia'), h('p', { className: 'lead' }, 'El dominio de cada tema sale de tus últimas respuestas en simulacros. Por debajo de 70% conviene reforzar.'),
+  main.replaceChildren(h('div', { className: 'page' }, hero('progreso', 'Tu avance por materia', 'El dominio de cada tema sale de tus últimas respuestas en simulacros. Por debajo de 70% conviene reforzar.'),
     h('form', { className: 'panel grid', onsubmit: submit(async (d) => { await app.addSubject(d); await loadSubjects(); render(); }) }, h('label', { className: 'f' }, 'Nueva materia', h('input', { id: 'materia-nueva', name: 'name', required: true, maxLength: 60, placeholder: 'Matemáticas III' })), h('label', { className: 'f' }, 'Fecha del examen (opcional)', h('input', { name: 'exam_date', type: 'date' })), h('button', { className: 'btn' }, 'Agregar materia')),
     groups.map((g) => {
       const m = p.mastery.filter((t) => t.subject_id === g.id), topics = p.topics.filter((t) => t.subject_id === g.id), ex = p.exams.filter((e) => e.subject_id === g.id);
       if (g.id === null && !m.length && !topics.length && !ex.length) return null;
       const weak = m.filter((t) => t.reforzar);
-      return h('section', {}, h('div', { className: 'actions', style: 'margin:2.4rem 0 .6rem;justify-content:space-between' }, h('h2', { style: 'margin:0;font-size:1.4rem' }, g.name),
+      return h('section', {}, h('div', { className: 'actions', style: 'margin:2.4rem 0 .6rem;justify-content:space-between' }, h('h2', { className: 'con-dibujo' }, subjectArt(g.name), g.name),
         g.id && h('div', { className: 'actions' }, g.exam_date && h('span', { className: 'tag' }, when(g.exam_date)), h('label', {}, h('span', { className: 'sr' }, `Fecha de examen de ${g.name}`), h('input', { type: 'date', value: g.exam_date ?? '', style: 'width:auto;min-height:40px;padding:.3rem .5rem', onchange: async (e) => { try { await app.setExamDate(g.id, e.target.value); await loadSubjects(); render(); } catch (x) { fail(x); } } })), h('button', { className: 'x', 'aria-label': `Eliminar ${g.name}`, onclick: remove(`la materia ${g.name}`, () => app.removeSubject(g.id), async () => { await loadSubjects(); render(); }) }, '×'))),
         m.length ? m.map((t) => meter(t, g.id)) : h('p', { className: 'empty' }, 'Sin resultados todavía. ', h('a', { ...link('examenes', { materia: g.id }) }, 'Haz un simulacro'), ' para medir tu dominio.'),
         weak.length > 0 && h('p', {}, h('a', { className: 'ghost', ...link('examenes', { temas: weak.map((t) => t.tema).join(', '), materia: g.id }) }, `Simulacro con ${weak.length === 1 ? 'el tema' : `los ${weak.length} temas`} por reforzar`)),
@@ -295,17 +309,56 @@ function settingsView() {
   const save = (change) => async () => { const next = { ...state.user, ...change() }; try { await app.saveProfile(next); state.user = next; side.parentElement.querySelector('.who span').textContent = next.name; toast('Guardado'); } catch (x) { fail(x); } };
   const name = h('input', { value: state.user.name, maxLength: 60, autocomplete: 'given-name' }), level = h('select', {}, [['secundaria', 'Secundaria'], ['preparatoria', 'Preparatoria o bachillerato'], ['universidad', 'Universidad']].map(([v, t]) => h('option', { value: v, selected: v === state.user.level }, t)));
   name.addEventListener('change', save(() => ({ name: name.value.trim() }))); level.addEventListener('change', save(() => ({ level: level.value })));
-  main.replaceChildren(h('div', { className: 'page' }, h('h1', {}, 'Ajustes'),
-    h('p', { className: 'lead' }, 'El tutor y los simulacros se adaptan a tu nivel.'),
+  main.replaceChildren(h('div', { className: 'page' }, hero('ajustes', 'Ajustes', 'El tutor y los simulacros se adaptan a tu nivel.'),
     h('div', { className: 'grid', style: 'max-width:560px' }, h('label', { className: 'f' }, 'Cómo te llamas (opcional)', name), h('label', { className: 'f' }, 'Nivel de estudios', level)),
     h('h2', {}, 'Tus datos'), h('p', {}, 'Tus conversaciones, documentos, simulacros y resultados se guardan en tu espacio privado de esta página, que solo tu cuenta puede leer. No hay claves que configurar: Lumennk usa Claude con tu cuenta y cuenta para tus límites de uso.'),
     h('p', {}, 'Para responder, Claude recibe tus mensajes y el documento que elijas. Al investigar, las palabras de búsqueda pasan por tu conector TinyFish hacia las bases académicas; tu nombre y tus documentos no se envían ahí.'),
-    h('button', { className: 'link', style: 'color:var(--shrimp-dark)', onclick: async () => { if (!await confirmar('Se borrarán todas tus conversaciones, investigaciones, documentos, simulacros y resultados. No se puede deshacer.', 'Borrar todo')) return; try { await app.wipe(); toast('Todo quedó borrado'); await boot(); } catch (e) { fail(e); } } }, 'Borrar todos mis datos')));
+    h('button', { className: 'link', style: 'color:var(--shrimp-dark)', onclick: async () => { if (!await confirmar('Se borrarán todas tus conversaciones, investigaciones, documentos, simulacros y resultados. No se puede deshacer.', 'Borrar todo')) return; try { await app.wipe(); toast('Todo quedó borrado'); setHash('#inicio'); await boot(); } catch (e) { fail(e); } } }, 'Borrar todos mis datos')));
+}
+
+/* ---------- bienvenida ---------- */
+const greet = () => { const t = new Date().getHours(); return t < 6 || t >= 19 ? 'Buenas noches' : t < 12 ? 'Buenos días' : 'Buenas tardes'; };
+const subjectArt = (name) => { const s = SUBJECTS.find((x) => x.name.toLowerCase() === name.toLowerCase()); return s && h('span', { style: `background:${s.bg}` }, art(s.art)); };
+let opened = false;
+/** Al entrar: el logotipo se presenta, pregunta el nombre (la primera vez) y qué vamos a estudiar. */
+function welcomeView() {
+  main = null;
+  const panel = h('div', { className: 'panel-b' });
+  const show = (...kids) => { panel.replaceChildren(h('div', { className: 'paso' }, kids)); panel.querySelector('h1').focus({ preventScroll: true }); };
+  const askName = () => {
+    const name = h('input', { id: 'bienvenida-nombre', maxLength: 60, autocomplete: 'given-name', placeholder: 'Tu nombre', required: true, value: state.user.name });
+    const level = h('select', {}, [['secundaria', 'Secundaria'], ['preparatoria', 'Preparatoria o bachillerato'], ['universidad', 'Universidad']].map(([v, t]) => h('option', { value: v, selected: v === state.user.level }, t)));
+    show(h('h1', { tabIndex: -1 }, 'Hola, soy Lumennk. ¿Cómo te llamas?'), h('p', { className: 'lead' }, 'Así puedo hablarte por tu nombre y explicarte según tu nivel.'),
+      h('form', { className: 'pila', onsubmit: submit(async () => {
+        const next = { ...state.user, name: name.value.trim(), level: level.value }; if (!next.name) throw new Error('Escribe tu nombre para continuar.');
+        state.user = next; try { await app.saveProfile(next); } catch (e) { fail(e); }
+        askTopic();
+      }) }, h('label', { className: 'f' }, 'Nombre', name), h('label', { className: 'f' }, 'Qué estudias', level), h('button', { className: 'btn grande' }, 'Continuar')));
+    name.focus({ preventScroll: true });
+  };
+  const askTopic = () => {
+    const topic = h('input', { id: 'bienvenida-tema', maxLength: 200, placeholder: 'Por ejemplo: derivadas, la célula, la Revolución Mexicana' });
+    const own = state.subjects.filter((s) => !SUBJECTS.some((x) => x.name.toLowerCase() === s.name.toLowerCase()));
+    const option = (name, picture, bg) => h('label', { className: 'materia', style: bg ? `--fondo:${bg}` : null }, h('input', { type: 'radio', name: 'materia', value: name, className: 'sr' }), picture, h('span', {}, name));
+    show(h('h1', { tabIndex: -1 }, `${greet()}, ${state.user.name}. ¿Qué vamos a estudiar hoy?`), h('p', { className: 'lead' }, 'Elige una materia, escribe un tema o las dos cosas.'),
+      h('form', { className: 'pila', oninput: (e) => e.currentTarget.querySelector('.error')?.remove(), onsubmit: submit(async (d) => {
+        const tema = topic.value.trim(), materia = d.materia; if (!tema && !materia) throw new Error('Elige una materia o escribe un tema para empezar.');
+        let subject = materia && state.subjects.find((s) => s.name.toLowerCase() === materia.toLowerCase());
+        if (materia && !subject) { try { await app.addSubject({ name: materia }); await loadSubjects(); subject = state.subjects.find((s) => s.name === materia); } catch (e) { fail(e); } }
+        go('#tutor', { auto: true, materia: subject?.id, q: tema ? `Hoy quiero estudiar ${tema}${materia ? ` (${materia})` : ''}. Empecemos paso a paso.` : `Hoy quiero estudiar ${materia}. Pregúntame qué tema necesito y propónme por dónde empezar.` });
+      }, 'Preparando tu clase') },
+      h('div', { className: 'materias', role: 'radiogroup', 'aria-label': 'Materia' }, SUBJECTS.map((s) => option(s.name, art(s.art), s.bg)), own.map((s) => option(s.name, art(SECTION.ajustes()), '#F4EFE8'))),
+      h('label', { className: 'f' }, 'Tema', topic), h('div', { className: 'actions' }, h('button', { className: 'btn grande' }, 'Empezar a estudiar'), h('a', { className: 'ghost', ...link('tutor') }, 'Entrar sin elegir'), h('button', { type: 'button', className: 'link', onclick: askName }, 'Cambiar nombre'))));
+  };
+  root.replaceChildren(h('div', { className: 'bienvenida' + (opened ? '' : ' estreno') }, h('div', { className: 'lado' }, art(logo('presenta')), art(scene())), panel));
+  opened = true; scrollTo(0, 0);
+  state.user.name ? askTopic() : askName();
 }
 
 /* ---------- rutas ---------- */
 const VIEWS = { tutor: tutorView, investigacion: researchView, examenes: examsView, documentos: docsView, progreso: progressView, ajustes: settingsView };
 async function render() {
+  if (['', '#inicio'].includes(location.hash)) { renderId++; pending = {}; return welcomeView(); }
   if (!main) frame();
   const mine = ++renderId, alive = () => mine === renderId, params = pending; pending = {};
   const [name, id = null] = location.hash.slice(1).split('-'), section = Object.hasOwn(VIEWS, name) ? name : 'tutor';
@@ -317,6 +370,7 @@ async function render() {
 }
 /** Avisa si falta la IA o el guardado; en Claude, con sesión iniciada, no aparece. */
 function notice() {
+  if (!main) return;
   main.querySelector('.banner')?.remove();
   const text = !state.aiReady ? 'La IA no está disponible aquí. Abre Lumennk en Claude con tu sesión iniciada.' : !state.saved ? 'En esta ventana no se puede guardar: lo que hagas se perderá al cerrarla.' : null;
   if (text) main.prepend(h('div', { className: 'banner', role: 'status' }, text));
@@ -329,7 +383,7 @@ async function boot() {
 addEventListener('hashchange', () => render());
 
 // Si llega una versión nueva mientras escribes, se conserva el texto sin enviar.
-const FIELDS = ['tutor-mensaje', 'pregunta', 'temas', 'materia-nueva'], hot = globalThis.claude?.hot;
+const FIELDS = ['bienvenida-nombre', 'bienvenida-tema', 'tutor-mensaje', 'pregunta', 'temas', 'materia-nueva'], hot = globalThis.claude?.hot;
 hot?.snapshot?.(() => ({ hash: location.hash, fields: Object.fromEntries(FIELDS.map((i) => [i, document.getElementById(i)?.value]).filter(([, v]) => v)) }));
 const start = async (d) => { if (d?.hash && !location.hash) setHash(d.hash); await boot(); for (const [i, v] of Object.entries(d?.fields ?? {})) { const el = document.getElementById(i); if (el && !el.value) { el.value = v; el.dispatchEvent(new Event('input')); } } };
 hot?.ready ? hot.ready(start) : start(hot?.data);

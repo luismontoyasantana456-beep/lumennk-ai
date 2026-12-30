@@ -1,3 +1,4 @@
+import { loader } from './art.js';
 import { Marked } from '../vendor/marked.js';
 import DOMPurify from '../vendor/purify.js';
 import katex from 'https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.mjs';
@@ -31,8 +32,19 @@ DOMPurify.addHook('afterSanitizeAttributes', (n) => { if (n.tagName === 'A') n.s
 export function setMd(el, text) { el.innerHTML = DOMPurify.sanitize(marked.parse(text), { FORBID_TAGS: ['img', 'form', 'input', 'button', 'iframe', 'video', 'audio'] }); return el; }
 export const md = (text) => setMd(h('div', { className: 'md' }), text);
 
+/** Convierte en elemento un dibujo propio (texto fijo de art.js o logo.js; nunca contenido de fuera). */
+export const art = (svg) => { const t = document.createElement('template'); t.innerHTML = svg; return t.content.firstElementChild; };
+export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+/** Lluvia de confeti para celebrar un simulacro aprobado. */
+export function confetti() {
+  if (calm()) return;
+  const box = h('div', { className: 'confeti', 'aria-hidden': 'true' }), colors = ['#D9381E', '#F2A73B', '#7C5CFC', '#5BC8E8', '#0F4C5C'];
+  for (let i = 0; i < 90; i++) { const b = h('i'); b.style.cssText = `left:${Math.random() * 100}%;background:${colors[i % 5]};--d:${(Math.random() * 1.1).toFixed(2)}s;--t:${(2.2 + Math.random() * 1.8).toFixed(2)}s;--x:${Math.round(Math.random() * 240 - 120)}px;--r:${Math.round(Math.random() * 1400 - 700)}deg`; box.append(b); }
+  document.body.append(box); setTimeout(() => box.remove(), 5500);
+}
+
 export function toast(msg, err) { const t = h('div', { className: 'toast' + (err ? ' err' : '') }, msg); document.getElementById('toasts').append(t); setTimeout(() => t.remove(), err ? 7000 : 3500); }
-export const wait = (text) => h('div', { className: 'wait', role: 'status' }, h('i', { 'aria-hidden': 'true' }, h('b'), h('b'), h('b')), h('span', {}, text));
+export const wait = (text) => h('div', { className: 'wait', role: 'status' }, art(loader()), h('span', {}, text));
 export const date = (t) => new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }).format(typeof t === 'string' ? new Date(t + 'T12:00') : new Date(t));
 /** Pinta Markdown a la velocidad de la pantalla mientras llega el texto. */
 export function mdStream(el) { let text = '', queued = false; return { set(t) { text = t; if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; setMd(el, text); }); } }, get text() { return text; } }; }

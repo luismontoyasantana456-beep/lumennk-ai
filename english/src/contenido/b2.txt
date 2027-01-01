@@ -1,0 +1,567 @@
+# b2-1|Trayectoria profesional|Destacar logros y procesos en curso|trending
+@v
+achieve|v|lograr|She has *achieved* all her goals.|Ha logrado todas sus metas.
+promotion|n|ascenso|He's been hoping for a *promotion*.|Él ha estado esperando un ascenso.
+challenging|adj|desafiante; exigente|It's a *challenging* role.|Es un puesto exigente.
+background|n|formación; trayectoria|Her *background* is in law.|Su formación es en derecho.
+self-employed|adj|autónomo; por cuenta propia|I've been *self-employed* since May.|Trabajo por cuenta propia desde mayo.
+workload|n|carga de trabajo|My *workload* has doubled.|Mi carga de trabajo se ha duplicado.
+burnout|n|agotamiento laboral|*Burnout* is more common than you think.|El agotamiento laboral es más común de lo que crees.
+resign|v|dimitir; renunciar|The director *resigned* on Monday.|La directora dimitió el lunes.
+demanding|adj|exigente|Our clients are *demanding*.|Nuestros clientes son exigentes.
+training|n|formación; capacitación|We offer free *training*.|Ofrecemos capacitación gratuita.
+staff|n|personal; plantilla|The *staff* have been very helpful.|El personal ha sido muy amable.
+lately|adv|últimamente|I haven't been sleeping well *lately*.|Últimamente no he dormido bien.
+deal with|phr|ocuparse de; lidiar con|I *deal with* complaints every day.|Me ocupo de quejas todos los días.
+set up|phr|fundar; montar|They *set up* the firm in 2009.|Fundaron la empresa en 2009.
+@g Presente perfecto continuo
+p Se forma con «have / has been» + -ing. Pone el foco en la actividad y su duración. El presente perfecto simple pone el foco en el resultado.
+t Pregunta que responde|Tiempo|Ejemplo
+r ¿Cuánto tiempo llevas?|continuo|I've been writing all morning.
+r ¿Cuánto has hecho?|simple|I've written three reports.
+r ¿Por qué estás así?|continuo|I'm tired because I've been running.
+p Los verbos de estado (know, be, have «poseer», believe) no se usan en la forma continua, aunque hables de duración.
+x She's been learning Korean for a year.|Lleva un año aprendiendo coreano.
+x How long have you been waiting?|¿Cuánto tiempo llevas esperando?
+! I've been knowing her for years.|I've known her for years.|«Know» es un verbo de estado.
+! I've been writing three emails.|I've written three emails.|Si dices una cantidad terminada, usa la forma simple.
+@q
+You look exhausted. What have you been ___?|doing;done;do|«Have been» va seguido de -ing.
+I've ___ four interviews this week.|had;been having;have|Hay una cantidad terminada: forma simple.
+She's been ___ here since April.|working;worked;work|Actividad que continúa: forma continua.
+How long have you ___ each other?|known;been knowing;knew|«Know» no admite la forma continua.
+It's been ___ for hours, so the streets are flooded.|raining;rained;rain|La actividad prolongada explica el resultado.
+He ___ been feeling well lately.|hasn't;isn't;doesn't|La negativa es «hasn't been».
+I've finally ___ the report. Here it is.|finished;been finishing;finish|El foco está en el resultado.
+They set ___ their own company last year.|up;on;out|«Set up» es fundar.
+@s
+I have been working on this project for months.|Llevo meses trabajando en este proyecto.
+How long have you been learning English?|¿Cuánto tiempo llevas aprendiendo inglés?
+She has been promoted twice since 2021.|La han ascendido dos veces desde 2021.
+We have been dealing with a lot of complaints lately.|Últimamente nos hemos ocupado de muchas quejas.|Lately we have been dealing with a lot of complaints
+He resigned because the workload was too heavy.|Renunció porque la carga de trabajo era excesiva.
+They set up the company ten years ago.|Fundaron la empresa hace diez años.
+I haven't been sleeping well recently.|No he estado durmiendo bien últimamente.|I haven't been sleeping well lately
+It is the most challenging job I have ever had.|Es el trabajo más exigente que he tenido.
+@d Evaluación anual|Directora
+A Let's talk about your year. What have you been working on?|Hablemos de tu año. ¿En qué has estado trabajando?
++ I've been leading the new training programme since January.|He estado dirigiendo el nuevo programa de capacitación desde enero.
+- I've been lead the new training programme since January.|Después de «have been» va -ing: «leading».
+- I'm leading the new training programme since January.|Con «since» se usa el perfecto: «I've been leading».
+A And what results have you achieved so far?|¿Y qué resultados has logrado hasta ahora?
++ We've trained sixty people and reduced mistakes by a third.|Hemos capacitado a sesenta personas y reducido los errores un tercio.
+- We've been training sixty people and mistakes are less.|Para resultados con cifras usa la forma simple, y di «fewer mistakes».
+- We've trained sixty people and reduced mistakes in a third.|La diferencia se expresa con «by a third».
+A Impressive. Is there anything you've been finding difficult?|Impresionante. ¿Hay algo que te esté resultando difícil?
++ To be honest, my workload has been increasing, and I could use some support.|Siendo sincero, mi carga de trabajo ha ido aumentando y me vendría bien apoyo.
+- To be honest, I have too much works.|«Work» no se cuenta: «too much work».
+- To be honest, my workload has been increased me a lot.|«Increase» no lleva «me»: «my workload has been increasing».
+A Thanks for telling me. Let's look at hiring an assistant.|Gracias por decírmelo. Veamos la posibilidad de contratar un asistente.
+@r The four-day experiment
+For the past eighteen months, a mid-sized software firm in Leeds has been running an experiment that its competitors once called reckless: its staff work four days a week for the same salary. The firm's founder, Dana Whitlock, has been collecting data from the very first Monday.
+So far, output has remained stable and sick leave has fallen by nearly forty per cent. Meetings, which used to fill entire afternoons, have been cut to twenty minutes. "We hadn't been working five days before," Whitlock admits. "We'd been working three and a half and pretending."
+Not everything has gone smoothly. The customer support team has been struggling to cover Fridays, and some employees say the remaining days have become more intense. Two people have even asked to go back to the old schedule. "It isn't a gift; it's a trade," says one developer. "You give up the coffee-machine chats and you get your Friday." Whitlock has not yet decided whether the change will be permanent, but she has already stopped setting her alarm on Fridays.
+? What has happened to productivity?|It has stayed about the same.;It has doubled.;It has fallen by forty per cent.|«Output has remained stable». Lo que bajó fueron las bajas por enfermedad.
+? What does Whitlock mean by "working three and a half and pretending"?|A lot of time was being wasted.;Employees were working part-time.;Staff were lying about their salaries.|Admite que parte de la semana de cinco días no era trabajo real.
+? What problem has the support team had?|covering Fridays;long meetings;low salaries|«Has been struggling to cover Fridays».
+? What does the developer mean by "it's a trade"?|You gain something but lose something else.;It's a business deal.;It's an unfair system.|Se gana el viernes, pero se pierde la charla informal.
+@w Redacta un resumen profesional: en qué has estado trabajando, qué has logrado y qué buscas.|75|Usas el presente perfecto continuo=\b(have|has|'ve|'s)( \w+)? been [a-z]+ing\b;Usas el presente perfecto simple con un logro=\b(have|has|'ve) ((also|already|successfully|recently) )?(?!been)[a-z]+(ed|en|t|ne|n|d)\b;Usas vocabulario profesional=\b(experience|background|skills?|training|team|project|challenging|staff|achieve\w*)\b
+m I am a nurse with a background in emergency care. For the last six years I have been working in a busy public hospital, where I deal with demanding situations every day. During this time I have trained more than thirty new colleagues and I have helped to reduce waiting times. Lately I have been studying health management in the evenings. I am now looking for a challenging position in which I can lead a team and continue learning.
+
+# b2-2|Lo que pudo haber sido|Expresar arrepentimientos y pasados imaginarios|history
+@v
+regret|v|arrepentirse de; lamentar|I *regret* selling the house.|Me arrepiento de vender la casa.
+mistake|n|error|It was an expensive *mistake*.|Fue un error caro.
+blame|v|culpar|Don't *blame* yourself.|No te culpes.
+otherwise|adv|de lo contrario; si no|Run, *otherwise* you'll miss it.|Corre; si no, lo perderás.
+opportunity|n|oportunidad|I wasted a great *opportunity*.|Desperdicié una gran oportunidad.
+guilty|adj|culpable|He felt *guilty* about it.|Se sentía culpable por ello.
+forgive|v|perdonar|She never *forgave* him.|Ella nunca lo perdonó.
+fault|n|culpa|It wasn't my *fault*.|No fue culpa mía.
+turn down|phr|rechazar (una oferta)|I *turned down* the offer.|Rechacé la oferta.
+end up|phr|acabar; terminar (en una situación)|We *ended up* sleeping in the car.|Acabamos durmiendo en el auto.
+even though|conj|aunque|He smiled *even though* he was sad.|Sonrió aunque estaba triste.
+if only|phr|ojalá; si tan solo|*If only* I had listened!|¡Si tan solo hubiera escuchado!
+outcome|n|resultado; desenlace|Nobody expected that *outcome*.|Nadie esperaba ese desenlace.
+fate|n|destino|I don't believe in *fate*.|No creo en el destino.
+@g Tercer condicional y arrepentimientos
+p Imagina un pasado distinto, que ya no puede cambiar: «Si hubiera estudiado, habría aprobado».
+t Parte|Forma|Ejemplo
+r Condición|if + had + participio|If I had studied,
+r Resultado|would have + participio|I would have passed.
+r Posibilidad|might / could have + participio|I might have passed.
+r Deseo sobre el pasado|I wish / If only + had + participio|I wish I had studied.
+r Reproche|should have + participio|You should have told me.
+p La forma corta «I'd» puede ser «I had» o «I would». Lo que sigue lo aclara: «I'd known» es «had»; «I'd have known» es «would».
+x If we hadn't missed the train, we wouldn't have met.|Si no hubiéramos perdido el tren, no nos habríamos conocido.
+x I shouldn't have said that.|No debí haber dicho eso.
+! If I would have known...|If I had known...|«Would» no va en la parte de «if» en inglés estándar.
+! I should have went.|I should have gone.|Después de «have» va el participio.
+@q
+If I had known, I ___ you.|would have told;would tell;had told|Resultado imaginario en el pasado: «would have» + participio.
+If she ___ earlier, she wouldn't have missed it.|had left;would have left;has left|La condición va con «had» + participio.
+I wish I ___ that email last night.|hadn't sent;didn't send;wouldn't send|«Wish» sobre el pasado va con «had» + participio.
+You should have ___ me!|called;call;calling|Después de «should have» va el participio.
+We might have ___ if we'd played better.|won;win;winning|El participio de «win» es «won».
+I regret ___ him the money.|lending;to have lend;lend|«Regret» sobre algo hecho va con -ing.
+She turned ___ the job because of the salary.|down;off;out|«Turn down» es rechazar.
+We ended up ___ at home.|staying;to stay;stay|«End up» va seguido de -ing.
+@s
+If I had known, I would have helped you.|Si lo hubiera sabido, te habría ayudado.|I would have helped you if I had known
+I wish I had studied medicine.|Ojalá hubiera estudiado medicina.
+You should have told me the truth.|Debiste decirme la verdad.|You should have told me the truth earlier
+We wouldn't have got lost if we had taken the map.|No nos habríamos perdido si hubiéramos llevado el mapa.|If we had taken the map we wouldn't have got lost;We wouldn't have gotten lost if we had taken the map
+He regrets turning down the offer.|Se arrepiente de haber rechazado la oferta.|He regrets having turned down the offer
+It wasn't your fault.|No fue culpa tuya.|It was not your fault
+If only I had listened to her.|Si tan solo la hubiera escuchado.
+What would you have done in my place?|¿Qué habrías hecho en mi lugar?
+@d El vuelo perdido|Isaac
+A I can't believe it. The gate closed two minutes ago!|No lo puedo creer. ¡La puerta cerró hace dos minutos!
++ If we had left earlier, we wouldn't have missed it.|Si hubiéramos salido antes, no lo habríamos perdido.
+- If we would have left earlier, we wouldn't have missed it.|La parte de «if» lleva «had left».
+- If we had left earlier, we wouldn't miss it.|El resultado también es pasado: «wouldn't have missed».
+A You're blaming me, aren't you? I needed that coffee!|Me estás culpando, ¿verdad? ¡Necesitaba ese café!
++ I'm not blaming you. I should have checked the traffic.|No te culpo. Yo debí revisar el tráfico.
+- I'm not blaming you. I should have check the traffic.|Después de «should have» va el participio: «checked».
+- I'm not blaming you. I must have checked the traffic.|«Must have» es una deducción, no un reproche.
+A So what do we do now?|¿Y qué hacemos ahora?
++ There's another flight at nine. We might even end up sitting together.|Hay otro vuelo a las nueve. Quizá hasta acabemos sentados juntos.
+- There's another flight at nine. We might end up to sit together.|«End up» va con -ing.
+- There's another flight at nine. We might to sit together.|Después de «might» no va «to».
+A Look at you, always positive. I'm buying the coffee this time.|Mírate, siempre positivo. Esta vez invito yo el café.
+@r The band that almost was
+In 1962 a drummer called Pete Best was replaced in a little-known band from Liverpool. Two months later, the band released its first single. It was called The Beatles.
+People have been asking Best the same question ever since: what if? If he had stayed, he would have become one of the most famous men on the planet. For years, he found it unbearable. He worked in a bakery and later as a civil servant, while his former friends filled stadiums.
+Yet in later interviews he gave an answer that surprised many. If he had remained in the band, he said, he wouldn't have met his wife or had the family that he adores. He might have been richer, but he doubted that he would have been happier. In the nineties, when an album of early recordings was finally released, he received a considerable sum for the songs he had played on. He could have retired. Instead, he kept touring with his own band, in small venues, for people who wanted to hear the other story.
+? When was Best replaced?|shortly before the band's first single;after the band became famous;in the nineties|«Two months later, the band released its first single».
+? How did he feel at first?|It was very painful.;He was relieved.;He didn't care.|«For years, he found it unbearable».
+? Why did his answer surprise people?|He valued the life he had instead.;He blamed the band.;He said he had been richer.|Dijo que no habría conocido a su esposa ni tenido su familia.
+? What did he do after receiving the money?|He kept playing music.;He retired.;He went back to the bakery.|«He could have retired. Instead, he kept touring».
+@w Escribe sobre una decisión que cambió tu vida. ¿Qué habría pasado si hubieras elegido otra cosa?|75|Usas el tercer condicional=\bif\b[^.]*\bhad(n't)?\b[^.]*\b(would|might|could)(n't)? have\b|\b(would|might|could)(n't)? have\b[^.]*\bif\b[^.]*\bhad\b;Usas «wish», «regret» o «should have»=\b(wish|regret|should have|shouldn't have|if only)\b;Usas «even though», «otherwise» u otro contraste=\b(even though|otherwise|however|although|instead)\b
+m When I was twenty-two I turned down a well-paid job in my city and moved to Montreal to study film. My parents thought it was a mistake. If I had accepted the job, I would have bought a house much sooner, but I wouldn't have met my closest friends. Even though the first winter was awful, I don't regret going. I only wish I had learned French before I left. Otherwise, I would do everything again.
+
+# b2-3|Misterios y deducciones|Especular con distintos grados de certeza|search
+@v
+evidence|n|pruebas; evidencia|There is no *evidence* against her.|No hay pruebas contra ella.
+clue|n|pista|The police found a *clue*.|La policía encontró una pista.
+suspect|n|sospechoso|The main *suspect* has disappeared.|El principal sospechoso ha desaparecido.
+witness|n|testigo|A *witness* saw the car.|Una testigo vio el auto.
+prove|v|demostrar; probar|Can you *prove* it?|¿Puedes demostrarlo?
+guess|v|adivinar; suponer|*Guess* who I saw!|¡Adivina a quién vi!
+likely|adj|probable|Rain is *likely* tonight.|Es probable que llueva esta noche.
+obvious|adj|obvio; evidente|The answer is *obvious*.|La respuesta es obvia.
+strange|adj|extraño|I had a *strange* dream.|Tuve un sueño extraño.
+figure out|phr|descifrar; averiguar|I can't *figure out* this puzzle.|No logro descifrar este acertijo.
+disappear|v|desaparecer|The ship *disappeared* in 1872.|El barco desapareció en 1872.
+fake|adj|falso|The document was *fake*.|El documento era falso.
+theory|n|teoría|It's only a *theory*.|Es solo una teoría.
+unlikely|adj|improbable|It's *unlikely* that he knows.|Es improbable que él lo sepa.
+@g Verbos modales de deducción
+p Sirven para decir cuán seguro estás de algo que no sabes con certeza. La escala va de «casi seguro» a «imposible».
+t Certeza|Presente|Pasado
+r Casi seguro que sí|He must be tired.|He must have left.
+r Es posible|She may / might / could be ill.|She may / might / could have forgotten.
+r Casi seguro que no|It can't be true.|He can't have done it.
+p En español usamos «debe de», «puede que» y «no puede ser que». Lo contrario de «must» para deducir es «can't», no «mustn't».
+x They must have taken the wrong road.|Deben de haber tomado el camino equivocado.
+x She can't have seen us. She'd have waved.|No puede habernos visto. Habría saludado.
+! It mustn't be true.|It can't be true.|«Mustn't» expresa prohibición.
+! He must had forgotten.|He must have forgotten.|Después de un modal siempre va «have», nunca «had» ni «has».
+@q
+The lights are off. They ___ be at home.|can't;mustn't;shouldn't to|La evidencia indica que es casi imposible.
+She has three jobs. She ___ be exhausted.|must;can't;mustn't|Es una deducción casi segura.
+He isn't answering. He ___ be asleep, I'm not sure.|might;must;can't|«I'm not sure» indica simple posibilidad.
+Someone ___ have left the door open. The cat is gone!|must;can't;should to|Es la única explicación lógica.
+You can't have ___ my brother. He's in Peru.|seen;saw;see|Después de «have» va el participio.
+They might have ___ the bus.|missed;miss;missing|Después de «have» va el participio.
+He must ___ very rich to buy that.|be;is;been|Después de un modal va la forma base.
+I can't figure ___ how it works.|out;up;off|«Figure out» es averiguar.
+@s
+She must be very tired.|Debe de estar muy cansada.
+They must have forgotten the meeting.|Deben de haber olvidado la reunión.
+It can't be true.|No puede ser verdad.|That can't be true;It cannot be true
+He might have missed the train.|Puede que haya perdido el tren.|He may have missed the train;He could have missed the train
+There is no evidence against him.|No hay pruebas contra él.|There isn't any evidence against him
+I can't figure out what this means.|No logro descifrar qué significa esto.
+Someone must have taken my umbrella.|Alguien debe de haberse llevado mi paraguas.
+It is unlikely that they know the truth.|Es improbable que sepan la verdad.
+@d El pastel desaparecido|Harriet
+A The cake was here ten minutes ago, and now it's gone!|¡El pastel estaba aquí hace diez minutos y ya no está!
++ Someone must have taken it. Who was in the kitchen?|Alguien debe de haberlo tomado. ¿Quién estaba en la cocina?
+- Someone must had taken it.|Después de un modal va «have», no «had».
+- Someone must take it.|Eso expresa obligación en el presente. La deducción sobre el pasado es «must have taken».
+A Only Tom, but he's allergic to nuts.|Solo Tom, pero es alérgico a las nueces.
++ Then it can't have been him. The cake was full of nuts.|Entonces no pudo haber sido él. El pastel estaba lleno de nueces.
+- Then it mustn't have been him.|Para lo imposible se usa «can't have», no «mustn't have».
+- Then it can't has been him.|Después de «can't» va «have», sin conjugar.
+A Wait, look at the floor. There are crumbs near the dog's bed.|Espera, mira el suelo. Hay migas cerca de la cama del perro.
++ And he's wagging his tail. He might be guilty!|Y está moviendo la cola. ¡Puede que sea culpable!
+- And he's wagging his tail. He might is guilty!|Después de «might» va «be».
+- And he's wagging his tail. He might to be guilty!|Después de «might» no va «to».
+A Case closed, detective.|Caso cerrado, detective.
+@r The ship without a crew
+In December 1872, sailors on a British ship noticed another vessel moving strangely in the Atlantic. When they went on board the Mary Celeste, they found nobody. The cargo was almost untouched, there was food for six months and the crew's belongings were still in place. Only the lifeboat, some instruments and ten people were missing.
+What could have happened? It can't have been pirates, most historians agree, because nothing valuable had been taken. Some newspapers suggested a sea monster, which says more about newspapers than about the sea. A more convincing theory concerns the cargo: 1,701 barrels of alcohol. Several were empty, and the vapour may have frightened the captain into believing that the ship was about to explode. He might have ordered everyone into the lifeboat, tied to the ship by a rope. If the rope broke, they would have watched their own ship sail away.
+It is a sad explanation, and an elegant one. But nobody was there to confirm it, so it must remain what it is: a very good guess.
+? Why do historians reject the pirate theory?|Valuable things were still there.;Pirates didn't exist then.;The crew were armed.|«Nothing valuable had been taken».
+? What is the writer's attitude to the sea monster story?|It is ridiculous.;It is convincing.;It is frightening.|«Says more about newspapers than about the sea» es una ironía.
+? According to the main theory, why did the crew leave?|They feared an explosion.;They were out of food.;They saw another ship.|El capitán pudo creer que el barco iba a explotar.
+? How certain is the explanation?|It is plausible but unproven.;It has been proved.;It is impossible.|«A very good guess».
+@w Describe un misterio, real o inventado, y especula sobre lo que pudo haber pasado.|80|Usas «must have» o «can't have»=\b(must|can't|cannot|couldn't) have\b;Usas «might», «may» o «could have»=\b(might|may|could) have\b;Usas vocabulario de investigación=\b(evidence|clue|suspect|witness|theory|prove|disappeared?)\b
+m Last month my neighbor's red bicycle disappeared from a locked garage. There was no evidence of a break-in, so the thief must have had a key. It can't have been her son because he was abroad. One witness saw a man with a large box, but it might have been the postman. My theory is simple: she may have left the bicycle outside the shop and forgotten about it. Two days later, the baker called. Guess what he had found!
+
+# b2-4|Medios y debate|Defender una opinión y matizar argumentos|megaphone
+@v
+although|conj|aunque|*Although* it was late, we stayed.|Aunque era tarde, nos quedamos.
+despite|prep|a pesar de|*Despite* the rain, they played.|A pesar de la lluvia, jugaron.
+however|adv|sin embargo|It's cheap; *however*, it breaks easily.|Es barato; sin embargo, se rompe fácil.
+whereas|conj|mientras que|I like tea, *whereas* he prefers coffee.|Me gusta el té, mientras que él prefiere el café.
+biased|adj|parcial; sesgado|The report was *biased*.|El informe era parcial.
+source|n|fuente|Always check the *source*.|Verifica siempre la fuente.
+argument|n|argumento; discusión|That's a weak *argument*.|Ese es un argumento débil.
+issue|n|asunto; problema|It's a complex *issue*.|Es un asunto complejo.
+claim|v|afirmar; sostener|He *claims* to be innocent.|Afirma ser inocente.
+point of view|n|punto de vista|I see your *point of view*.|Entiendo tu punto de vista.
+convince|v|convencer|You haven't *convinced* me.|No me has convencido.
+misleading|adj|engañoso|The title is *misleading*.|El título es engañoso.
+furthermore|adv|además|It's slow; *furthermore*, it's noisy.|Es lento; además, es ruidoso.
+on the whole|phr|en general|*On the whole*, I agree.|En general, estoy de acuerdo.
+@g Conectores de contraste
+p Expresan ideas parecidas, pero cada uno exige una estructura distinta después. Ahí es donde se cometen los errores.
+t Conector|Va seguido de|Ejemplo
+r although / even though|sujeto + verbo|Although it was cold, we swam.
+r despite / in spite of|sustantivo o -ing|Despite the cold, we swam.
+r despite the fact that|sujeto + verbo|Despite the fact that it was cold...
+r however|una frase nueva, con coma|It was cold. However, we swam.
+r whereas / while|sujeto + verbo (compara)|She swam, whereas I watched.
+p «Despite» nunca lleva «of». Con «although» no pongas también «but» en la otra parte.
+x Despite being tired, she finished the race.|A pesar de estar cansada, terminó la carrera.
+x In spite of the price, it sold well.|A pesar del precio, se vendió bien.
+! Despite of the rain|Despite the rain / In spite of the rain|Son dos expresiones distintas; no se mezclan.
+! Although it rained, but we went.|Although it rained, we went.|Un solo conector basta.
+@q
+___ it was expensive, we bought it.|Although;Despite;However|Va seguido de sujeto y verbo.
+___ the noise, he fell asleep.|Despite;Although;Whereas|Va seguido de un sustantivo.
+In spite ___ his age, he runs marathons.|of;to;(nada)|«In spite of» siempre lleva «of».
+The plan is good. ___, it is too expensive.|However;Although;Despite|Inicia una frase nueva y va con coma.
+She's outgoing, ___ her sister is shy.|whereas;despite;however|Compara dos hechos con sujeto y verbo.
+Despite ___ hard, he failed.|studying;he studied;study|Después de «despite» va sustantivo o -ing.
+He claims ___ a doctor.|to be;being;be|«Claim» va seguido de «to» + verbo.
+Even ___ I disagree, I respect your opinion.|though;so;if only|«Even though» refuerza el contraste.
+@s
+Although it was raining, we went for a walk.|Aunque llovía, fuimos a caminar.|We went for a walk although it was raining;Even though it was raining, we went for a walk
+Despite the price, it is worth buying.|A pesar del precio, vale la pena comprarlo.|In spite of the price, it is worth buying
+I see your point, but I disagree.|Entiendo tu argumento, pero no estoy de acuerdo.|I see your point but I don't agree
+The headline was misleading.|El titular era engañoso.
+You should always check your sources.|Siempre deberías verificar tus fuentes.
+On the whole, the results are positive.|En general, los resultados son positivos.
+She likes the city, whereas I prefer the countryside.|A ella le gusta la ciudad, mientras que yo prefiero el campo.
+You will never convince me.|Nunca me convencerás.
+@d Debate en la cafetería|Oscar
+A I think social media should be banned for children under sixteen.|Creo que las redes sociales deberían prohibirse a menores de dieciséis.
++ I see your point. However, wouldn't it be better to teach them to use it?|Entiendo tu argumento. Sin embargo, ¿no sería mejor enseñarles a usarlas?
+- I see your point. Although, wouldn't it be better to teach them?|«Although» no puede iniciar una frase independiente. Usa «however».
+- You are wrong. Teach them.|Es demasiado tajante. En un debate conviene reconocer primero el argumento del otro.
+A Maybe, but despite all the lessons, they still spend hours on it.|Quizá, pero a pesar de todas las clases, siguen pasando horas ahí.
++ That's true. On the other hand, many adults do exactly the same.|Es cierto. Por otra parte, muchos adultos hacen exactamente lo mismo.
+- That's true. In the other hand, many adults do the same.|La expresión es «on the other hand».
+- That's true. Despite many adults do the same.|Después de «despite» no va sujeto + verbo.
+A Fair enough! So where would you draw the line?|¡Tienes razón! ¿Y dónde pondrías el límite?
++ I'd say no phones at night, even though it's hard to control.|Yo diría que nada de teléfonos de noche, aunque sea difícil de controlar.
+- I'd say no phones at night, despite it's hard to control.|«Despite» + sujeto y verbo es incorrecto. Usa «even though».
+- I'd say no phones at night, even it's hard to control.|Falta «though»: «even though».
+A That sounds reasonable. We should have run for parliament!|Suena razonable. ¡Debimos presentarnos al parlamento!
+@r Why we click on bad news
+Ask people what kind of news they want and most will say: more balance, more solutions, fewer disasters. Watch what they actually click on, however, and a different picture appears. One large study of online headlines found that each additional negative word increased the number of clicks, whereas positive words had the opposite effect.
+Although it is tempting to blame journalists, the explanation may lie in our evolution. An ancestor who ignored good news lost an apple; one who ignored bad news lost his life. Despite living in far safer conditions, we have kept the same alarm system.
+Some editors claim they are simply giving the public what it wants. That argument is not entirely false, but it is convenient. A restaurant that served only sugar could say the same. On the whole, researchers recommend two modest habits: reading beyond the headline and deciding beforehand how much time to spend on the news. Neither will save the world. They might, however, save your evening.
+? What contrast does the first paragraph describe?|what people say versus what they click on;old news versus new news;journalists versus readers|Dicen querer equilibrio, pero hacen clic en lo negativo.
+? Why do we pay attention to bad news, according to the text?|It used to help us survive.;Journalists force us to.;It is better written.|El antepasado que ignoraba una amenaza perdía la vida.
+? What does the restaurant comparison suggest?|Popularity doesn't justify a harmful product.;People should eat less sugar.;Editors own restaurants.|Que algo guste no significa que sea bueno ofrecerlo sin más.
+? How does the writer describe the recommended habits?|small but useful;revolutionary;useless|«Modest habits» que no salvarán el mundo, pero sí tu noche.
+@w ¿Deberían las escuelas prohibir los teléfonos? Escribe un texto de opinión equilibrado.|80|Usas «although», «even though» o «whereas»=\b(although|even though|whereas)\b;Usas «despite» o «in spite of»=\b(despite|in spite of)\b;Usas «however» u «on the other hand»=\b(however|on the other hand|nevertheless)\b;Cierras con una conclusión=\b(in conclusion|on the whole|to sum up|overall|all in all)\b
+m Many schools have recently banned phones. Although some parents complain, there are good reasons for this decision. Students concentrate better and talk more to each other during breaks. On the other hand, phones can be useful tools in class, especially where there are no computers. Despite these advantages, most teachers say that messages and games are a constant distraction. Furthermore, children already spend many hours looking at screens at home. On the whole, I believe phones should stay in the bag unless the teacher asks for them.
+
+# b2-5|Ciencia e innovación|Explicar procesos y servicios que encargas|flask
+@v
+research|n|investigación|The *research* took ten years.|La investigación duró diez años.
+experiment|n|experimento|The *experiment* failed twice.|El experimento falló dos veces.
+develop|v|desarrollar|They are *developing* a new vaccine.|Están desarrollando una vacuna nueva.
+improve|v|mejorar|Sleep *improves* your memory.|Dormir mejora la memoria.
+cure|n|cura|There is still no *cure*.|Todavía no hay cura.
+engineer|n|ingeniero|The *engineer* checked the bridge.|El ingeniero revisó el puente.
+data|n|datos|The *data* is stored safely.|Los datos se guardan de forma segura.
+tool|n|herramienta|Fire was our first *tool*.|El fuego fue nuestra primera herramienta.
+measure|v|medir|This device *measures* pressure.|Este aparato mide la presión.
+breakthrough|n|avance decisivo|It was a medical *breakthrough*.|Fue un avance médico decisivo.
+reliable|adj|confiable; responsable|We need *reliable* results.|Necesitamos resultados confiables.
+carry out|phr|llevar a cabo|They *carried out* a survey.|Llevaron a cabo una encuesta.
+repair|v|reparar|I had my watch *repaired*.|Mandé reparar mi reloj.
+raw material|n|materia prima|Wood is the main *raw material*.|La madera es la principal materia prima.
+@g Pasiva avanzada y «have something done»
+p La pasiva también se combina con tiempos continuos, modales e infinitivos. Y para decir que encargas algo a otra persona se usa «have / get something done».
+t Forma|Estructura|Ejemplo
+r Continua|is being + participio|The lab is being cleaned.
+r Con modal|can / must be + participio|It must be tested.
+r Impersonal|It is said that... / He is said to...|He is said to be a genius.
+r Encargo|have + objeto + participio|I had my hair cut.
+p Fíjate en la diferencia: «I cut my hair» (lo corté yo) y «I had my hair cut» (me lo cortaron). En español decimos «me corté el pelo» para ambas.
+x We're having the roof repaired this week.|Esta semana nos están reparando el techo.
+x The results should be published soon.|Los resultados deberían publicarse pronto.
+! I cut my hair at the hairdresser's.|I had my hair cut at the hairdresser's.|Si lo hizo otra persona, usa «have something done».
+! It is being test.|It is being tested.|La pasiva siempre termina en participio.
+@q
+The samples are ___ analyzed at the moment.|being;been;be|La pasiva continua lleva «being».
+This medicine must be ___ with food.|taken;took;take|La pasiva con modal usa el participio.
+I need to have my car ___.|repaired;repair;repairing|«Have» + objeto + participio.
+She ___ her photo taken yesterday.|had;did;was|El encargo en pasado es «had».
+He is said ___ the best surgeon in the country.|to be;being;that is|«Be said» va seguido de «to» + verbo.
+Coffee is believed ___ from Ethiopia.|to come;coming;that comes|«Be believed» va seguido de «to» + verbo.
+The survey was carried ___ in March.|out;on;off|«Carry out» es llevar a cabo.
+The bridge can't be ___ until it's safe.|used;use;using|La pasiva con modal usa el participio.
+@s
+The results are being analyzed now.|Los resultados se están analizando ahora.|The results are being analysed now
+I had my hair cut yesterday.|Me corté el pelo ayer (en la peluquería).|Yesterday I had my hair cut;I got my hair cut yesterday
+This experiment must be repeated.|Este experimento debe repetirse.
+We are having the kitchen painted.|Nos están pintando la cocina.
+It is said that he speaks ten languages.|Se dice que habla diez idiomas.|He is said to speak ten languages
+The research was carried out in Chile.|La investigación se llevó a cabo en Chile.
+A cure has not been found yet.|Todavía no se ha encontrado una cura.|A cure hasn't been found yet;No cure has been found yet
+You should have your eyes tested.|Deberías hacerte un examen de la vista.
+@d Visita al laboratorio|Dra. Lindqvist
+A Welcome to the lab. Please don't touch the glass tubes.|Bienvenido al laboratorio. No toque los tubos de vidrio, por favor.
++ Of course. What is being tested in here?|Por supuesto. ¿Qué se está probando aquí?
+- Of course. What is testing in here?|Lo que se prueba no actúa: «is being tested».
+- Of course. What is been tested in here?|La pasiva continua lleva «being», no «been».
+A A plastic made from seaweed. It's thought to disappear in six weeks.|Un plástico hecho de algas. Se cree que desaparece en seis semanas.
++ Amazing! Can it be used for food packaging?|¡Asombroso! ¿Se puede usar para envasar alimentos?
+- Amazing! Can it be use for food packaging?|La pasiva necesita el participio: «used».
+- Amazing! Can be it used for food packaging?|El orden es modal + sujeto + be: «Can it be used».
+A Not yet. We need to have it approved first.|Todavía no. Primero tenemos que hacer que lo aprueben.
++ And how long will that take?|¿Y cuánto tardará eso?
+- And how long will take that?|En la pregunta el sujeto va después del auxiliar: «will that take».
+- And how much time will that last?|Para lo que tarda un proceso se usa «take».
+A About two years. Science is slow, but it gets there.|Unos dos años. La ciencia es lenta, pero llega.
+@r The accident in the dish
+In September 1928, Alexander Fleming returned from his holiday to a laboratory that could charitably be described as untidy. Before leaving, he had left some dishes of bacteria on a bench. One of them had been contaminated by a mould, and around the mould the bacteria had died.
+The story is usually told as a lucky accident, and luck was certainly involved. But mouldy dishes had been thrown away by scientists for decades. What Fleming did was look twice. He named the substance penicillin, published his results and, unable to purify it, moved on.
+More than ten years passed before a team in Oxford, led by Howard Florey and Ernst Chain, turned it into a medicine. Equipment was built from bathtubs and milk churns because of the war. The first patient, a policeman, improved dramatically, but there was so little of the drug that it had to be recovered from his urine; when it ran out, he died. By 1944 it was being produced in enormous quantities. Millions of lives are said to have been saved by it. Fleming himself always warned that bacteria would learn to resist it if it was misused. He was right about that too.
+? What does "charitably be described as untidy" suggest?|The lab was a real mess.;The lab was very clean.;The lab was a charity.|Es una forma irónica de decir que era un desastre.
+? What was special about Fleming, according to the text?|He paid attention to what others ignored.;He was the luckiest.;He produced the medicine himself.|«What Fleming did was look twice».
+? Why did the first patient die?|There wasn't enough of the drug.;The drug didn't work.;The hospital was bombed.|«When it ran out, he died».
+? What did Fleming warn about?|Bacteria could become resistant.;Penicillin was too expensive.;The war would continue.|«Bacteria would learn to resist it if it was misused».
+@w Explica un invento o descubrimiento importante: cómo surgió, cómo se usa y por qué importa.|80|Usas la pasiva en pasado=\b(was|were) ((first|originally|later|finally) )?[a-z]+(ed|en|t|wn|de|lt|nd|ne)\b;Usas la pasiva con un modal o en presente=\b(can|must|should|could|will) be [a-z]+|\b(is|are) (being )?[a-z]+(ed|en|t|wn|de|ne)\b;Usas vocabulario científico=\b(research|experiment|develop(ed)?|discover(ed|y)?|invent(ed|ion)?|data|tool|breakthrough|scientists?|engineers?)\b
+m The bicycle is a simple invention that changed society. The first version was built in Germany in 1817 and it had no pedals. It was later developed by French and British engineers, who added pedals, a chain and rubber tyres. Bicycles are used today by millions of people, and they can be repaired with a few basic tools. They are cheap, quiet and clean. In many countries they were also said to give women more freedom, because they could travel alone.
+
+# b2-6|Dinero y metas|Proyectar el futuro con precisión|coins
+@v
+budget|n|presupuesto|We have a small *budget*.|Tenemos un presupuesto pequeño.
+debt|n|deuda|I'll have paid off my *debt* by June.|Habré pagado mi deuda para junio.
+loan|n|préstamo|The bank refused the *loan*.|El banco rechazó el préstamo.
+invest|v|invertir|She *invested* in a small bakery.|Invirtió en una pequeña panadería.
+income|n|ingresos|His *income* has fallen.|Sus ingresos han bajado.
+borrow|v|pedir prestado|Can I *borrow* your pen?|¿Me prestas tu bolígrafo?
+lend|v|prestar|Could you *lend* me ten dollars?|¿Podrías prestarme diez dólares?
+owe|v|deber (dinero)|You *owe* me a coffee.|Me debes un café.
+savings|n|ahorros|My *savings* are in the bank.|Mis ahorros están en el banco.
+tax|n|impuesto|The price includes *tax*.|El precio incluye impuestos.
+retire|v|jubilarse|He'll *retire* at sixty-five.|Se jubilará a los sesenta y cinco.
+goal|n|meta; objetivo|My *goal* is to save a little each month.|Mi meta es ahorrar un poco cada mes.
+profit|n|ganancia; beneficio|The shop made a *profit*.|La tienda obtuvo ganancias.
+by|prep|para (antes de una fecha); por|I'll finish *by* Friday.|Terminaré para el viernes.
+@g Futuro continuo y futuro perfecto
+p Permiten situarte en un punto del futuro y describir qué estará ocurriendo o qué ya habrá terminado para entonces.
+t Tiempo|Forma|Ejemplo
+r Futuro continuo|will be + -ing|This time tomorrow I'll be flying.
+r Futuro perfecto|will have + participio|By 2030 I'll have finished my degree.
+r Perfecto continuo|will have been + -ing|In May I'll have been working here for ten years.
+p «By» marca el límite: a más tardar en ese momento. «Until» marca duración hasta un momento: «I'll work until six» (trabajo hasta las seis) y «I'll finish by six» (termino a las seis o antes).
+x Don't call at eight. We'll be having dinner.|No llames a las ocho. Estaremos cenando.
+x By the time you read this, I'll have left.|Para cuando leas esto, me habré ido.
+! Can you borrow me a pen?|Can you lend me a pen?|«Lend» es dar prestado; «borrow» es recibir prestado.
+! I'll finish it until Friday.|I'll finish it by Friday.|Una fecha límite se expresa con «by».
+@q
+This time next week, I ___ on a beach.|will be lying;will lie;lie|Acción en curso en un momento futuro.
+By December, she ___ her loan.|will have paid;will be paying;pays|Estará terminado antes de diciembre.
+I need the report ___ Monday at the latest.|by;until;since|Es una fecha límite.
+Could you ___ me your bike?|lend;borrow;owe|Tú la das: «lend».
+Can I ___ your charger?|borrow;lend;owe|Yo lo recibo: «borrow».
+Next year we ___ married for twenty years.|will have been;will be being;are|Duración acumulada en un punto futuro.
+We'll be waiting here ___ you come back.|until;by;for|La acción dura hasta ese momento.
+In 2050 people will ___ longer.|be living;have live;living|Después de «will» va «be» + -ing.
+@s
+This time tomorrow I will be flying to Rome.|Mañana a esta hora estaré volando a Roma.|I will be flying to Rome this time tomorrow
+I will have finished by Friday.|Habré terminado para el viernes.|By Friday I will have finished
+Can I borrow some money?|¿Me prestas dinero?|Could I borrow some money;Can you lend me some money
+She lent me her car for the weekend.|Ella me prestó su auto el fin de semana.
+We need to stick to our budget.|Tenemos que ceñirnos a nuestro presupuesto.
+How much do I owe you?|¿Cuánto te debo?
+By 2040 many jobs will have disappeared.|Para 2040 muchos empleos habrán desaparecido.|Many jobs will have disappeared by 2040
+He has invested all his savings in the business.|Ha invertido todos sus ahorros en el negocio.
+@d Cita en el banco|Asesora
+A So you'd like to apply for a loan. What is it for?|Entonces desea solicitar un préstamo. ¿Para qué es?
++ I'm opening a small bakery, and I'd like to borrow twenty thousand dollars.|Voy a abrir una panadería pequeña y quisiera pedir prestados veinte mil dólares.
+- I'm opening a bakery, and I'd like to lend twenty thousand dollars.|«Lend» es prestar a otro. Pedir prestado es «borrow».
+- I'm opening a bakery, and I'd like you borrow me the money.|«Borrow» no significa «prestarme». Sería «I'd like you to lend me».
+A When do you expect to make a profit?|¿Cuándo espera obtener ganancias?
++ By the end of next year, we'll have covered our costs.|Para finales del próximo año habremos cubierto los costos.
+- Until the end of next year, we'll have covered our costs.|La fecha límite va con «by».
+- By the end of next year, we'll have cover our costs.|Después de «will have» va el participio: «covered».
+A And how will you be repaying the loan?|¿Y cómo irá pagando el préstamo?
++ I'll be paying a fixed amount every month.|Pagaré una cantidad fija cada mes.
+- I'll be pay a fixed amount every month.|Después de «will be» va -ing: «paying».
+- I'll been paying a fixed amount every month.|La forma es «I'll be paying».
+A Good. Send me your business plan by Thursday, please.|Bien. Envíeme su plan de negocio antes del jueves, por favor.
+@r A letter to your future self
+Every January, the students of a secondary school in Rotterdam write a letter to themselves. The letters are sealed and posted exactly ten years later. By the time they arrive, the writers will have moved house, changed their minds and, in most cases, completely forgotten.
+The project's founder, an economics teacher, had a practical aim. "Teenagers don't save, because the person who'll be spending the money feels like a stranger," she explains. Psychologists agree. In one well-known experiment, people who were shown a digitally aged picture of their own face decided to put considerably more money into their retirement savings.
+The letters themselves are rarely about money. "I hope you'll be living near water," wrote one boy in 2009. Another asked, "Will you have forgiven Dad by now?" When the envelopes landed ten years later, some people laughed and some had to sit down. One woman wrote back to the school. "I've been a stranger to that girl," she said. "She expected so much of me. I'll be starting a course in September. I think I owe her that."
+? What happens to the letters?|They are sent ten years later.;They are read in class.;They are destroyed.|«Posted exactly ten years later».
+? Why don't teenagers save, according to the teacher?|They don't identify with their future self.;They have no income.;They dislike banks.|Quien gastará ese dinero «feels like a stranger».
+? What did the experiment show?|Seeing an older self encouraged saving.;Old people save more.;Photos make people spend.|Quienes vieron su rostro envejecido ahorraron más.
+? What effect did the letter have on the woman?|It pushed her to make a change.;It made her angry.;None.|«I'll be starting a course in September. I think I owe her that».
+@w Describe tu vida dentro de diez años: qué estarás haciendo y qué habrás logrado.|75|Usas el futuro continuo=\b(will|'ll|won't) (probably |still )?be [a-z]+ing\b;Usas el futuro perfecto=\b(will|'ll|won't) (probably |already |finally )?have [a-z]+;Usas «by» con un plazo=\bby (then|the|that|20\d\d|next|my|january|december|june)\b
+m In ten years' time I'll probably be living in a small house near the mountains. By then I'll have paid off my student debt and I'll have saved enough money to work part-time. I'll still be teaching, but I'll be spending more time on my garden. By 2036 I'll have written my first book, even if nobody reads it. I hope I won't be checking my phone every five minutes. That is probably my most difficult goal.
+
+# b2-7|Phrasal verbs en acción|Sonar natural con verbos de uso diario|puzzle
+@v
+look after|phr|cuidar de|I *look after* my niece on Fridays.|Cuido a mi sobrina los viernes.
+look forward to|phr|esperar con ganas|I *look forward to* meeting you.|Espero con ganas conocerte.
+put off|phr|aplazar; posponer|Don't *put off* the dentist again.|No vuelvas a aplazar el dentista.
+run out of|phr|quedarse sin|We've *run out of* milk.|Nos quedamos sin leche.
+pick up|phr|recoger; pasar a buscar|I'll *pick up* the kids at five.|Recogeré a los niños a las cinco.
+find out|phr|averiguar; enterarse|How did you *find out*?|¿Cómo te enteraste?
+break down|phr|averiarse; derrumbarse|The car *broke down* on the motorway.|El auto se averió en la autopista.
+get over|phr|superar; recuperarse de|It took me months to *get over* it.|Tardé meses en superarlo.
+bring up|phr|criar; sacar (un tema)|She *brought up* three children alone.|Crio sola a tres hijos.
+come across|phr|encontrarse con (por casualidad)|I *came across* an old photo.|Me encontré una foto vieja.
+put up with|phr|aguantar; soportar|I can't *put up with* the noise.|No soporto el ruido.
+throw away|phr|tirar (a la basura)|Don't *throw away* the box.|No tires la caja.
+call off|phr|cancelar|They *called off* the match.|Cancelaron el partido.
+take up|phr|empezar (una afición); ocupar (espacio)|He *took up* yoga at sixty.|Empezó yoga a los sesenta.
+@g ¿Se separan o no?
+p Un phrasal verb es un verbo con una partícula que cambia su sentido. Los que llevan objeto se dividen en dos grupos.
+t Tipo|Regla|Ejemplo
+r Separable|el objeto puede ir en medio|Turn the light off. / Turn off the light.
+r Separable + pronombre|el pronombre va obligatoriamente en medio|Turn it off.
+r Inseparable|nunca se separa|Look after the baby. / Look after her.
+r De tres partes|nunca se separa|put up with it
+r Sin objeto|no lleva complemento|The car broke down.
+p Separables: put off, pick up, throw away, call off, bring up, turn down, take up. Inseparables: look after, come across, get over, run out of, look forward to.
+x If you don't need it, throw it away.|Si no lo necesitas, tíralo.
+x I'm looking forward to seeing you.|Tengo muchas ganas de verte.
+! Turn off it.|Turn it off.|El pronombre va entre el verbo y la partícula.
+! I look forward to see you.|I look forward to seeing you.|Aquí «to» es preposición, así que va seguida de -ing.
+@q
+The music is too loud. Turn ___.|it down;down it;it|El pronombre va en medio.
+Who's going to look ___ the dog?|after;for;up|«Look after» es cuidar de.
+I'm looking forward to ___ you.|seeing;see;be seeing|«To» es preposición: va con -ing.
+We've run ___ of petrol.|out;off;away|«Run out of» es quedarse sin algo.
+The match was called ___ because of the snow.|off;out;up|«Call off» es cancelar.
+I came ___ your old letters yesterday.|across;over to;through with|«Come across» es encontrar por casualidad.
+She can't put up ___ his jokes any more.|with;to;of|La expresión completa es «put up with».
+Don't put ___ until tomorrow.|it off;off it;it out|«Put off» es separable y el pronombre va en medio.
+@s
+We have run out of coffee.|Nos quedamos sin café.|We ran out of coffee
+I am looking forward to seeing you.|Tengo muchas ganas de verte.|I look forward to seeing you
+They called off the meeting.|Cancelaron la reunión.|They called the meeting off
+Can you pick me up at the station?|¿Puedes recogerme en la estación?|Can you pick me up from the station
+Don't throw it away.|No lo tires.|Do not throw it away
+My car broke down on the way to work.|Mi auto se averió camino al trabajo.
+How did you find out?|¿Cómo te enteraste?
+I can't put up with this noise.|No soporto este ruido.
+@d Un día complicado|Ruby
+A You're late! What happened?|¡Llegas tarde! ¿Qué pasó?
++ Sorry! My car broke down, and then I ran out of battery.|¡Perdón! Mi auto se averió y luego me quedé sin batería.
+- Sorry! My car broke off, and then I ran out of battery.|«Break off» es desprenderse. Averiarse es «break down».
+- Sorry! My car broke down, and then I finished the battery.|Quedarse sin algo es «run out of».
+A Oh no. Did you hear about tonight's concert?|Ay, no. ¿Supiste lo del concierto de esta noche?
++ No. Don't tell me they've called it off!|No. ¡No me digas que lo cancelaron!
+- No. Don't tell me they've called off it!|El pronombre va en medio: «called it off».
+- No. Don't tell me they've put it away!|«Put away» es guardar. Cancelar es «call off».
+A Just put off until Friday. Can you still come?|Solo lo aplazaron hasta el viernes. ¿Todavía puedes venir?
++ Yes! I've been looking forward to hearing them for months.|¡Sí! Llevo meses con ganas de escucharlos.
+- Yes! I've been looking forward to hear them for months.|Después de «look forward to» va -ing.
+- Yes! I've been looking after hearing them for months.|«Look after» es cuidar.
+A Great. I'll pick you up. No excuses this time!|Genial. Yo te paso a buscar. ¡Sin excusas esta vez!
+@r Throw it away? Think again
+When my grandmother died, it fell to me to clear out her flat. She had never thrown anything away. I came across bags full of other bags, jars of buttons sorted by colour and a radio that had broken down before I was born. I had taken two days off work, and I soon ran out of both boxes and patience.
+On the second afternoon, I opened a drawer and found forty years of birthday cards. She had kept every one we had ever sent her. On the back of each, in pencil, she had written down what we had talked about on the phone that day. "Peter put off his exam." "Anna is getting over the flu." "Bring up the subject of the summer house GENTLY."
+I had been putting off my own feelings with cardboard and tape. I sat on the floor and read all of them. In the end I gave the furniture away and got rid of the bags, but the cards came home with me. They take up a whole shelf. I look after them now, and I have taken up writing on the back.
+? What kind of person was the grandmother?|someone who kept everything;someone very modern;someone forgetful|«She had never thrown anything away».
+? What had she written on the cards?|notes about phone conversations;recipes;prices|Anotaba lo que habían hablado ese día.
+? What does "putting off my own feelings" mean here?|avoiding them;expressing them;understanding them|«Put off» es aplazar: se mantenía ocupado para no sentir.
+? What has the writer started doing?|writing notes on cards;collecting buttons;repairing radios|«I have taken up writing on the back».
+@w Cuenta un día en el que todo salió mal usando al menos cuatro phrasal verbs.|75|Usas al menos dos phrasal verbs=\b(look\w* after|look\w* forward|put\w* off|r[ua]n\w* out|pick\w* up|f[io]\w+nd out|br[eo]\w+k\w* down|got over|get over|br\w+ up|c[ao]me across|put\w* up with|thr\w+ away|call\w* off|t[ao]\w+k up|woke up|wake up|g[eo]t up|gave up|turn\w* (up|down|on|off))\b[^]*\b(look\w* after|look\w* forward|put\w* off|r[ua]n\w* out|pick\w* up|f[io]\w+nd out|br[eo]\w+k\w* down|got over|get over|br\w+ up|c[ao]me across|put\w* up with|thr\w+ away|call\w* off|t[ao]\w+k up|woke up|wake up|g[eo]t up|gave up|turn\w* (up|down|on|off))\b;Usas conectores de secuencia=\b(first|then|after that|later|finally|in the end)\b;Narras en pasado=\b(was|were|had|went|did)\b
+m Last Tuesday was a disaster. First, I woke up late because my phone had run out of battery. Then my car broke down on the motorway and nobody could pick me up. When I finally got to the office, I found out that the meeting had been called off. I couldn't put up with any more bad luck, so I went home. In the end I made some tea, turned the lights off and slept for eleven hours.
+
+# b2-8|Negociar con cortesía|Preguntar, pedir y ceder con tacto|scroll
+@v
+agreement|n|acuerdo|We reached an *agreement*.|Llegamos a un acuerdo.
+offer|n|oferta|It's our final *offer*.|Es nuestra oferta final.
+wonder|v|preguntarse|I *wonder* why he left.|Me pregunto por qué se fue.
+appreciate|v|agradecer; valorar|I'd *appreciate* your help.|Agradecería tu ayuda.
+compromise|n|punto medio; acuerdo mutuo|We found a *compromise*.|Encontramos un punto medio.
+issue|n|asunto; problema|There's one more *issue* to discuss.|Queda un asunto más por discutir.
+available|adj|disponible|Are you *available* on Monday?|¿Estás disponible el lunes?
+reasonable|adj|razonable|That's a *reasonable* price.|Es un precio razonable.
+delivery|n|entrega|*Delivery* takes three days.|La entrega tarda tres días.
+supplier|n|proveedor|We changed our *supplier*.|Cambiamos de proveedor.
+unfortunately|adv|lamentablemente|*Unfortunately*, we're fully booked.|Lamentablemente, estamos completos.
+in advance|adv|por adelantado; con antelación|Please pay *in advance*.|Pague por adelantado, por favor.
+as long as|conj|siempre que; con tal de que|You can stay *as long as* you're quiet.|Puedes quedarte siempre que no hagas ruido.
+sign|v|firmar|Please *sign* here.|Firme aquí, por favor.
+@g Preguntas indirectas y lenguaje diplomático
+p En contextos profesionales, una pregunta directa puede sonar brusca. La pregunta indirecta añade una introducción amable y después usa el orden de una afirmación.
+t Directa|Indirecta
+r Where is the office?|Could you tell me where the office is?
+r When does it start?|Do you know when it starts?
+r Is it possible to pay later?|I was wondering if it would be possible to pay later.
+r What do you want?|I'd like to know what you want.
+p Para suavizar desacuerdos: «I'm afraid...» (me temo que), «I see what you mean, but...», «That might be a bit difficult». Para poner condiciones: «as long as», «provided that», «unless».
+x Do you have any idea how much it costs?|¿Tiene idea de cuánto cuesta?
+x I'm afraid we can't accept that offer.|Me temo que no podemos aceptar esa oferta.
+! Could you tell me where is the bank?|Could you tell me where the bank is?|Dentro de la pregunta indirecta no se invierte el orden.
+! Do you know when does it start?|Do you know when it starts?|El auxiliar «does» desaparece y la -s vuelve al verbo.
+@q
+Could you tell me where ___?|the station is;is the station;does the station is|En la pregunta indirecta el orden es sujeto + verbo.
+Do you know what time ___?|it opens;does it open;opens it|Desaparece «does» y el verbo recupera la -s.
+I was wondering ___ you could help me.|if;that;what|Pregunta de sí o no: «if» o «whether».
+I'm ___ we don't have any rooms left.|afraid;fear;scared of|«I'm afraid» introduce malas noticias con cortesía.
+We'll sign, ___ the price doesn't change.|as long as;unless;despite|Expresa la condición: «siempre que».
+Would you mind ___ me the details?|sending;to send;send|«Mind» va con -ing.
+I'd appreciate ___ if you could reply today.|it;that;you|La fórmula fija es «I'd appreciate it if».
+Can I ask how much ___?|this costs;does this cost;costs this|Orden de afirmación, sin auxiliar.
+@s
+Could you tell me where the station is?|¿Podría decirme dónde está la estación?|Can you tell me where the station is
+I was wondering if you could help me.|Me preguntaba si podría ayudarme.|I was wondering whether you could help me
+I'm afraid that is not possible.|Me temo que eso no es posible.|I'm afraid that's not possible;I'm afraid that isn't possible
+Do you know what time it starts?|¿Sabe a qué hora empieza?|Do you know when it starts
+I would appreciate it if you could reply soon.|Le agradecería que respondiera pronto.
+We can accept, as long as you deliver on time.|Podemos aceptar, siempre que entreguen a tiempo.
+Would you mind speaking more slowly?|¿Le importaría hablar más despacio?
+Let's meet in the middle.|Busquemos un punto medio.
+@d Negociación con un proveedor|Sr. Keane
+A So, our price is twelve dollars per unit.|Bien, nuestro precio es de doce dólares por unidad.
++ I see. I was wondering if there was any room for negotiation.|Entiendo. Me preguntaba si habría margen de negociación.
+- That's too much. Lower it.|Es demasiado brusco para una negociación. Suaviza con «I was wondering if...».
+- I was wondering is there any room for negotiation.|Falta «if» y sobra la inversión: «if there was».
+A That depends on the quantity. How many do you need?|Depende de la cantidad. ¿Cuántas necesita?
++ We'd order five thousand, provided that you could deliver by March.|Pediríamos cinco mil, siempre que pudieran entregar para marzo.
+- We'd order five thousand, unless you could deliver by March.|«Unless» significa «a menos que»: dices lo contrario.
+- We'd order five thousand if you would deliver until March.|El plazo va con «by», no con «until».
+A March is tight. I could offer ten fifty with delivery in April.|Marzo es muy justo. Podría ofrecer diez cincuenta con entrega en abril.
++ I'm afraid April would be too late. Could we meet in the middle?|Me temo que abril sería demasiado tarde. ¿Podríamos buscar un punto medio?
+- I'm afraid of April. Could we meet in the middle?|«I'm afraid of» es tener miedo. Aquí es «I'm afraid (that)...».
+- April no. We meet in the middle?|Es demasiado abrupto, y falta el auxiliar «could».
+A Half in March and half in April, at ten fifty. Do we have a deal?|La mitad en marzo y la mitad en abril, a diez cincuenta. ¿Trato hecho?
+@r The art of saying no in English
+A Spanish engineer once told me that her first year in London was a series of mysterious failures. Her British colleagues had seemed delighted with her ideas. "That's an interesting proposal," they said. "We'll certainly bear it in mind." Six months later, not one had been adopted.
+What she hadn't been told is that a good deal of professional English works by hinting. "Interesting" may mean "I don't like it". "With all due respect" usually announces that very little respect is due. "I might be wrong, but..." means that the speaker is fairly sure they are right, and "Perhaps you could think about it a little more" is best translated as "Please don't".
+None of this is dishonest, exactly. It is a code, and everyone who grew up with it can read it. Direct speakers find it exhausting; indirect speakers find the alternative alarming. The engineer, who now runs her own team, has found a compromise. "In writing I'm polite," she says. "In person I ask one extra question: 'Just so I'm clear, is that a yes or a no?' You'd be surprised how grateful people are."
+? Why were the engineer's first months "mysterious"?|She misread polite rejections as approval.;Her English was very poor.;Her colleagues were rude.|Creía que gustaban sus ideas, pero nunca se adoptaban.
+? What does "That's interesting" often mean, according to the text?|The speaker isn't convinced.;The speaker is excited.;The speaker needs more time.|«"Interesting" may mean "I don't like it"».
+? What does the writer think of this way of speaking?|It is a code, not a lie.;It is dishonest.;It should be forbidden.|«None of this is dishonest, exactly. It is a code».
+? What is the engineer's solution?|asking directly for a clear answer;being rude in writing;avoiding meetings|«Is that a yes or a no?»
+@w Escribe un correo formal a un proveedor: pides información, propones un cambio y pones una condición.|80|Usas una pregunta indirecta=\b(could you (please )?(tell|let)|i was wondering|do you know|i would like to know|i'd like to know)\b;Suavizas con lenguaje diplomático=\b(i'm afraid|i am afraid|unfortunately|appreciate|would it be possible|would you mind)\b;Pones una condición=\b(as long as|provided that|unless|if)\b;Saludas y te despides con formalidad=\bdear\b[^]*\b(sincerely|faithfully|regards)\b
+m Dear Ms. Porter, Thank you for your offer of 3 May. I was wondering if you could tell me whether the price includes delivery. Unfortunately, the date you suggest is too late for us, as our shop opens on 1 June. Would it be possible to receive the first half of the order in May? We would be happy to pay in advance, as long as the goods arrive by the 25th. I would appreciate it if you could reply this week. Kind regards, Tomás Rey

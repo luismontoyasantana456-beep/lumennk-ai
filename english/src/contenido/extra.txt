@@ -1,0 +1,653 @@
+@nivel
+A1|My name ___ Pedro.|is;are;am|a1-1
+A1|She ___ two brothers.|has;have;is|a1-2
+A1|The class is ___ Monday.|on;in;at|a1-3
+A1|He ___ coffee in the morning.|drinks;drink;drinking|a1-4
+A1|There ___ two banks on this street.|are;is;have|a1-6
+A1|How much ___ these shoes?|are;is;do|a1-7
+A1|Look! The baby ___.|is sleeping;sleeps;sleep|a1-8
+A1|I ___ thirsty. Is there any water?|am;have;do|a1-5
+A2|We ___ to the beach last summer.|went;go;have gone|a2-2
+A2|She didn't ___ me yesterday.|call;called;calls|a2-1
+A2|This hotel is ___ than that one.|cheaper;more cheap;cheapest|a2-4
+A2|You look ill. You ___ see a doctor.|should;should to;ought|a2-5
+A2|I'm going ___ my aunt on Sunday.|to visit;visit;visiting|a2-3
+A2|How ___ sugar do you need?|much;many;few|a2-6
+A2|I was cooking when the phone ___.|rang;was ringing;rings|a2-7
+A2|Have you ___ been to London?|ever;never yet;already ever|a2-8
+B1|I've lived here ___ 2015.|since;for;from|b1-1
+B1|The man ___ car was stolen called the police.|whose;who;which|b1-2
+B1|If it ___ tomorrow, we'll stay at home.|rains;will rain;rained|b1-3
+B1|If I ___ you, I'd accept the offer.|were;am;would be|b1-4
+B1|The bridge ___ in 1890.|was built;built;has built|b1-5
+B1|When we arrived, the train ___.|had left;has left;leaves|b1-6
+B1|I enjoy ___ to music.|listening;to listen;listen|b1-7
+B1|She asked me where I ___.|lived;did live;do live|b1-8
+B2|How long have you been ___ for me?|waiting;waited;wait|b2-1
+B2|If I had known, I ___ you.|would have told;would tell;had told|b2-2
+B2|They aren't answering. They ___ have gone out.|must;can;should to|b2-3
+B2|___ the rain, the match continued.|Despite;Although;However|b2-4
+B2|I need to have my laptop ___.|repaired;repair;repairing|b2-5
+B2|By next June I ___ my degree.|will have finished;will be finish;finish|b2-6
+B2|I'm looking forward to ___ from you.|hearing;hear;have heard|b2-7
+B2|Could you tell me where ___?|the lift is;is the lift;does the lift is|b2-8
+C1|Never ___ such a brilliant performance.|have I seen;I have seen;I saw|c1-1
+C1|___ I need is a few days of silence.|What;That;Which|c1-2
+C1|If I had taken that job, I ___ in Rome now.|would be living;would have lived;had lived|c1-3
+C1|___ in 1920, the theatre needs urgent repairs.|Built;Building;Having built|c1-4
+C1|The results ___ to confirm the hypothesis.|appear;appear that;are appearing that|c1-5
+C1|I suggest that he ___ a specialist.|see;sees;to see|c1-6
+C1|He was going to resign, but he got ___ feet.|cold;wet;frozen|c1-7
+C1|His ___ to compromise ended the talks.|refusal;refuse;refusing of|c1-8
+@verbos
+be|was / were|been|ser; estar
+become|became|become|convertirse en
+begin|began|begun|empezar
+bite|bit|bitten|morder
+blow|blew|blown|soplar
+break|broke|broken|romper
+bring|brought|brought|traer
+build|built|built|construir
+buy|bought|bought|comprar
+catch|caught|caught|atrapar
+choose|chose|chosen|elegir
+come|came|come|venir
+cost|cost|cost|costar
+cut|cut|cut|cortar
+do|did|done|hacer
+draw|drew|drawn|dibujar
+drink|drank|drunk|beber
+drive|drove|driven|conducir
+eat|ate|eaten|comer
+fall|fell|fallen|caer
+feed|fed|fed|alimentar
+feel|felt|felt|sentir
+fight|fought|fought|pelear
+find|found|found|encontrar
+fly|flew|flown|volar
+forget|forgot|forgotten|olvidar
+forgive|forgave|forgiven|perdonar
+freeze|froze|frozen|congelar
+give|gave|given|dar
+go|went|gone|ir
+grow|grew|grown|crecer
+have|had|had|tener
+hear|heard|heard|oír
+hide|hid|hidden|esconder
+hit|hit|hit|golpear
+hold|held|held|sostener
+hurt|hurt|hurt|doler; herir
+keep|kept|kept|guardar; mantener
+know|knew|known|saber; conocer
+lead|led|led|liderar; guiar
+leave|left|left|salir; dejar
+lend|lent|lent|prestar
+let|let|let|permitir
+lose|lost|lost|perder
+make|made|made|hacer; fabricar
+mean|meant|meant|significar
+meet|met|met|conocer; encontrarse
+pay|paid|paid|pagar
+put|put|put|poner
+read|read|read|leer
+ride|rode|ridden|montar
+ring|rang|rung|sonar
+rise|rose|risen|subir; elevarse
+run|ran|run|correr
+say|said|said|decir
+see|saw|seen|ver
+sell|sold|sold|vender
+send|sent|sent|enviar
+shake|shook|shaken|sacudir
+shine|shone|shone|brillar
+shoot|shot|shot|disparar
+show|showed|shown|mostrar
+shut|shut|shut|cerrar
+sing|sang|sung|cantar
+sit|sat|sat|sentarse
+sleep|slept|slept|dormir
+speak|spoke|spoken|hablar
+spend|spent|spent|gastar; pasar (tiempo)
+stand|stood|stood|estar de pie
+steal|stole|stolen|robar
+swim|swam|swum|nadar
+take|took|taken|tomar; llevar
+teach|taught|taught|enseñar
+tell|told|told|decir; contar
+think|thought|thought|pensar
+throw|threw|thrown|lanzar
+understand|understood|understood|entender
+wake|woke|woken|despertar
+wear|wore|worn|llevar puesto
+win|won|won|ganar
+write|wrote|written|escribir
+@falsos
+actually|en realidad|actualmente|currently|*Actually*, I'm not hungry.
+assist|ayudar|asistir|attend|Can I *assist* you?
+attend|asistir a|atender|serve; help|I *attend* two classes a week.
+carpet|alfombra|carpeta|folder|The *carpet* is new.
+casual|informal|casual (por azar)|accidental|Wear *casual* clothes.
+constipated|estreñido|constipado; resfriado|having a cold|He is *constipated*.
+embarrassed|avergonzado|embarazada|pregnant|I was so *embarrassed*!
+exit|salida|éxito|success|Where is the *exit*?
+eventually|al final; con el tiempo|eventualmente|occasionally|*Eventually*, they found it.
+fabric|tela|fábrica|factory|This *fabric* is very soft.
+library|biblioteca|librería|bookshop|I study at the *library*.
+large|grande|largo|long|They have a *large* house.
+lecture|conferencia; clase magistral|lectura|reading|The *lecture* lasted an hour.
+molest|abusar sexualmente de|molestar|bother; annoy|He was accused of *molesting* a victim.
+parents|padres (papá y mamá)|parientes|relatives|My *parents* live here.
+pretend|fingir|pretender|intend|Don't *pretend* to be asleep.
+realize|darse cuenta|realizar|carry out|I *realized* it was late.
+record|grabar; registro|recordar|remember|Can I *record* the class?
+sensible|sensato|sensible|sensitive|Be *sensible* and wait.
+soap|jabón|sopa|soup|Wash your hands with *soap*.
+success|éxito|suceso|event|The party was a *success*.
+support|apoyar|soportar|put up with; stand|My friends *support* me.
+rope|cuerda|ropa|clothes|Tie it with a *rope*.
+sane|cuerdo|sano|healthy|No *sane* person would do that.
+bizarre|extraño|bizarro (valiente)|brave|What a *bizarre* story!
+college|universidad|colegio|school|She goes to *college* in Ohio.
+deception|engaño|decepción|disappointment|It was a cruel *deception*.
+discuss|hablar de; tratar|discutir (pelear)|argue|Let's *discuss* the plan.
+advertisement|anuncio publicitario|advertencia|warning|I saw an *advertisement* on TV.
+argument|discusión|argumento (de una película)|plot|They had an *argument*.
+compromise|acuerdo mutuo|compromiso|commitment|We reached a *compromise*.
+contest|concurso|contestar|answer|She won the *contest*.
+quote|cita textual; citar|cuota|fee; quota|That's a famous *quote*.
+ultimately|en última instancia|últimamente|lately|*Ultimately*, it's your choice.
+idiom|modismo|idioma|language|"Break the ice" is an *idiom*.
+notice|darse cuenta; aviso|noticia|news|Did you *notice* the change?
+rare|poco común|raro (extraño)|strange|It's a *rare* bird.
+resume|reanudar|resumir|summarize|We'll *resume* at two.
+@pares
+ship|sheep|barco|oveja|i corta y relajada / i larga y tensa
+live|leave|vivir|salir|i corta / i larga
+bit|beat|un poco|golpear|i corta / i larga
+full|fool|lleno|tonto|u corta / u larga
+bad|bed|malo|cama|a muy abierta / e
+man|men|hombre|hombres|a muy abierta / e
+cat|cut|gato|cortar|a muy abierta / a breve y central
+hat|hut|sombrero|cabaña|a muy abierta / a breve y central
+vote|boat|votar|barco|v con dientes en el labio / b con los dos labios
+very|berry|muy|baya|v con dientes en el labio / b con los dos labios
+think|sink|pensar|hundirse|lengua entre los dientes / s
+three|tree|tres|árbol|lengua entre los dientes / t
+they|day|ellos|día|th sonora, lengua entre los dientes / d
+yet|jet|todavía|avión a reacción|y suave como «i» / j fuerte
+year|jeer|año|abuchear|y suave / j fuerte
+sip|zip|sorbo|cremallera|s sorda / z con vibración
+price|prize|precio|premio|s sorda / z con vibración
+share|chair|compartir|silla|sh continua / ch con golpe
+shoes|choose|zapatos|elegir|sh continua / ch con golpe
+sun|sung|sol|cantado|n con la lengua arriba / ng atrás
+thin|thing|delgado|cosa|n con la lengua arriba / ng atrás
+ear|year|oreja|año|sin y inicial / con y inicial
+hall|hole|pasillo|agujero|o abierta y larga / diptongo «ou»
+walk|work|caminar|trabajar|o abierta / vocal central larga
+@sonidos
+ɪ|ship, big, live|Una «i» corta y floja, a medio camino hacia la «e». No sonrías.
+iː|sheep, tea, leave|Una «i» larga y tensa. Estira los labios.
+æ|cat, bad, man|Abre la boca como para «a», pero intenta decir «e».
+ʌ|cup, love, money|Una «a» breve y central, con la boca poco abierta.
+ə|about, teacher, today|La «schwa»: vocal neutra y muy débil. Es el sonido más frecuente del inglés.
+ʊ|book, full, good|Una «u» corta y relajada.
+uː|food, blue, fool|Una «u» larga con los labios redondeados.
+ɜː|work, bird, girl|Vocal larga y central. La lengua queda en reposo.
+θ|think, three, bath|Lengua entre los dientes y aire, sin voz. Como la «z» de España.
+ð|this, mother, they|Igual que la anterior, pero con vibración en la garganta.
+v|very, live, seven|Dientes superiores sobre el labio inferior, con vibración. No es una «b».
+z|zoo, easy, is|Una «s» con vibración, como el zumbido de una abeja.
+ʃ|shop, sure, nation|Como pedir silencio: «shhh». Sin golpe de lengua.
+dʒ|job, orange, bridge|Como una «y» muy fuerte, con golpe inicial.
+ŋ|sing, long, bank|Una «n» hecha atrás, en la garganta. En «sing» la g final no suena.
+h|house, happy, who|Solo aire, como empañar un cristal. Mucho más suave que la «j».
+@dic
+a|art|un; una
+able|adj|capaz
+about|prep|sobre; acerca de; alrededor de
+above|prep|por encima de
+across|prep|al otro lado de
+address|n|dirección
+adult|n|adulto
+after|prep|después de
+afternoon|n|tarde (parte del día)
+again|adv|otra vez
+against|prep|contra
+age|n|edad
+air|n|aire
+all|adj|todo; todos
+almost|adv|casi
+alone|adj|solo
+also|adv|también
+and|conj|y
+angry|adj|enojado
+animal|n|animal
+another|adj|otro
+answer|n|respuesta; responder
+anyone|pron|alguien; nadie
+anything|pron|algo; nada
+apartment|n|apartamento
+around|prep|alrededor de
+art|n|arte
+as|conj|como; mientras
+ask|v|preguntar; pedir
+at|prep|en; a
+aunt|n|tía
+autumn|n|otoño
+away|adv|lejos
+baby|n|bebé
+bad|adj|malo
+bag|n|bolso; bolsa
+ball|n|pelota
+banana|n|plátano; banana
+bath|n|baño; tina
+be|v|ser; estar
+beautiful|adj|hermoso
+because|conj|porque
+become|v|convertirse en
+bed|n|cama
+before|prep|antes de
+begin|v|empezar
+behind|prep|detrás de
+believe|v|creer
+below|prep|debajo de
+between|prep|entre
+bicycle|n|bicicleta
+bike|n|bici
+bird|n|pájaro
+black|adj|negro
+body|n|cuerpo
+boat|n|barco; bote
+both|adj|ambos
+bottle|n|botella
+box|n|caja
+boy|n|niño; chico
+bridge|n|puente
+bring|v|traer
+brown|adj|marrón; café
+bus|n|autobús
+but|conj|pero
+butter|n|mantequilla
+cake|n|pastel
+call|v|llamar
+can|v|poder; saber (hacer algo)
+car|n|auto; coche
+card|n|tarjeta; carta
+care|n|cuidado
+carry|v|llevar; cargar
+catch|v|atrapar; tomar (un transporte)
+center|n|centro
+change|v|cambiar
+city|n|ciudad
+class|n|clase
+clean|adj|limpio
+clever|adj|inteligente
+clock|n|reloj (de pared)
+close|v|cerrar
+clothes|n|ropa
+cloud|n|nube
+coat|n|abrigo
+coffee|n|café
+color|n|color
+come|v|venir
+comfortable|adj|cómodo
+company|n|empresa; compañía
+computer|n|computadora
+cost|v|costar
+could|v|podría; podía
+course|n|curso
+cousin|n|primo; prima
+cow|n|vaca
+cross|v|cruzar
+cry|v|llorar
+cup|n|taza
+cut|v|cortar
+dark|adj|oscuro
+date|n|fecha; cita (romántica)
+dead|adj|muerto
+dear|adj|querido; estimado
+desk|n|escritorio
+different|adj|diferente
+dirty|adj|sucio
+do|v|hacer
+doctor|n|médico; doctora
+door|n|puerta
+down|adv|abajo
+draw|v|dibujar
+dry|adj|seco
+during|prep|durante
+each|adj|cada
+ear|n|oreja; oído
+east|n|este (punto cardinal)
+else|adv|más; otro
+empty|adj|vacío
+end|n|final; fin
+English|n|inglés
+enough|adj|suficiente
+evening|n|noche; final de la tarde
+every|adj|cada; todos los
+everybody|pron|todo el mundo
+everyone|pron|todos
+everything|pron|todo
+exam|n|examen
+example|n|ejemplo
+excited|adj|emocionado
+exercise|n|ejercicio
+eye|n|ojo
+face|n|cara
+fact|n|hecho
+family|n|familia
+far|adv|lejos
+farm|n|granja
+fat|adj|gordo
+favorite|adj|favorito
+feel|v|sentir; sentirse
+few|adj|pocos
+field|n|campo
+film|n|película
+find|v|encontrar
+fine|adj|bien; bueno
+finger|n|dedo
+fire|n|fuego; incendio
+first|adj|primero
+fish|n|pescado; pez
+flat|n|apartamento
+floor|n|piso; suelo
+flower|n|flor
+fly|v|volar
+food|n|comida
+foot|n|pie
+football|n|fútbol
+free|adj|libre; gratis
+fresh|adj|fresco
+Friday|n|viernes
+from|prep|de; desde
+fruit|n|fruta
+full|adj|lleno
+funny|adj|gracioso
+game|n|juego; partido
+garden|n|jardín
+get|v|obtener; llegar; volverse
+girl|n|niña; chica
+give|v|dar
+glasses|n|lentes; gafas
+good|adj|bueno
+grandfather|n|abuelo
+grandmother|n|abuela
+great|adj|genial; grande
+green|adj|verde
+grey|adj|gris
+group|n|grupo
+hair|n|pelo; cabello
+hand|n|mano
+happen|v|suceder; ocurrir
+hard|adj|duro; difícil
+hate|v|odiar
+have|v|tener; haber
+he|pron|él
+head|n|cabeza
+heart|n|corazón
+her|pron|su (de ella); a ella
+here|adv|aquí
+high|adj|alto
+hill|n|colina
+him|pron|lo; a él
+his|pron|su (de él)
+history|n|historia (materia)
+hold|v|sostener
+holiday|n|vacaciones; día festivo
+home|n|hogar; casa
+homework|n|tarea
+hope|v|esperar; desear
+horse|n|caballo
+hotel|n|hotel
+how|adv|cómo
+I|pron|yo
+ice|n|hielo
+idea|n|idea
+if|conj|si
+ill|adj|enfermo
+important|adj|importante
+in|prep|en; dentro de
+inside|prep|dentro de
+into|prep|hacia dentro de
+it|pron|eso; ello
+its|pron|su (de una cosa o animal)
+juice|n|jugo
+key|n|llave
+kind|adj|amable
+king|n|rey
+know|v|saber; conocer
+language|n|idioma; lenguaje
+last|adj|último; pasado
+laugh|v|reír
+lesson|n|lección
+let|v|permitir; dejar
+letter|n|carta; letra
+library|n|biblioteca
+life|n|vida
+light|n|luz
+like|v|gustar
+little|adj|pequeño; poco
+long|adj|largo
+look|v|mirar; parecer
+love|v|amar; encantar
+low|adj|bajo
+lucky|adj|afortunado
+lunch|n|almuerzo
+make|v|hacer; fabricar
+man|n|hombre
+many|adj|muchos
+market|n|mercado
+married|adj|casado
+may|v|puede que; poder (permiso)
+me|pron|me; a mí
+mean|v|significar
+might|v|podría; quizá
+minute|n|minuto
+mirror|n|espejo
+Monday|n|lunes
+moon|n|luna
+more|adv|más
+most|adj|la mayoría; más
+mouth|n|boca
+much|adj|mucho
+music|n|música
+must|v|deber
+my|pron|mi
+need|v|necesitar
+new|adj|nuevo
+newspaper|n|periódico
+no|adv|no; ningún
+nobody|pron|nadie
+north|n|norte
+nose|n|nariz
+not|adv|no
+nothing|pron|nada
+number|n|número
+nurse|n|enfermero; enfermera
+of|prep|de
+office|n|oficina
+often|adv|a menudo
+on|prep|en; sobre
+only|adv|solo; solamente
+open|v|abrir
+opposite|prep|enfrente de
+or|conj|o
+orange|n|naranja
+other|adj|otro
+our|pron|nuestro
+out|adv|fuera
+outside|adv|afuera
+over|prep|sobre; por encima de
+own|adj|propio
+page|n|página
+pain|n|dolor
+paint|v|pintar
+paper|n|papel
+party|n|fiesta; parte
+past|n|pasado
+pen|n|bolígrafo
+pencil|n|lápiz
+people|n|gente; personas
+perhaps|adv|quizás
+person|n|persona
+phone|n|teléfono
+photo|n|foto
+picture|n|imagen; cuadro
+piece|n|trozo; pieza
+plane|n|avión
+plant|n|planta
+plate|n|plato
+poor|adj|pobre
+potato|n|papa; patata
+present|n|regalo; presente
+pretty|adj|bonito
+price|n|precio
+problem|n|problema
+put|v|poner
+question|n|pregunta
+quick|adj|rápido
+quickly|adv|rápidamente
+quite|adv|bastante
+reach|v|alcanzar; llegar a
+real|adj|real; verdadero
+really|adv|realmente; muy
+red|adj|rojo
+restaurant|n|restaurante
+ring|n|anillo; sonar
+river|n|río
+road|n|carretera; camino
+room|n|habitación; espacio
+sad|adj|triste
+same|adj|mismo
+Saturday|n|sábado
+school|n|escuela
+sea|n|mar
+second|adj|segundo
+see|v|ver
+sell|v|vender
+send|v|enviar
+serious|adj|serio; grave
+she|pron|ella
+ship|n|barco
+shop|n|tienda
+short|adj|corto; bajo
+should|v|debería
+shoulder|n|hombro
+shout|v|gritar
+show|v|mostrar
+sit|v|sentarse
+skirt|n|falda
+sky|n|cielo
+small|adj|pequeño
+smile|v|sonreír
+snow|n|nieve
+so|adv|así que; tan
+some|adj|algunos; algo de
+somebody|pron|alguien
+someone|pron|alguien
+something|pron|algo
+song|n|canción
+south|n|sur
+Spanish|n|español
+spend|v|gastar; pasar (tiempo)
+spoon|n|cuchara
+sport|n|deporte
+spring|n|primavera
+stand|v|estar de pie
+star|n|estrella
+station|n|estación
+still|adv|todavía
+stop|v|parar; detener
+strange|adj|extraño
+sun|n|sol
+Sunday|n|domingo
+sure|adj|seguro
+sweet|adj|dulce
+table|n|mesa
+take|v|tomar; llevar
+talk|v|hablar
+tall|adj|alto (de estatura)
+taste|v|saborear; saber (a algo)
+taxi|n|taxi
+tea|n|té
+teach|v|enseñar
+team|n|equipo
+test|n|prueba
+that|pron|ese; aquel; que
+the|art|el; la; los; las
+their|pron|su (de ellos)
+them|pron|los; a ellos
+then|adv|entonces; luego
+there|adv|allí
+these|pron|estos
+they|pron|ellos; ellas
+thin|adj|delgado
+thing|n|cosa
+think|v|pensar
+this|pron|este; esta
+those|pron|esos; aquellos
+through|prep|a través de
+throw|v|lanzar
+Thursday|n|jueves
+time|n|tiempo; hora; vez
+to|prep|a; hacia; para
+together|adv|juntos
+tomato|n|tomate
+too|adv|también; demasiado
+town|n|pueblo; ciudad pequeña
+traffic|n|tráfico
+train|n|tren
+travel|v|viajar
+tree|n|árbol
+true|adj|verdadero
+Tuesday|n|martes
+turn|v|girar
+ugly|adj|feo
+umbrella|n|paraguas
+uncle|n|tío
+under|prep|debajo de
+understand|v|entender
+university|n|universidad
+until|prep|hasta
+up|adv|arriba
+us|pron|nos; a nosotros
+use|v|usar
+very|adv|muy
+voice|n|voz
+walk|v|caminar
+wall|n|pared; muro
+want|v|querer
+war|n|guerra
+warm|adj|cálido; tibio
+wash|v|lavar
+way|n|camino; manera
+we|pron|nosotros
+Wednesday|n|miércoles
+well|adv|bien
+west|n|oeste
+wet|adj|mojado
+what|pron|qué; lo que
+where|adv|dónde
+which|pron|cuál; que
+white|adj|blanco
+who|pron|quién; que
+why|adv|por qué
+wide|adj|ancho
+will|v|(marca el futuro)
+wind|n|viento
+winter|n|invierno
+with|prep|con
+without|prep|sin
+woman|n|mujer
+word|n|palabra
+world|n|mundo
+worry|v|preocuparse
+would|v|(marca el condicional)
+wrong|adj|incorrecto; equivocado
+yellow|adj|amarillo
+yes|adv|sí
+you|pron|tú; usted; ustedes
+your|pron|tu; su

@@ -1,0 +1,556 @@
+# a1-1|Saludos y presentaciones|Saludar, decir tu nombre y de dónde eres|hand
+@v
+hello|int|hola|*Hello*, I'm Ana.|Hola, soy Ana.
+goodbye|int|adiós|*Goodbye*, see you tomorrow.|Adiós, nos vemos mañana.
+please|adv|por favor|A coffee, *please*.|Un café, por favor.
+thank you|int|gracias|*Thank you* for your help.|Gracias por tu ayuda.
+sorry|int|perdón; lo siento|*Sorry*, I'm late.|Perdón, llego tarde.
+name|n|nombre|My *name* is Carlos.|Mi nombre es Carlos.
+friend|n|amigo; amiga|Tom is my *friend*.|Tom es mi amigo.
+teacher|n|maestro; profesora|She is a *teacher*.|Ella es profesora.
+student|n|estudiante|I am a *student*.|Soy estudiante.
+country|n|país|Peru is a beautiful *country*.|Perú es un país hermoso.
+happy|adj|feliz|We are *happy* today.|Hoy estamos felices.
+tired|adj|cansado; cansada|He is very *tired*.|Él está muy cansado.
+nice|adj|agradable; simpático|Your friends are *nice*.|Tus amigos son simpáticos.
+morning|n|mañana (parte del día)|Good *morning*, everyone!|¡Buenos días a todos!
+@g El verbo «to be»: am, is, are
+p El verbo «to be» significa «ser» y también «estar». Cambia según la persona, así que conviene aprender cada pareja junta: I am, you are, she is.
+t Persona|Forma completa|Forma corta|Negativa
+r I|I am|I'm|I'm not
+r you / we / they|you are|you're|you aren't
+r he / she / it|he is|he's|he isn't
+p Para preguntar, el verbo pasa al principio: «You are tired» se convierte en «Are you tired?».
+x I'm from Colombia.|Soy de Colombia.
+x She isn't a doctor.|Ella no es doctora.
+x Are they students?|¿Son estudiantes?
+! Is my friend.|He is my friend.|En inglés casi siempre hay que decir el sujeto. No se puede omitir como en español.
+! I am student.|I am a student.|Con las profesiones en singular se usa «a» o «an».
+@q
+I ___ a student.|am;is;are|Con «I» siempre se usa «am».
+She ___ from Mexico.|is;am;are|Con «he», «she» e «it» se usa «is».
+They ___ my friends.|are;is;am|Con «they» se usa «are».
+___ you a teacher?|Are;Is;Am|En las preguntas el verbo va primero, y con «you» es «are».
+We ___ tired. We're fine!|aren't;isn't;am not|La negativa de «we are» es «we aren't».
+My name ___ Luis.|is;are;am|«My name» equivale a «it», por eso lleva «is».
+He is ___ doctor.|a;an;(nada)|Las profesiones en singular llevan artículo, y «doctor» empieza con sonido de consonante.
+Maria is my friend. ___ is very nice.|She;He;It|Para una mujer se usa «she».
+@s
+Good morning, my name is Laura.|Buenos días, mi nombre es Laura.|Good morning, I'm Laura
+I am from Argentina.|Soy de Argentina.|I come from Argentina
+Nice to meet you.|Mucho gusto en conocerte.|Pleased to meet you;It's nice to meet you
+Where are you from?|¿De dónde eres?|Where do you come from
+She is my teacher.|Ella es mi profesora.
+We are not tired.|No estamos cansados.|We're not tired;We aren't tired
+How are you today?|¿Cómo estás hoy?
+They are very happy.|Ellos están muy felices.
+@d Primer día de clases|Emma
+A Hi! I'm Emma. What's your name?|¡Hola! Soy Emma. ¿Cómo te llamas?
++ Hi, Emma. I'm Alex.|Hola, Emma. Soy Alex.
+- I have Alex.|«I have» significa «yo tengo». Para tu nombre usa «I'm» o «My name is».
+- Me name is Alex.|«Mi» se dice «my», no «me».
+A Nice to meet you, Alex! Where are you from?|¡Mucho gusto, Alex! ¿De dónde eres?
++ I'm from Chile. And you?|Soy de Chile. ¿Y tú?
+- Am from Chile.|Falta el sujeto: «I am from Chile».
+- I'm of Chile.|El origen se expresa con «from», no con «of».
+A I'm from Canada. Are you a new student?|Soy de Canadá. ¿Eres estudiante nuevo?
++ Yes, I am.|Sí, lo soy.
+- Yes, I'm.|En respuestas cortas afirmativas no se usa la contracción: «Yes, I am».
+- Yes, I do.|La pregunta usa «are», así que se responde con «am».
+A Great! See you in class. Goodbye!|¡Qué bien! Nos vemos en clase. ¡Adiós!
+@r A new friend
+Hello! My name is Sofia. I am twenty years old and I am from Spain. I am a student at a language school in London. My teacher is Mr. Brown. He is from Scotland and he is very funny.
+My best friend at school is Kenji. He is from Japan. He isn't a student. He is a cook! We are always happy in the morning, but we are tired at night. London is big, but the people here are nice.
+? Where is Sofia from?|Spain;London;Scotland;Japan|El texto dice «I am from Spain». En Londres estudia.
+? Who is Mr. Brown?|Sofia's teacher;Sofia's father;a cook|«My teacher is Mr. Brown».
+? What is Kenji's job?|He is a cook.;He is a student.;He is a teacher.|«He isn't a student. He is a cook!»
+? How are they in the morning?|happy;tired;late|«We are always happy in the morning». Por la noche están cansados.
+@w Preséntate: di tu nombre, tu país, tu ocupación y cómo estás hoy.|20|Dices tu nombre=my name is|i'm|i am;Dices de dónde eres=from;Usas el verbo «to be»=\b(am|i'm|is|are)\b
+m Hello! My name is Daniel. I am from Bolivia. I am a student and I am twenty-two years old. My city is very beautiful. Today I am happy.
+
+# a1-2|Mi familia|Hablar de tu familia y de lo que tienes|users
+@v
+mother|n|madre; mamá|My *mother* is a nurse.|Mi madre es enfermera.
+father|n|padre; papá|His *father* is tall.|Su padre es alto.
+brother|n|hermano|I have one *brother*.|Tengo un hermano.
+sister|n|hermana|Her *sister* is a student.|Su hermana es estudiante.
+parents|n|padres (papá y mamá)|My *parents* are from Peru.|Mis padres son de Perú.
+son|n|hijo|They have a *son*.|Tienen un hijo.
+daughter|n|hija|Our *daughter* is five.|Nuestra hija tiene cinco años.
+husband|n|esposo|Her *husband* is a doctor.|Su esposo es doctor.
+wife|n|esposa|His *wife* is from Brazil.|Su esposa es de Brasil.
+child|n|niño; niña|The *child* is happy.|El niño está feliz.
+dog|n|perro|We have a small *dog*.|Tenemos un perro pequeño.
+cat|n|gato|The *cat* is black.|El gato es negro.
+young|adj|joven|My aunt is *young*.|Mi tía es joven.
+old|adj|viejo; mayor|My grandfather is *old*.|Mi abuelo es mayor.
+@g Posesivos y «have / has»
+p Los posesivos indican de quién es algo. Dependen del dueño, no de la cosa: «his sister» es la hermana de él, «her brother» es el hermano de ella.
+t Dueño|Posesivo|Ejemplo
+r I|my|my house
+r you|your|your dog
+r he|his|his wife
+r she|her|her husband
+r it|its|its name
+r we|our|our son
+r they|their|their parents
+p Para decir «tener» se usa «have», y «has» con he, she, it. Para el dueño con nombre se agrega 's: Ana's cat, el gato de Ana.
+x She has two brothers.|Ella tiene dos hermanos.
+x This is Pedro's father.|Este es el padre de Pedro.
+! The mother of Ana is tall.|Ana's mother is tall.|Con personas lo natural es usar 's.
+! I have 20 years.|I am 20 years old.|La edad se expresa con «to be», no con «have».
+@q
+Ana is with ___ husband.|her;his;your|El dueño es Ana, una mujer: «her».
+Tom loves ___ daughter.|his;her;their|El dueño es Tom, un hombre: «his».
+She ___ two cats.|has;have;is|Con «she» se usa «has».
+We ___ a big family.|have;has;are|Con «we» se usa «have».
+They are in ___ house.|their;they;them|«Their» es el posesivo de «they».
+This is ___ dog.|Marta's;Marta;of Marta|El dueño con nombre lleva 's.
+My son ___ five years old.|is;has;have|La edad va con «to be».
+I have two ___.|children;childs;childrens|El plural de «child» es irregular: «children».
+@s
+I have two sisters and one brother.|Tengo dos hermanas y un hermano.
+My mother is a teacher.|Mi madre es maestra.|My mom is a teacher
+His wife is very young.|Su esposa (de él) es muy joven.
+Her father has a dog.|El padre de ella tiene un perro.
+Our children are at home.|Nuestros hijos están en casa.|Our kids are at home
+How old is your son?|¿Cuántos años tiene tu hijo?
+My grandmother is eighty years old.|Mi abuela tiene ochenta años.|My grandmother is eighty
+Do you have a big family?|¿Tienes una familia grande?|Have you got a big family
+@d Una foto familiar|Ben
+A Is this your family? Who is she?|¿Es tu familia? ¿Quién es ella?
++ She's my sister, Lucia.|Es mi hermana, Lucía.
+- She's me sister, Lucia.|«Mi» es «my». «Me» significa «a mí».
+- Is my sister, Lucia.|Falta el sujeto «she».
+A She looks nice. How old is she?|Se ve simpática. ¿Cuántos años tiene?
++ She's fifteen.|Tiene quince.
+- She has fifteen years.|La edad se dice con «to be»: «She is fifteen».
+- She have fifteen.|La edad usa «to be», y además con «she» sería «has».
+A And is this your brother's dog?|¿Y este es el perro de tu hermano?
++ No, it's my parents' dog.|No, es el perro de mis padres.
+- No, it's the dog of my parents.|Se entiende, pero con personas lo natural es «my parents' dog».
+- No, it's my parents dog.|Falta el apóstrofo del posesivo: «my parents' dog».
+A It's so cute! You have a lovely family.|¡Qué lindo! Tienes una familia encantadora.
+@r My house is never quiet
+My name is Martin and I have a big family. My parents are Rosa and Paul. My mother is a doctor and my father is a music teacher. I have one brother and two sisters. My brother's name is Leo. He is twelve and he has a guitar. My sisters, Eva and Clara, are only six years old. They are twins!
+My grandmother is in our house too. She is seventy-five, but she is very young at heart. She has a little dog, Coco, and two old cats. Our house isn't quiet, but we are happy.
+? What is Martin's father's job?|He is a music teacher.;He is a doctor.;He is a student.|«My father is a music teacher». La doctora es su madre.
+? How many children are in the family?|four;three;five|Martin, Leo, Eva y Clara: cuatro.
+? Who has a guitar?|Leo;Eva;Martin|«My brother's name is Leo... he has a guitar».
+? What animals does the grandmother have?|one dog and two cats;two dogs and a cat;only a dog|«A little dog, Coco, and two old cats».
+@w Describe a tu familia: quiénes son, sus edades y qué tienen.|25|Usas un posesivo (my, his, her...)=\b(my|his|her|our|their)\b;Usas «have» o «has»=\b(have|has)\b;Hablas de una edad=years old|\bis (\d+|[a-z]+teen|[a-z]*ty|five|six|ten|twelve)
+m I have a small family. My mother's name is Elena and she is forty-five years old. My father is a driver. I have one sister. Her name is Paula and she has a white cat. We are very happy.
+
+# a1-3|Números, días y horas|Decir la hora, la fecha y hacer citas|clock
+@v
+day|n|día|Monday is a long *day*.|El lunes es un día largo.
+week|n|semana|The *week* has seven days.|La semana tiene siete días.
+month|n|mes|March is my favorite *month*.|Marzo es mi mes favorito.
+year|n|año|A *year* has twelve months.|Un año tiene doce meses.
+today|adv|hoy|*Today* is Friday.|Hoy es viernes.
+tomorrow|adv|mañana (el día siguiente)|The exam is *tomorrow*.|El examen es mañana.
+hour|n|hora (60 minutos)|One *hour* is sixty minutes.|Una hora son sesenta minutos.
+half|n|media; mitad|It's *half* past six.|Son las seis y media.
+birthday|n|cumpleaños|My *birthday* is in May.|Mi cumpleaños es en mayo.
+weekend|n|fin de semana|We are at home at the *weekend*.|Estamos en casa el fin de semana.
+night|n|noche|The party is on Saturday *night*.|La fiesta es el sábado por la noche.
+early|adv|temprano|The class is very *early*.|La clase es muy temprano.
+late|adv|tarde|You are ten minutes *late*.|Llegas diez minutos tarde.
+summer|n|verano|It is hot in *summer*.|Hace calor en verano.
+@g Tiempo con «at», «on», «in»
+p El español usa «a», «el» o «en»; el inglés elige la preposición según el tamaño del momento, de lo más exacto a lo más amplio.
+t Preposición|Se usa con|Ejemplos
+r at|horas y momentos exactos|at 7:00, at night, at noon
+r on|días y fechas|on Monday, on May 5th
+r in|meses, años, estaciones y partes del día|in July, in 2026, in the morning
+p Para la hora: «It's seven o'clock» (7:00), «It's half past seven» (7:30), «It's a quarter to eight» (7:45). También puedes leer los números: «It's seven thirty».
+x The meeting is on Tuesday at three.|La reunión es el martes a las tres.
+x What time is it? It's ten past two.|¿Qué hora es? Son las dos y diez.
+! Are the three.|It's three o'clock.|La hora siempre se dice con «it's», en singular.
+! on monday|on Monday|Los días y los meses se escriben con mayúscula.
+@q
+The class is ___ Monday.|on;in;at|Con los días se usa «on».
+I am at work ___ nine o'clock.|at;on;in|Con horas exactas se usa «at».
+My birthday is ___ August.|in;on;at|Con los meses se usa «in».
+The shop is closed ___ night.|at;in;on|«At night» es una expresión fija.
+What time is it? ___ five o'clock.|It's;They're;Are|La hora siempre va con «it's».
+7:30 is ___.|half past seven;half past eight;half to seven|«Half past seven» es media hora después de las siete.
+We have English ___ the morning.|in;on;at|Con las partes del día, «in the morning». La excepción es «at night».
+Her party is ___ July 4th.|on;in;at|Las fechas con día llevan «on», aunque incluyan el mes.
+@s
+What time is it?|¿Qué hora es?|What's the time;What is the time
+It is half past eight.|Son las ocho y media.|It's eight thirty
+My birthday is in October.|Mi cumpleaños es en octubre.
+The class is on Thursday at six.|La clase es el jueves a las seis.|The class is at six on Thursday
+See you tomorrow morning.|Nos vemos mañana por la mañana.
+Today is the first day of the week.|Hoy es el primer día de la semana.
+The shop is closed on Sunday.|La tienda está cerrada el domingo.|The store is closed on Sunday;The shop is closed on Sundays
+I am never late.|Nunca llego tarde.
+@d Una cita con el dentista|Recepcionista
+A Good morning, City Dental. How can I help you?|Buenos días, City Dental. ¿En qué puedo ayudarle?
++ Hello, I'd like an appointment, please.|Hola, quisiera una cita, por favor.
+- Hello, I'd like a date, please.|«Date» es una cita romántica o una fecha. Con un médico es «appointment».
+- Hello, give me the dentist.|Suena brusco. Una petición amable empieza con «I'd like» y termina con «please».
+A Of course. Is Tuesday OK for you?|Por supuesto. ¿Le viene bien el martes?
++ Yes, Tuesday is good. What time?|Sí, el martes está bien. ¿A qué hora?
+- Yes, in Tuesday. What time?|Con los días se usa «on», no «in».
+- Yes. What hour is?|Para preguntar la hora se dice «What time?».
+A We have ten o'clock or half past three.|Tenemos a las diez o a las tres y media.
++ Half past three is perfect, thank you.|A las tres y media es perfecto, gracias.
+- The three and half is perfect.|Las 3:30 se dicen «half past three» o «three thirty».
+- In half past three, thank you.|Con horas se usa «at», no «in».
+A Great. See you on Tuesday at half past three.|Muy bien. Nos vemos el martes a las tres y media.
+@r Nina's busy week
+Nina is a nurse and her week is very busy. On Monday and Tuesday she is at the hospital from seven in the morning to three in the afternoon. On Wednesday she has a Spanish class at half past five. On Thursday and Friday she is at the hospital at night, so she is very tired on Saturday morning.
+Sunday is her favorite day. In summer, she is at the beach with her friends. In winter, she is at home with a good book. This Sunday is special: it is May 10th, her birthday!
+? When is Nina's Spanish class?|on Wednesday at 5:30;on Monday at 7:00;on Friday at night|«On Wednesday she has a Spanish class at half past five».
+? When is she at the hospital at night?|on Thursday and Friday;on Monday and Tuesday;on Sunday|Lunes y martes trabaja de día.
+? Where is Nina on Sundays in summer?|at the beach;at home;at the hospital|«In summer, she is at the beach with her friends».
+? What is special about this Sunday?|It's her birthday.;She has a class.;She is at work.|«May 10th, her birthday!»
+@w Describe tu semana: qué días y a qué horas tienes clases, trabajo u otras actividades.|25|Usas «on» con un día=\bon (monday|tuesday|wednesday|thursday|friday|saturday|sunday);Usas «at» con una hora=\bat (\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|noon);Usas «in» con una parte del día=\bin (the )?(morning|afternoon|evening|january|february|march|april|may|june|july|august|september|october|november|december|summer|winter|spring)
+m My week is busy. I have English class on Monday and Wednesday at six. On Friday I am at work in the morning. On Saturday I have a football match at ten. Sunday is my free day and I am at home.
+
+# a1-4|Mi rutina diaria|Contar lo que haces todos los días|sun
+@v
+wake up|v|despertarse|I *wake up* at six.|Me despierto a las seis.
+eat|v|comer|We *eat* lunch at home.|Almorzamos en casa.
+drink|v|beber; tomar|They *drink* coffee every morning.|Toman café todas las mañanas.
+go|v|ir|I *go* to work by bus.|Voy al trabajo en autobús.
+work|v|trabajar|They *work* in a bank.|Trabajan en un banco.
+study|v|estudiar|I *study* English every day.|Estudio inglés todos los días.
+sleep|v|dormir|Cats *sleep* a lot.|Los gatos duermen mucho.
+read|v|leer|I *read* before bed.|Leo antes de dormir.
+watch|v|ver; mirar|We *watch* TV at night.|Vemos televisión por la noche.
+live|v|vivir|My parents *live* in Quito.|Mis padres viven en Quito.
+always|adv|siempre|She is *always* on time.|Ella siempre es puntual.
+usually|adv|normalmente; por lo general|I *usually* walk to school.|Normalmente voy a la escuela caminando.
+sometimes|adv|a veces|*Sometimes* we eat out.|A veces comemos fuera.
+never|adv|nunca|He *never* drinks coffee.|Él nunca toma café.
+@g Presente simple
+p Se usa para hábitos, rutinas y hechos. El verbo no cambia, salvo con he, she, it, donde se agrega una -s.
+t Uso|I / you / we / they|he / she / it
+r Afirmativa|I work.|She works.
+r Negativa|I don't work.|She doesn't work.
+r Pregunta|Do you work?|Does she work?
+p Ortografía de la -s: go → goes, watch → watches, study → studies, have → has. Los adverbios de frecuencia (always, usually, never) van antes del verbo principal, pero después de «to be».
+x He doesn't eat meat.|Él no come carne.
+x Do you live here?|¿Vives aquí?
+! She don't work.|She doesn't work.|Con he, she, it el auxiliar es «doesn't».
+! Does he works?|Does he work?|Si ya está «does», el verbo va sin -s. La -s se dice una sola vez.
+@q
+She ___ to school by bus.|goes;go;gos|Con «she» el verbo lleva -s, y «go» forma «goes».
+They ___ eat meat.|don't;doesn't;aren't|Con «they» la negativa es «don't».
+___ he live in Lima?|Does;Do;Is|Las preguntas con «he» llevan «does».
+My brother doesn't ___ TV.|watch;watches;watching|Después de «doesn't» el verbo va en su forma base.
+I ___ get up at seven.|always;am always;do always|El adverbio va directamente antes del verbo principal.
+He ___ late for work.|is never;never is;never does|Con «to be» el adverbio va después: «is never».
+What time ___ you wake up?|do;does;are|Con «you» se pregunta con «do».
+Ana ___ English and French.|studies;studys;study|Consonante + y cambia a -ies: «studies».
+@s
+I wake up at seven every day.|Me despierto a las siete todos los días.|Every day I wake up at seven;I get up at seven every day
+She works in a hospital.|Ella trabaja en un hospital.
+We don't watch TV in the morning.|No vemos televisión por la mañana.|We do not watch TV in the morning
+What time do you go to bed?|¿A qué hora te acuestas?|When do you go to bed
+He never eats breakfast.|Él nunca desayuna.|He never has breakfast
+Do you drink coffee?|¿Tomas café?
+My sister lives in Madrid.|Mi hermana vive en Madrid.
+They usually study at night.|Normalmente estudian por la noche.
+@d Compañeros de piso|Olivia
+A So, do you get up early?|Entonces, ¿te levantas temprano?
++ Yes, I usually get up at six.|Sí, normalmente me levanto a las seis.
+- Yes, I get up usually at six.|El adverbio de frecuencia va antes del verbo: «I usually get up».
+- Yes, I am get up at six.|«I am» no se combina con un verbo en presente simple.
+A Me too! Does your sister live near here?|¡Yo también! ¿Tu hermana vive cerca de aquí?
++ No, she doesn't. She lives in Boston.|No. Vive en Boston.
+- No, she don't. She lives in Boston.|Con «she» la negativa es «doesn't».
+- No, she doesn't. She live in Boston.|Con «she» el verbo lleva -s: «lives».
+A I see. And what do you do in the evening?|Entiendo. ¿Y qué haces por la noche?
++ I cook dinner and read a book.|Preparo la cena y leo un libro.
+- I cooking dinner and read a book.|Para rutinas se usa el presente simple: «I cook».
+- Cook dinner and I read a book.|En inglés no se puede omitir el sujeto «I».
+A Perfect! I think we can be good roommates.|¡Perfecto! Creo que podemos ser buenos compañeros.
+@r A baker's day
+Marco is a baker in a small town. He wakes up at three in the morning, when everyone sleeps. He doesn't eat breakfast at home. He drinks a black coffee and walks to the bakery. It is only five minutes from his house.
+Marco makes bread, cakes and cookies. The shop opens at seven, and people always buy the bread when it is warm. He finishes work at noon and has lunch with his wife, Julia. She works in a library. In the afternoon Marco sleeps for two hours. He usually goes to bed at eight. "My friends never understand my day," he says, "but I love my job."
+? What does Marco have in the morning?|a black coffee;a big breakfast;warm bread|«He doesn't eat breakfast at home. He drinks a black coffee».
+? How does he go to work?|He walks.;He drives.;He takes a bus.|«Walks to the bakery».
+? What time does the shop open?|at seven;at three;at noon|«The shop opens at seven». A las tres se despierta él.
+? How does Marco feel about his job?|He loves it.;He is bored.;He wants a new one.|«But I love my job».
+@w Describe tu rutina de un día normal, desde que despiertas hasta que te acuestas.|30|Usas un adverbio de frecuencia=\b(always|usually|often|sometimes|never)\b;Mencionas una hora=\bat (\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|noon);Dices algo que no haces=don't|do not|never
+m I usually wake up at half past six. I have breakfast and I drink coffee with milk. I go to work by bus at eight. I don't eat lunch at home. In the evening I study English and I sometimes watch TV. I go to bed at eleven.
+
+# a1-5|Comida y bebida|Hablar de lo que te gusta y hacer la compra|utensils
+@v
+water|n|agua|I drink a lot of *water*.|Bebo mucha agua.
+bread|n|pan|We need *bread* for lunch.|Necesitamos pan para el almuerzo.
+milk|n|leche|There is some *milk* in the fridge.|Hay leche en el refrigerador.
+egg|n|huevo|I eat an *egg* for breakfast.|Desayuno un huevo.
+apple|n|manzana|This *apple* is sweet.|Esta manzana es dulce.
+chicken|n|pollo|He cooks *chicken* with rice.|Él cocina pollo con arroz.
+rice|n|arroz|*Rice* is cheap here.|El arroz es barato aquí.
+cheese|n|queso|She doesn't like *cheese*.|A ella no le gusta el queso.
+vegetables|n|verduras|*Vegetables* are good for you.|Las verduras son buenas para ti.
+meat|n|carne|My sister never eats *meat*.|Mi hermana nunca come carne.
+breakfast|n|desayuno|*Breakfast* is at eight.|El desayuno es a las ocho.
+dinner|n|cena|What's for *dinner*?|¿Qué hay de cenar?
+hungry|adj|hambriento; con hambre|I'm very *hungry*.|Tengo mucha hambre.
+thirsty|adj|sediento; con sed|Are you *thirsty*?|¿Tienes sed?
+@g «A, an, some, any» y el verbo «like»
+p Hay cosas que se cuentan (one apple, two apples) y cosas que no (water, rice, bread). Las que no se cuentan no llevan «a» ni plural.
+t Palabra|Se usa con|Ejemplo
+r a|una cosa contable, sonido de consonante|a banana
+r an|una cosa contable, sonido de vocal|an egg, an hour
+r some|plurales e incontables, en frases afirmativas|some eggs, some milk
+r any|en negativas y preguntas|any eggs? not any milk
+p «Like» significa «gustar», pero funciona al revés que en español: quien siente el gusto es el sujeto. «Me gusta el café» es «I like coffee».
+x There isn't any cheese.|No hay queso.
+x She likes vegetables.|A ella le gustan las verduras.
+! Me like the coffee.|I like coffee.|El sujeto es «I», y al hablar en general no se usa «the».
+! I have hungry.|I'm hungry.|El hambre, la sed, el frío y el calor se expresan con «to be».
+@q
+I'd like ___ apple, please.|an;a;some|«Apple» empieza con sonido de vocal.
+We need ___ rice.|some;a;any|«Rice» no se cuenta y la frase es afirmativa.
+Is there ___ milk?|any;a;an|En preguntas con incontables se usa «any».
+There aren't ___ eggs.|any;some;an|En frases negativas se usa «any».
+He ___ chocolate.|likes;like;is like|Con «he» el verbo lleva -s.
+I ___ thirsty.|am;have;do|La sed se expresa con «to be».
+___ do you like for breakfast?|What;Who;Where|«What» pregunta por cosas.
+I ___ like fish.|don't;am not;not|La negativa de «like» necesita el auxiliar «don't».
+@s
+I like coffee with milk.|Me gusta el café con leche.
+We need some bread and cheese.|Necesitamos pan y queso.|We need bread and cheese
+She doesn't eat meat.|Ella no come carne.|She does not eat meat
+Is there any water?|¿Hay agua?|Is there water;Is there some water
+I am very hungry.|Tengo mucha hambre.|I'm really hungry
+What do you have for breakfast?|¿Qué desayunas?|What do you eat for breakfast
+There are three eggs in the kitchen.|Hay tres huevos en la cocina.
+My children like chicken and rice.|A mis hijos les gusta el pollo con arroz.|My kids like chicken and rice;My children like chicken with rice
+@d Lista del supermercado|Jake
+A I'm going to the shop. Do we have any milk?|Voy a la tienda. ¿Tenemos leche?
++ No, we don't have any milk.|No, no tenemos leche.
+- No, we don't have some milk.|En negativas se usa «any», no «some».
+- No, we don't have a milk.|«Milk» no se cuenta, así que no lleva «a».
+A OK. What do you want for dinner?|Bien. ¿Qué quieres cenar?
++ I'd like some chicken with vegetables.|Me gustaría pollo con verduras.
+- I'd like a chicken with vegetables.|«A chicken» es un pollo entero. La carne de pollo es «some chicken».
+- Me gusta chicken with vegetables.|¡Todo en inglés! «I'd like some chicken».
+A Good idea. Are you hungry now?|Buena idea. ¿Tienes hambre ahora?
++ Yes, I'm very hungry!|¡Sí, tengo mucha hambre!
+- Yes, I have much hungry!|El hambre va con «to be»: «I'm very hungry».
+- Yes, I'm very hungry man!|Si agregas «man» falta el artículo. Lo natural es «I'm very hungry».
+A Here, have an apple. Back in twenty minutes!|Ten, come una manzana. ¡Vuelvo en veinte minutos!
+@r Breakfast around the world
+Breakfast is different in every country. In Japan, many people eat rice, fish and soup in the morning. In Mexico, people like eggs with beans and hot tortillas. In France, breakfast is small: bread, butter and a cup of coffee.
+In England, the traditional breakfast is very big. It has eggs, sausages, tomatoes and toast. But most people don't eat it every day because it takes a lot of time. They usually have cereal with milk. And in Turkey, breakfast is a long meal with cheese, olives, bread and a lot of tea. What about you? What is on your table in the morning?
+? What do many people eat for breakfast in Japan?|rice, fish and soup;eggs and beans;bread and butter|«Many people eat rice, fish and soup».
+? Which country has a small breakfast in the text?|France;Turkey;England|«In France, breakfast is small».
+? Why don't most English people eat the big breakfast every day?|It takes a lot of time.;It is expensive.;They don't like eggs.|«Because it takes a lot of time».
+? What do people drink in Turkey with breakfast?|tea;coffee;milk|«And a lot of tea».
+@w Escribe qué comes en un día normal y qué comidas te gustan y no te gustan.|30|Usas «like»=\blikes?\b;Usas «some» o «any»=\b(some|any)\b;Mencionas una comida del día=\b(breakfast|lunch|dinner)\b
+m For breakfast I have some bread with cheese and a cup of coffee. I eat lunch at work, usually rice with chicken. I like fruit and vegetables, but I don't like fish. For dinner I have an egg or some soup.
+
+# a1-6|Mi casa y mi ciudad|Describir lugares y pedir direcciones|house
+@v
+house|n|casa|Their *house* is near the park.|Su casa está cerca del parque.
+kitchen|n|cocina (lugar)|The *kitchen* is very small.|La cocina es muy pequeña.
+bedroom|n|dormitorio|My *bedroom* has a big window.|Mi dormitorio tiene una ventana grande.
+bathroom|n|baño|Where is the *bathroom*?|¿Dónde está el baño?
+table|n|mesa|The keys are on the *table*.|Las llaves están sobre la mesa.
+chair|n|silla|This *chair* is comfortable.|Esta silla es cómoda.
+window|n|ventana|Open the *window*, please.|Abre la ventana, por favor.
+street|n|calle|I live on this *street*.|Vivo en esta calle.
+bank|n|banco (de dinero)|The *bank* opens at nine.|El banco abre a las nueve.
+hospital|n|hospital|There is a *hospital* near here.|Hay un hospital cerca de aquí.
+park|n|parque|The children are in the *park*.|Los niños están en el parque.
+near|prep|cerca de|The school is *near* my house.|La escuela está cerca de mi casa.
+left|n|izquierda|Turn *left* at the bank.|Gira a la izquierda en el banco.
+right|n|derecha|The museum is on the *right*.|El museo está a la derecha.
+@g «There is / there are» y preposiciones de lugar
+p «Hay» se dice «there is» si es una cosa y «there are» si son varias. En español no cambia; en inglés sí.
+t |Singular|Plural
+r Afirmativa|There is a bank.|There are two banks.
+r Negativa|There isn't a bank.|There aren't any banks.
+r Pregunta|Is there a bank?|Are there any banks?
+p Preposiciones: in (dentro de), on (sobre), under (debajo de), next to (al lado de), between (entre dos cosas), behind (detrás de), in front of (delante de), opposite (enfrente, al otro lado).
+x There is a cat under the chair.|Hay un gato debajo de la silla.
+x The bank is between the park and the hotel.|El banco está entre el parque y el hotel.
+! Have a park in my city.|There is a park in my city.|«Hay» nunca se traduce con «have».
+! There is two chairs.|There are two chairs.|Con plural se usa «there are».
+@q
+There ___ three bedrooms.|are;is;have|«Three bedrooms» es plural.
+There ___ a park near here.|is;are;has|«A park» es singular.
+___ there a bank on this street?|Is;Are;Does|La pregunta de «there is» es «is there».
+The book is ___ the table.|on;in;at|Sobre una superficie se usa «on».
+The milk is ___ the fridge.|in;on;at|Dentro de algo se usa «in».
+The bank is next ___ the hotel.|to;of;from|La expresión completa es «next to».
+The café is ___ the bank and the school.|between;behind;under|«Between» es entre dos cosas.
+There aren't ___ chairs.|any;some;a|En negativas con plural se usa «any».
+@s
+There is a park near my house.|Hay un parque cerca de mi casa.
+There are two bathrooms in the house.|Hay dos baños en la casa.|The house has two bathrooms
+The keys are on the table.|Las llaves están sobre la mesa.
+Where is the bank, please?|¿Dónde está el banco, por favor?
+Go straight and turn left.|Siga derecho y gire a la izquierda.|Go straight ahead and turn left
+Is there a hospital near here?|¿Hay un hospital cerca de aquí?
+The hotel is next to the station.|El hotel está al lado de la estación.
+My bedroom is small but comfortable.|Mi dormitorio es pequeño pero cómodo.
+@d ¿Dónde está la estación?|Desconocida
+A Hello, are you lost? Can I help you?|Hola, ¿estás perdido? ¿Puedo ayudarte?
++ Yes, please. Is there a train station near here?|Sí, por favor. ¿Hay una estación de tren cerca de aquí?
+- Yes, please. Have a train station near here?|«Hay» se dice «there is», y en pregunta «is there».
+- Yes, please. There is a train station near here?|En la pregunta el verbo va primero: «Is there...?».
+A Yes, there is. Go straight and turn right at the bank.|Sí. Siga derecho y gire a la derecha en el banco.
++ Turn right at the bank. Is it far?|A la derecha en el banco. ¿Está lejos?
+- Turn right in the bank. Is far?|El punto de referencia lleva «at», y falta el sujeto «it».
+- Turn right at the bank. Does it far?|«Far» es un adjetivo, así que la pregunta usa «is».
+A No, it's only five minutes. It's next to a big hotel.|No, son solo cinco minutos. Está al lado de un hotel grande.
++ Great. Thank you very much!|Genial. ¡Muchas gracias!
+- Great. Thanks you very much!|Es «thank you» o «thanks», pero no se mezclan.
+- Great. Thank you too much!|«Too much» es «demasiado». Aquí va «very much».
+A You're welcome! Have a good trip.|¡De nada! Buen viaje.
+@r An apartment for rent
+There is a beautiful apartment for rent on Green Street. It is on the third floor and it has two bedrooms, a bathroom and a modern kitchen. The living room is big and it has three windows, so there is a lot of light. There isn't a garden, but there is a small balcony with two chairs and a table.
+The apartment is in a quiet area. There is a supermarket next to the building and there are two schools near it. The metro station is only five minutes on foot. There aren't any elevators in the building, so it is perfect for active people! Pets are welcome.
+? How many bedrooms are there?|two;three;one|«It has two bedrooms». Las tres son ventanas.
+? What is on the balcony?|two chairs and a table;a garden;three windows|«A small balcony with two chairs and a table».
+? What is next to the building?|a supermarket;a school;a metro station|«There is a supermarket next to the building».
+? Why is it "perfect for active people"?|There is no elevator.;There is a gym.;The park is near.|Sin ascensor hay que subir a pie hasta el tercer piso.
+@w Describe tu casa y tu barrio: qué hay, qué no hay y dónde está cada cosa.|30|Usas «there is» y «there are»=there (is|are|isn't|aren't)|there's;Usas una preposición de lugar=\b(near|next to|between|behind|under|opposite|in front of)\b;Dices algo que no hay=isn't|aren't|is not|are not|\bno\b
+m My house is small. There are two bedrooms and there is a kitchen with a big table. There isn't a garden. My street is quiet. There is a park near my house and there are some shops next to the bank. The hospital is behind the school.
+
+# a1-7|Ropa y compras|Comprar ropa, preguntar precios y colores|shirt
+@v
+shirt|n|camisa|This *shirt* is very cheap.|Esta camisa es muy barata.
+shoes|n|zapatos|I need new *shoes*.|Necesito zapatos nuevos.
+dress|n|vestido|She has a red *dress*.|Ella tiene un vestido rojo.
+trousers|n|pantalones|These *trousers* are too long.|Estos pantalones son demasiado largos.
+jacket|n|chaqueta|Take your *jacket*, it's cold.|Lleva tu chaqueta, hace frío.
+hat|n|sombrero; gorro|He wears a *hat* in summer.|Él usa sombrero en verano.
+buy|v|comprar|I want to *buy* a present.|Quiero comprar un regalo.
+pay|v|pagar|Can I *pay* by card?|¿Puedo pagar con tarjeta?
+wear|v|llevar puesto; usar (ropa)|I *wear* jeans at the weekend.|Uso jeans el fin de semana.
+cheap|adj|barato|The market is *cheap*.|El mercado es barato.
+expensive|adj|caro|That watch is *expensive*.|Ese reloj es caro.
+size|n|talla; tamaño|What *size* are you?|¿Qué talla usas?
+money|n|dinero|I don't have any *money*.|No tengo dinero.
+blue|adj|azul|My favorite jacket is *blue*.|Mi chaqueta favorita es azul.
+@g «This, that, these, those» y precios
+p Para señalar cosas se mira la distancia y la cantidad.
+t |Cerca|Lejos
+r Una cosa|this shirt|that shirt
+r Varias cosas|these shirts|those shirts
+p El precio se pregunta con «How much is...?» si es una cosa y «How much are...?» si son varias. Los adjetivos van antes del sustantivo y nunca llevan plural: «two red dresses».
+x How much are those shoes?|¿Cuánto cuestan esos zapatos?
+x I'd like that blue hat.|Quisiera ese sombrero azul.
+! a shirt white|a white shirt|El adjetivo va antes del sustantivo.
+! shoes expensives|expensive shoes|Los adjetivos no tienen plural en inglés.
+@q
+How much ___ this jacket?|is;are;do|«This jacket» es singular.
+How much ___ these shoes?|are;is;does|«Shoes» es plural.
+I like ___ shoes over there.|those;these;that|Son varias y están lejos: «those».
+___ shirt here is my favorite.|This;These;Those|Es una y está cerca: «this».
+She has two ___ dresses.|red;reds;dress red|El adjetivo no cambia en plural.
+I want ___ a hat.|to buy;buy;buying|Después de «want» el verbo lleva «to».
+These trousers ___ too big.|are;is;has|«Trousers» siempre es plural en inglés.
+Can I pay ___ card?|by;in;of|El medio de pago va con «by card». En efectivo es «in cash».
+@s
+How much is this shirt?|¿Cuánto cuesta esta camisa?|How much does this shirt cost
+These shoes are too expensive.|Estos zapatos son demasiado caros.
+I am looking for a black jacket.|Busco una chaqueta negra.|I'm looking for a black jacket
+Can I try on that dress?|¿Puedo probarme ese vestido?|Can I try that dress on
+Do you have a bigger size?|¿Tiene una talla más grande?|Do you have this in a bigger size
+She always wears blue.|Ella siempre viste de azul.
+Can I pay by card?|¿Puedo pagar con tarjeta?|Can I pay with a card;Can I pay with card
+I don't have much money.|No tengo mucho dinero.
+@d En la tienda de ropa|Vendedor
+A Hi there! Can I help you?|¡Hola! ¿Le puedo ayudar?
++ Yes, I'm looking for a white shirt.|Sí, busco una camisa blanca.
+- Yes, I'm looking for a shirt white.|El color va antes del sustantivo: «a white shirt».
+- Yes, I search a white shirt.|En una tienda se dice «I'm looking for».
+A We have these. What size are you?|Tenemos estas. ¿Qué talla es?
++ I'm a medium. How much are they?|Soy talla mediana. ¿Cuánto cuestan?
+- I have medium. How much are they?|La talla va con «to be»: «I'm a medium».
+- I'm a medium. How much is they?|«They» es plural, así que lleva «are».
+A They're twenty-five dollars. Would you like to try one on?|Cuestan veinticinco dólares. ¿Quiere probarse una?
++ Yes, please. Where is the fitting room?|Sí, por favor. ¿Dónde está el probador?
+- Yes, please. Where is the dressing?|«Dressing» es un aderezo de ensalada. El probador es «fitting room».
+- Yes, please. Where the fitting room is?|En la pregunta el verbo va antes: «Where is the fitting room?».
+A It's over there, on the left.|Está por allá, a la izquierda.
+@r The Saturday market
+Every Saturday there is a big market in the center of my town. You can buy clothes, fruit, old books and even furniture. I go there with my cousin Rita because she loves clothes, but she doesn't have much money. At the market, a jacket is only fifteen dollars. In the shops, the same jacket is sixty!
+Rita always buys something blue. Today she wants a dress for a party. "How much is this one?" she asks. "Twenty," says the seller. "That's too expensive for me," says Rita, and she smiles. In the end she pays twelve dollars. I never buy clothes there. I only want one thing: the hot chocolate from the little café next to the market.
+? Why does Rita like the market?|The clothes are cheap.;It is near her house.;Her cousin works there.|Le encanta la ropa y no tiene mucho dinero.
+? How much is a jacket in the shops?|sixty dollars;fifteen dollars;twelve dollars|«In the shops, the same jacket is sixty!»
+? How much does Rita pay for the dress?|twelve dollars;twenty dollars;fifteen dollars|«In the end she pays twelve dollars».
+? What does the writer want?|hot chocolate;a blue dress;old books|«I only want one thing: the hot chocolate».
+@w Describe la ropa que usas en el trabajo o la escuela y la que usas el fin de semana.|25|Usas «wear»=\bwears?\b;Usas un color antes del sustantivo=\b(red|blue|white|black|green|yellow|brown|grey|gray|pink|orange|purple) [a-z]+;Mencionas dos prendas o más=\b(shirt|shoes|dress|trousers|pants|jeans|jacket|hat|t-shirt|skirt|boots|sweater|coat)s?\b.*\b(shirt|shoes|dress|trousers|pants|jeans|jacket|hat|t-shirt|skirt|boots|sweater|coat)
+m At work I wear a white shirt, black trousers and brown shoes. When it is cold I wear a blue jacket. At the weekend I wear jeans and an old T-shirt. I don't like expensive clothes, but I love my red shoes.
+
+# a1-8|Habilidades y tiempo libre|Decir lo que sabes hacer y lo que haces ahora|guitar
+@v
+swim|v|nadar|My son can *swim* very well.|Mi hijo sabe nadar muy bien.
+run|v|correr|I *run* in the park.|Corro en el parque.
+dance|v|bailar|They *dance* every Friday.|Bailan todos los viernes.
+sing|v|cantar|She can *sing* in English.|Ella sabe cantar en inglés.
+play|v|jugar; tocar (un instrumento)|We *play* football on Sundays.|Jugamos al fútbol los domingos.
+drive|v|conducir; manejar|I can't *drive*.|No sé conducir.
+cook|v|cocinar|My father can *cook*.|Mi padre sabe cocinar.
+speak|v|hablar (un idioma)|Do you *speak* English?|¿Hablas inglés?
+write|v|escribir|She can *write* with both hands.|Ella puede escribir con las dos manos.
+listen|v|escuchar|I *listen* to music on the bus.|Escucho música en el autobús.
+now|adv|ahora|He is working *now*.|Él está trabajando ahora.
+rain|n|lluvia|I don't like the *rain*.|No me gusta la lluvia.
+cold|adj|frío|It's very *cold* today.|Hoy hace mucho frío.
+hot|adj|caliente; caluroso|This soup is too *hot*.|Esta sopa está demasiado caliente.
+@g «Can» y el presente continuo
+p «Can» expresa habilidad o permiso. Es igual para todas las personas y el verbo siguiente va sin «to».
+t Uso|Can|Presente continuo
+r Afirmativa|She can swim.|She is swimming.
+r Negativa|She can't swim.|She isn't swimming.
+r Pregunta|Can she swim?|Is she swimming?
+p El presente continuo (am / is / are + verbo en -ing) describe lo que pasa en este momento. Ortografía: write → writing, run → running, study → studying.
+x I'm cooking now. Can you wait?|Estoy cocinando ahora. ¿Puedes esperar?
+x I cook every day, but today I'm not cooking.|Cocino todos los días, pero hoy no estoy cocinando.
+! She cans swim.|She can swim.|«Can» nunca lleva -s.
+! I can to swim.|I can swim.|Después de «can» no se pone «to».
+@q
+He ___ speak three languages.|can;cans;is can|«Can» no cambia con «he».
+I can't ___ .|drive;to drive;driving|Después de «can't» va el verbo solo.
+Look! It ___.|is raining;rains;raining|«Look!» indica que ocurre ahora: presente continuo.
+She is ___ a letter now.|writing;writting;write|«Write» pierde la -e: «writing», con una sola t.
+They ___ TV at the moment.|are watching;watch;watching|«At the moment» pide presente continuo.
+I ___ to work by bus every day.|go;am going;going|«Every day» es rutina: presente simple.
+___ you play the guitar?|Can;Do can;Are|«Can» forma la pregunta sin «do».
+We ___ working today.|aren't;don't;can't|La negativa del presente continuo usa «to be».
+@s
+Can you play the guitar?|¿Sabes tocar la guitarra?|Do you know how to play the guitar
+I can swim but I can't dance.|Sé nadar, pero no sé bailar.|I can swim, but I cannot dance
+She is reading a book now.|Ella está leyendo un libro ahora.|She's reading a book right now
+What are you doing?|¿Qué estás haciendo?
+It is raining in London.|Está lloviendo en Londres.|It's raining in London
+They are not working today.|Ellos no están trabajando hoy.|They aren't working today;They're not working today
+He speaks English very well.|Él habla inglés muy bien.
+I am listening to music.|Estoy escuchando música.
+@d Una llamada un sábado|Mia
+A Hey! What are you doing?|¡Hola! ¿Qué estás haciendo?
++ Hi! I'm making lunch.|¡Hola! Estoy preparando el almuerzo.
+- Hi! I make lunch.|Lo haces en este momento: «I'm making lunch».
+- Hi! I making lunch.|Falta el verbo «am»: «I'm making».
+A Can you come to the pool this afternoon?|¿Puedes venir a la piscina esta tarde?
++ I'd love to, but I can't swim.|Me encantaría, pero no sé nadar.
+- I'd love to, but I don't can swim.|La negativa de «can» es «can't», sin «don't».
+- I'd love to, but I can't to swim.|Después de «can't» no va «to».
+A No problem! I can teach you. Is it raining there?|¡No hay problema! Puedo enseñarte. ¿Está lloviendo ahí?
++ No, it isn't. It's sunny and hot.|No. Hace sol y calor.
+- No, it doesn't. It's sunny.|La pregunta usa «is», así que la respuesta es «it isn't».
+- No, it isn't. It makes sun.|El clima se expresa con «it is»: «It's sunny».
+A Perfect! See you at four.|¡Perfecto! Nos vemos a las cuatro.
+@r A postcard from the coast
+Dear Grandma, We are on holiday at the beach and the weather is great. It's sunny and hot every day. Right now I am sitting under a big umbrella and I am writing to you. Dad is sleeping in the sun and Mum is reading. Lily is swimming in the sea. She can swim like a fish! I can't swim very well, but I can play volleyball. We play every afternoon with some new friends from Italy. They speak a little English and we can say "ciao" and "grazie".
+In the evening we usually eat fish in a small restaurant. Tonight we aren't going out because Dad is cooking. Oh no! He can't cook! Love, Peter
+? What is Peter doing now?|He is writing a postcard.;He is swimming.;He is playing volleyball.|«I am writing to you».
+? Who is swimming?|Lily;Mum;Peter|«Lily is swimming in the sea».
+? What does Peter do every afternoon?|He plays volleyball.;He cooks.;He sleeps.|«We play every afternoon with some new friends».
+? Why does Peter say "Oh no!"?|His father can't cook.;The weather is bad.;The restaurant is closed.|«He can't cook!»
+@w Escribe una postal: dónde estás, qué está haciendo cada persona ahora y qué sabes o no sabes hacer.|30|Usas el presente continuo=\b(am|is|are|'m|'s|'re) (not )?[a-z]+ing\b;Usas «can» o «can't»=\bcan('t|not)?\b;Hablas del clima=\b(sunny|raining|rain|cold|hot|cloudy|windy|weather)\b
+m Dear Ana, I am in Cartagena with my family. It is sunny and very hot. Now I am sitting on the beach and my brother is swimming. He can swim very well, but I can't. My mother is taking photos. Tonight we can dance in the square. See you soon!

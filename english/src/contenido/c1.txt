@@ -1,0 +1,587 @@
+# c1-1|Énfasis e inversión|Dar fuerza retórica a lo que dices|zap
+@v
+seldom|adv|rara vez|*Seldom* have I felt so proud.|Rara vez me he sentido tan orgulloso.
+hardly|adv|apenas|I could *hardly* believe it.|Apenas podía creerlo.
+utterly|adv|completamente; totalmente|The plan was *utterly* absurd.|El plan era totalmente absurdo.
+remarkable|adj|extraordinario; notable|It was a *remarkable* speech.|Fue un discurso extraordinario.
+overlook|v|pasar por alto|They *overlooked* a crucial detail.|Pasaron por alto un detalle crucial.
+striking|adj|llamativo; sorprendente|The resemblance is *striking*.|El parecido es sorprendente.
+unprecedented|adj|sin precedentes|It was an *unprecedented* success.|Fue un éxito sin precedentes.
+witness|v|presenciar|Never have we *witnessed* such chaos.|Nunca habíamos presenciado semejante caos.
+sheer|adj|puro; mero (enfático)|It was *sheer* luck.|Fue pura suerte.
+barely|adv|a duras penas; apenas|We *barely* made it on time.|Llegamos a tiempo a duras penas.
+compelling|adj|convincente; cautivador|She made a *compelling* case.|Presentó un argumento convincente.
+under no circumstances|phr|bajo ninguna circunstancia|*Under no circumstances* should you sign.|Bajo ninguna circunstancia debes firmar.
+no sooner|phr|apenas; no bien|*No sooner* had he left than it rained.|Apenas se fue, llovió.
+bold|adj|audaz; atrevido|It was a *bold* decision.|Fue una decisión audaz.
+@g Inversión con expresiones negativas
+p Cuando una expresión negativa o restrictiva abre la frase, el auxiliar pasa delante del sujeto, como en una pregunta. Es un recurso formal y enfático, propio de discursos, ensayos y narrativa.
+t Expresión inicial|Ejemplo
+r Never / Rarely / Seldom|Never have I seen such courage.
+r Not only... but also|Not only did she win, but she also broke the record.
+r No sooner... than|No sooner had we arrived than the show began.
+r Hardly / Scarcely... when|Hardly had I sat down when the phone rang.
+r Only then / Only when...|Only when he spoke did I recognize him.
+r Under no circumstances|Under no circumstances may you leave.
+r Little...|Little did they know what awaited them.
+p Con «only when», «only after» y «not until», la inversión ocurre en la segunda parte, no en la que sigue a «when». La inversión también sustituye a «if» en condicionales formales: «Had I known...», «Should you need help...», «Were it not for...».
+x Not until midnight did they reach an agreement.|No llegaron a un acuerdo hasta la medianoche.
+x Had I known, I would have acted differently.|De haberlo sabido, habría actuado de otro modo.
+! Never I have seen this.|Never have I seen this.|La negación inicial obliga a invertir auxiliar y sujeto.
+! Only when did he speak I recognized him.|Only when he spoke did I recognize him.|La inversión va en la oración principal.
+@q
+Never ___ such a moving performance.|have I seen;I have seen;I saw|La negación inicial exige inversión.
+Not only ___ late, but he also forgot the documents.|did he arrive;he arrived;arrived he|Con un verbo en pasado simple se recurre a «did».
+No sooner had the film started ___ the power went out.|than;when;that|«No sooner» se empareja con «than».
+Hardly had we left ___ it began to snow.|when;than;that|«Hardly» se empareja con «when».
+Only after the meeting ___ what had happened.|did I understand;I understood;understood I|La inversión va en la oración principal.
+Under no circumstances ___ this door be opened.|should;it should;does|El modal va delante del sujeto.
+___ you require assistance, please contact us.|Should;Would;Had|Equivale a «If you should require», en registro formal.
+Little ___ that the call would change her life.|did she know;she knew;knew she|«Little» inicial exige inversión con «did».
+@s
+Never have I heard such nonsense.|Nunca había oído semejante disparate.
+Not only is it cheaper, but it is also better.|No solo es más barato, sino que además es mejor.|Not only is it cheaper but it's also better
+Had I known, I would have called you.|De haberlo sabido, te habría llamado.|If I had known, I would have called you
+Under no circumstances should you open this door.|Bajo ninguna circunstancia debes abrir esta puerta.
+Little did we know what was coming.|Poco sabíamos lo que se avecinaba.
+Only then did I realize my mistake.|Solo entonces me di cuenta de mi error.|Only then did I realise my mistake
+No sooner had we arrived than it started to rain.|Apenas llegamos, empezó a llover.|No sooner had we arrived than it began to rain
+Rarely do we get such an opportunity.|Rara vez tenemos una oportunidad así.
+@d Ensayo de un discurso|Vivian
+A Your opening is a bit flat. "I have never been so honored." Can you make it stronger?|Tu apertura es un poco plana. ¿Puedes darle más fuerza?
++ How about "Never have I been so honored"?|¿Qué tal «Never have I been so honored»?
+- How about "Never I have been so honored"?|Después de «never» inicial se invierte: «have I».
+- How about "Never did I been so honored"?|«Been» es participio, así que el auxiliar es «have».
+A Much better! And the part about the volunteers?|¡Mucho mejor! ¿Y la parte de los voluntarios?
++ "Not only did they rebuild the school, but they also planted a garden."|«No solo reconstruyeron la escuela, sino que además plantaron un jardín».
+- "Not only they rebuilt the school, but they also planted a garden."|«Not only» inicial exige inversión: «did they rebuild».
+- "Not only did they rebuilt the school, but they also planted a garden."|Después de «did» va la forma base: «rebuild».
+A Lovely. How will you end?|Precioso. ¿Cómo vas a terminar?
++ "Only by working together can we finish what they started."|«Solo trabajando juntos podemos terminar lo que ellos empezaron».
+- "Only by working together we can finish what they started."|La inversión va en la oración principal: «can we finish».
+- "Only by work together can we finish what they started."|Después de «by» va -ing: «working».
+A I have goosebumps. Under no circumstances should you change a word!|Se me pone la piel de gallina. ¡No cambies ni una palabra!
+@r The speech nobody expected
+Rarely does a retirement party make the evening news. The guests at Harold Finch's farewell had been promised sandwiches, warm wine and a few kind words. Finch had cleaned the corridors of the same university for thirty-eight years, and so discreet was he that several professors had to be told who he was.
+No sooner had the rector finished his polite remarks than Finch asked for the microphone. Not once did he raise his voice. He spoke about the corridors at five in the morning: the student who slept in the library because she had nowhere else to go, the lecturer who wept behind a closed door, the light that was always on in room 214. "You publish what you know," he said. "I have never been asked what I know."
+Only when he had sat down did the audience realize that nobody was eating. Within a week the university had opened a hardship fund and a night shelter. Were it not for a student who had been filming the cake, none of it would have been recorded. Finch, asked by a journalist how he felt about becoming famous, shrugged. "I was never invisible," he said. "People just weren't looking."
+? What does the text imply about the professors?|They had never noticed Finch.;They admired Finch.;They had fired Finch.|Hubo que explicar a varios quién era.
+? What was the main content of the speech?|hardships he had witnessed;complaints about his salary;the history of the university|Habló de lo que había visto en los pasillos durante años.
+? How did the audience react at the end of the speech?|They were silent and absorbed.;They applauded loudly.;They left.|«The audience realize that nobody was eating» sugiere atención total.
+? Why was the speech recorded?|by chance;because the press was invited;because Finch asked for it|Un estudiante estaba filmando el pastel.
+@w Escribe el discurso de cierre para una causa que te importa, usando recursos de énfasis.|90|Usas inversión con una expresión negativa=\b(never|rarely|seldom|not only|no sooner|hardly|little|under no circumstances|only (when|then|by|after)[^,.]*|not until[^,.]*|not once) (have|has|had|do|does|did|is|are|was|were|can|could|should|will|would|may|must)\b;Usas una segunda estructura formal=\b(had|should|were) (i|we|you|they|it|he|she)\b|\bso [a-z]+ (is|are|was|were)\b|but (they |we |it |she |he )?also;Usas vocabulario enfático=\b(utterly|remarkable|unprecedented|sheer|compelling|striking|bold|crucial|vital)\b
+m Friends, never have we needed public libraries more than we do today. Not only do they lend books, but they also offer warmth, company and silence to anyone who walks in. Little do most politicians know how many children do their homework there because there is no desk at home. Had this library not existed, I would never have become a teacher. Closing it would be an utterly short-sighted decision. Only by filling this room every week can we show what is at stake. I ask you, then, for something bold: come back tomorrow, and bring somebody with you.
+
+# c1-2|Enfocar la información|Dirigir la atención con precisión|focus
+@v
+what matters is|phr|lo que importa es|*What matters is* the intention.|Lo que importa es la intención.
+highlight|v|destacar; resaltar|The report *highlights* two risks.|El informe destaca dos riesgos.
+underlying|adj|subyacente|We must address the *underlying* cause.|Debemos abordar la causa subyacente.
+shift|n|cambio; giro|There has been a *shift* in public opinion.|Ha habido un giro en la opinión pública.
+thoroughly|adv|a fondo; minuciosamente|We checked it *thoroughly*.|Lo revisamos a fondo.
+concern|n|preocupación; inquietud|My main *concern* is safety.|Mi principal preocupación es la seguridad.
+trigger|v|desencadenar; provocar|Stress can *trigger* headaches.|El estrés puede provocar dolores de cabeza.
+appeal|n|atractivo|The *appeal* of the idea is its simplicity.|El atractivo de la idea es su sencillez.
+root|n|raíz; origen|Fear is at the *root* of it.|El miedo está en la raíz de esto.
+grasp|v|captar; comprender|He failed to *grasp* the point.|No logró captar la idea.
+key|adj|clave; fundamental|Trust is the *key* factor.|La confianza es el factor clave.
+insight|n|comprensión profunda; revelación|Her book offers rare *insight*.|Su libro ofrece una comprensión poco común.
+stem from|phr|derivar de; provenir de|His anger *stems from* fear.|Su enojo proviene del miedo.
+all along|phr|desde el principio; todo el tiempo|She knew it *all along*.|Ella lo sabía desde el principio.
+@g Oraciones hendidas (cleft sentences)
+p Dividen una idea en dos partes para iluminar justo el elemento que te interesa. Son muy frecuentes en el habla y la escritura cultas.
+t Tipo|Frase neutra|Frase enfocada
+r It + be + X + that|Ana found the error.|It was Ana who found the error.
+r What + oración + be|I need a holiday.|What I need is a holiday.
+r All + oración + be|I only want peace.|All I want is peace.
+r The reason / place / thing|I left because of him.|The reason I left was him.
+r What + do|He resigned.|What he did was (to) resign.
+p Elige la pieza según lo que el lector todavía no sabe. «It was in Rome that they met» responde a «¿dónde?»; «It was my parents who met in Rome» responde a «¿quiénes?».
+x It wasn't until I left home that I learned to cook.|No aprendí a cocinar hasta que me fui de casa.
+x What surprises me is how calm he is.|Lo que me sorprende es lo tranquilo que está.
+! It was Ana that she found it.|It was Ana who found it.|No repitas el sujeto dentro de la oración.
+! That I need is time.|What I need is time.|«Lo que» se traduce como «what», no como «that».
+@q
+___ I need is a good night's sleep.|What;That;Which|«Lo que» al inicio es «what».
+It was my brother ___ broke the window.|who;what;whom he|Se enfoca a la persona, que es el sujeto.
+___ I did was tell the truth.|All;Everything what;That|«All I did was» significa «lo único que hice fue».
+It was in 1999 ___ they moved to Oslo.|that;what;which|Con tiempos y lugares se usa «that».
+The reason ___ I'm calling is to apologize.|why;because;for what|«The reason why» o «the reason that».
+What he did ___ call the police.|was;did;has|La estructura es «What he did was...».
+It wasn't ___ she smiled that I recognized her.|until;when not;before not|«It wasn't until... that» = «no fue hasta que...».
+What worries me ___ the lack of time.|is;are;does|La oración con «what» funciona como singular.
+@s
+What I need is more time.|Lo que necesito es más tiempo.
+It was my sister who called you.|Fue mi hermana quien te llamó.|It was my sister that called you
+All I want is a quiet weekend.|Lo único que quiero es un fin de semana tranquilo.
+What matters is that you are safe.|Lo que importa es que estás a salvo.
+It wasn't until later that I understood.|No fue hasta más tarde que lo entendí.|It was not until later that I understood
+The reason I came is to help you.|La razón por la que vine es para ayudarte.|The reason why I came is to help you
+What surprised me most was his silence.|Lo que más me sorprendió fue su silencio.
+It is precisely this problem that we need to solve.|Es precisamente este problema el que necesitamos resolver.
+@d Desacuerdo en el proyecto|Marcus
+A So you think we should drop the app because of the cost?|¿Entonces crees que deberíamos abandonar la app por el costo?
++ It's not the cost that worries me. What worries me is the lack of users.|No es el costo lo que me preocupa. Lo que me preocupa es la falta de usuarios.
+- It's not the cost what worries me.|En la estructura «It's not X that...» se usa «that», no «what».
+- That worries me is the lack of users.|«Lo que» inicial es «what».
+A But everyone in the survey said they liked the design!|¡Pero en la encuesta todos dijeron que les gustaba el diseño!
++ They did. It's when they have to register that they give up.|Así es. Es cuando tienen que registrarse cuando abandonan.
+- They did. It's when they have to register what they give up.|La estructura es «It's when... that...».
+- They did. Is when they have to register that they give up.|Falta el sujeto «it».
+A So what are you suggesting?|¿Entonces qué sugieres?
++ All we need to do is remove one screen.|Lo único que hay que hacer es quitar una pantalla.
+- All what we need to do is remove one screen.|«All» no se combina con «what».
+- The only we need to do is remove one screen.|Falta el sustantivo: «the only thing we need to do».
+A One screen? It was right in front of us all along.|¿Una pantalla? Lo teníamos delante todo el tiempo.
+@r What the bridge was for
+When the city council of Aldersund proposed demolishing its old footbridge, what they expected was indifference. The bridge was narrow, rusty and led, as one councillor put it, "from a car park to another car park". A modern crossing two hundred metres away had made it redundant. It was only when the demolition date was published that the letters began to arrive.
+What struck the council was that nobody defended the bridge as a bridge. People had proposed on it, scattered ashes from it, taught children to ride bicycles on it. A retired nurse explained that it was there that she used to stand for exactly four minutes between the hospital and home. "It wasn't the river I needed," she wrote. "It was the four minutes."
+It would be easy to call this nostalgia. What the letters reveal, though, is something that planners tend to overlook: that the value of a place often lies not in where it takes you, but in what it allows you to put down on the way. The council eventually voted to repair the bridge. The reason given in the minutes was "cultural significance". What they meant, one suspects, was the four minutes.
+? What had the council expected?|that people wouldn't care;strong protests;support from nurses|«What they expected was indifference».
+? What did the letters have in common?|They were about personal meaning, not transport.;They discussed traffic.;They attacked the council.|«Nobody defended the bridge as a bridge».
+? Why was the bridge important to the nurse?|It gave her time between work and home.;She liked the river.;It was the fastest route.|«It wasn't the river I needed. It was the four minutes».
+? What is the writer's main point?|Places can matter for reasons beyond function.;Old bridges are safer.;Nostalgia is dangerous.|El valor está en «what it allows you to put down on the way».
+@w Analiza un cambio en tu comunidad: qué lo provocó y qué es lo verdaderamente importante.|90|Usas una hendida con «what»=\bwhat (i|we|they|he|she|people|matters|worries|surpris\w+|struck|makes|most|really|this)\b[^.]*\b(is|was)\b;Usas una hendida con «it»=\bit (is|was|isn't|wasn't|is not|was not)\b[^.]*\b(that|who)\b;Usas vocabulario analítico=\b(underlying|concern|shift|key|root|insight|stems? from|trigger(ed)?|highlights?|factor)\b
+m Over the last decade the market in my neighborhood has slowly emptied. It wasn't the supermarket that killed it, as many people claim. What changed was the working day: most of us now get home after eight, when the stalls have already closed. The underlying problem stems from a timetable designed for a different society. It is precisely this that the city has overlooked. What we need is not another campaign about tradition but a market that opens at night. The key factor is time, and all it would take is a little courage.
+
+# c1-3|Condicionales mixtos|Conectar pasados distintos con presentes distintos|shuffle
+@v
+hindsight|n|retrospectiva; visión a posteriori|In *hindsight*, it was a mistake.|En retrospectiva, fue un error.
+consequence|n|consecuencia|Every choice has a *consequence*.|Toda elección tiene una consecuencia.
+provided that|conj|siempre que; con tal de que|You may go, *provided that* you call.|Puedes ir, siempre que llames.
+were it not for|phr|de no ser por|*Were it not for* you, I'd give up.|De no ser por ti, me rendiría.
+stubborn|adj|terco; testarudo|If I weren't so *stubborn*, I'd apologize.|Si no fuera tan terco, me disculparía.
+reckless|adj|imprudente; temerario|It was a *reckless* thing to do.|Fue algo imprudente.
+sensible|adj|sensato|She gave me *sensible* advice.|Me dio un consejo sensato.
+resent|v|guardar rencor por; molestarse por|He *resents* being ignored.|Le molesta que lo ignoren.
+pursue|v|dedicarse a; perseguir (una meta)|She *pursued* a career in music.|Se dedicó a la música.
+turning point|n|punto de inflexión|That year was a *turning point*.|Ese año fue un punto de inflexión.
+suppose|v|suponer|*Suppose* you had said no. What then?|Supón que hubieras dicho que no. ¿Entonces qué?
+settle for|phr|conformarse con|Never *settle for* less.|Nunca te conformes con menos.
+thrive|v|prosperar; florecer|She *thrives* under pressure.|Ella rinde al máximo bajo presión.
+but for|prep|de no ser por|*But for* his help, we'd have failed.|De no ser por su ayuda, habríamos fracasado.
+@g Condicionales mixtos y alternativas a «if»
+p Un condicional mixto une una condición de un tiempo con un resultado de otro. Se construye combinando las piezas del segundo y del tercer condicional.
+t Relación|Condición|Resultado
+r Pasado → presente|If I had taken that job,|I would be living in Berlin now.
+r Presente → pasado|If I weren't so shy,|I would have spoken to her.
+p En el primer caso, algo que no pasó tiene efecto hoy. En el segundo, un rasgo permanente explica algo del pasado.
+t Alternativa a «if»|Ejemplo
+r Suppose / Supposing|Suppose they refused. What would you do?
+r But for + sustantivo|But for the rain, we'd have finished.
+r Provided / Providing (that)|I'll lend it to you provided that you return it.
+r Otherwise|I was ill; otherwise I would have come.
+x If she had studied law, she'd be a judge by now.|Si hubiera estudiado derecho, ya sería jueza.
+x If he were more careful, he wouldn't have lost it.|Si fuera más cuidadoso, no lo habría perdido.
+! She is very sensible, she cries a lot.|She is very sensitive; she cries a lot.|«Sensible» en inglés es «sensato». «Sensible» en español es «sensitive».
+! If I would have studied, I would be a doctor.|If I had studied, I would be a doctor.|«Would» no va en la condición.
+@q
+If I had saved more, I ___ a house now.|would own;would have owned;had owned|El resultado es presente («now»).
+If she weren't so honest, she ___ you a lie yesterday.|would have told;would tell;had told|El resultado es pasado («yesterday»).
+If we ___ the map, we wouldn't be lost now.|had brought;brought;would bring|La condición es pasada; el resultado, presente.
+___ for your support, I would have given up.|But;If;Except|«But for» equivale a «de no ser por».
+I was asleep; ___ I would have answered.|otherwise;unless;provided|«Otherwise» = «de lo contrario».
+You can borrow it, ___ that you bring it back.|provided;suppose;unless|Expresa una condición: «siempre que».
+If he ___ a better listener, they wouldn't have divorced.|were;had been being;would be|Un rasgo permanente va en pasado simple.
+A ___ person thinks before acting.|sensible;sensitive;sensual|«Sensible» significa sensato.
+@s
+If I had taken that job, I would be living in Tokyo now.|Si hubiera aceptado ese trabajo, ahora estaría viviendo en Tokio.|If I had taken that job, I would live in Tokyo now;If I had accepted that job, I would be living in Tokyo now
+If you had listened to me, we wouldn't be in this situation.|Si me hubieras escuchado, no estaríamos en esta situación.
+In hindsight, it was the right decision.|En retrospectiva, fue la decisión correcta.
+But for your help, I would have failed.|De no ser por tu ayuda, habría fracasado.|If it hadn't been for your help, I would have failed;Without your help I would have failed
+If he were more patient, he would have waited.|Si fuera más paciente, habría esperado.
+Suppose you lost everything. What would you do?|Supón que lo perdieras todo. ¿Qué harías?
+It was a turning point in my career.|Fue un punto de inflexión en mi carrera.
+Never settle for less than you deserve.|Nunca te conformes con menos de lo que mereces.
+@d Reflexiones en una reunión familiar|Tía Edith
+A Do you ever regret not joining the family business?|¿Alguna vez te arrepientes de no haberte unido al negocio familiar?
++ Not really. If I had joined, I'd be miserable by now.|La verdad, no. Si me hubiera unido, ya sería infeliz.
+- Not really. If I had joined, I'd have been miserable now.|El resultado es presente («by now»): «I'd be».
+- Not really. If I would have joined, I'd be miserable.|La condición lleva «had joined».
+A Your cousin joined, and he's done well.|Tu primo se unió y le ha ido bien.
++ He's far more sensible than me. If I were like him, I would have stayed.|Es mucho más sensato que yo. Si fuera como él, me habría quedado.
+- He's far more sensitive than me. If I were like him, I would have stayed.|«Sensitive» es «sensible». «Sensato» es «sensible».
+- He's far more sensible than me. If I were like him, I would stay last year.|El resultado es pasado: «would have stayed».
+A And what was the turning point for you?|¿Y cuál fue el punto de inflexión para ti?
++ Meeting my teacher. But for her, I wouldn't be a musician today.|Conocer a mi profesora. De no ser por ella, hoy no sería músico.
+- Meeting my teacher. But her, I wouldn't be a musician today.|La expresión es «but for».
+- Meeting my teacher. Unless her, I wouldn't be a musician today.|«Unless» va seguido de sujeto y verbo, no de un nombre.
+A Then I should have sent her some flowers!|¡Entonces debí mandarle flores!
+@r The other life
+Most of us carry around a small collection of people we didn't become. If I had stayed with the orchestra, a surgeon told me recently, I'd be playing weddings and I'd still have my knees. She laughed, but the sentence had clearly been polished by years of use.
+Psychologists call these imagined alternatives counterfactuals, and they turn out to come in two flavours. "Upward" ones compare reality with something better: if I'd trained harder, I would have won. They sting, but they teach. "Downward" ones compare it with something worse: if I hadn't worn a seat belt, I wouldn't be here. They teach very little, but they console. Olympic silver medallists, a famous study suggested, tend to look less happy than bronze winners. The one in second place is thinking of gold; the one in third is thinking of nothing at all.
+The trick, if there is one, is to notice which story you are telling and what for. Were it not for regret, we would repeat every mistake. But a life spent auditing unlived lives is a peculiar waste of the one being lived. The surgeon, I should add, plays the viola on Thursdays. "Badly," she says. "If I were any good, I'd have to worry about it."
+? What does "polished by years of use" suggest?|She has said it many times.;She has just invented it.;She is lying.|La frase suena ensayada de tanto repetirla.
+? What is the benefit of "upward" counterfactuals?|They help us learn.;They make us feel better.;They have none.|«They sting, but they teach».
+? Why may bronze medallists look happier?|They compare themselves with not winning a medal.;They trained less.;They expected gold.|«The one in third is thinking of nothing at all», es decir, de quedarse sin medalla.
+? What is the writer's position on regret?|It is useful in moderation.;It should be avoided completely.;It is always harmful.|Sin él repetiríamos errores, pero vivir en él es un desperdicio.
+@w Reflexiona sobre un punto de inflexión en tu vida y cómo sería tu presente si hubiera sido distinto.|90|Usas un condicional mixto=\bif\b[^.]*\bhad(n't)?\b[^.]*\b(would|might|could|'d|wouldn't)( not)? (be|have|still|live|own|know|work|probably)\b|\bif\b[^.]*\b(were|weren't)\b[^.]*\bwould(n't)? have\b;Usas una alternativa a «if»=\b(but for|suppose|provided that|otherwise|were it not for|had i|unless)\b;Usas vocabulario de reflexión=\b(hindsight|turning point|regret|consequences?|pursue\w*|settle\w* for|sensible|reckless|stubborn)\b
+m In hindsight, the turning point was a missed bus. I was nineteen and on my way to an interview at an insurance company. While I waited for the next bus, I read a poster about a volunteer programme in Ghana. If I had caught that bus, I would probably be sitting behind a desk today. If I weren't so stubborn, I would have listened to everyone who told me it was reckless. But for that poster, I would never have become a doctor. I don't believe in fate, yet I'm still oddly grateful to bad public transport.
+
+# c1-4|Condensar ideas|Escribir con fluidez usando cláusulas de participio|feather
+@v
+seemingly|adv|aparentemente|It was a *seemingly* simple task.|Era una tarea aparentemente sencilla.
+thereby|adv|de ese modo; con ello|He quit, *thereby* losing his bonus.|Renunció, perdiendo con ello su bono.
+having said that|phr|dicho esto; aun así|*Having said that*, I do like it.|Dicho esto, sí me gusta.
+upon|prep|al (formal); sobre|*Upon* arriving, she called home.|Al llegar, llamó a casa.
+weary|adj|agotado; cansado|*Weary* from the trip, he slept.|Agotado por el viaje, durmió.
+stumble upon|phr|toparse con|We *stumbled upon* a tiny chapel.|Nos topamos con una capilla diminuta.
+glance|v|echar un vistazo|She *glanced* at her watch.|Echó un vistazo a su reloj.
+whisper|v|susurrar|He *whispered* my name.|Susurró mi nombre.
+reluctant|adj|reacio|He was *reluctant* to leave.|Se mostraba reacio a irse.
+crumble|v|desmoronarse|The wall is *crumbling*.|El muro se está desmoronando.
+vivid|adj|vívido|I have *vivid* memories of it.|Tengo recuerdos vívidos de eso.
+dim|adj|tenue|The room was *dim* and cold.|La habitación era tenue y fría.
+wander|v|deambular; vagar|We *wandered* through the old town.|Deambulamos por el casco antiguo.
+overwhelmed|adj|abrumado|I felt *overwhelmed* by the noise.|Me sentí abrumado por el ruido.
+@g Cláusulas de participio
+p Permiten condensar dos oraciones en una eliminando el sujeto y el conector. Dan ritmo y elegancia a la narración y al texto académico.
+t Forma|Sentido|Ejemplo
+r -ing|acción simultánea o causa|Feeling tired, she went to bed.
+r having + participio|acción anterior|Having finished the book, he returned it.
+r participio (-ed)|sentido pasivo|Built in 1920, the house needs repairs.
+r not + -ing|negación|Not knowing what to say, I smiled.
+p Regla de oro: el sujeto implícito debe ser el mismo que el de la oración principal. Si no lo es, el resultado es confuso o cómico.
+x Written in haste, the letter was full of errors.|Escrita a toda prisa, la carta estaba llena de errores.
+x Having lived abroad, she understands the problem.|Al haber vivido en el extranjero, entiende el problema.
+! Walking down the street, the trees were beautiful.|Walking down the street, I saw beautiful trees.|Los árboles no caminan: el sujeto debe ser quien camina.
+! Being finished the work, we left.|Having finished the work, we left.|Una acción anterior completa se expresa con «having» + participio.
+@q
+___ tired, she decided to stay at home.|Feeling;Felt;To feel|Causa con el mismo sujeto: -ing.
+___ the report, he sent it to his boss.|Having written;Being written;Written|Primero lo escribió, después lo envió.
+___ in 1889, the tower is still admired.|Built;Building;Having built|Sentido pasivo: la torre fue construida.
+Not ___ the answer, I stayed silent.|knowing;known;know|La forma negativa es «not» + -ing.
+___ from a distance, the city looks peaceful.|Seen;Seeing;Having seen|La ciudad es vista: sentido pasivo.
+He slammed the door, ___ the whole house.|waking;woken;woke|Expresa el resultado de la acción principal.
+Opening the window, ___.|she saw the storm;the storm was seen;there was a storm|Quien abre la ventana debe ser el sujeto.
+Upon ___ the news, they celebrated.|hearing;heard;hear|Después de una preposición va -ing.
+@s
+Feeling tired, she went home early.|Como se sentía cansada, se fue temprano a casa.
+Having finished his work, he left the office.|Tras terminar su trabajo, salió de la oficina.
+Built in the twelfth century, the church is still in use.|Construida en el siglo doce, la iglesia sigue en uso.
+Not knowing what to do, I called my father.|Sin saber qué hacer, llamé a mi padre.
+Walking along the beach, we found an old bottle.|Caminando por la playa, encontramos una botella vieja.
+Having said that, I understand your concerns.|Dicho esto, entiendo tus preocupaciones.
+She sat by the window, watching the rain.|Se sentó junto a la ventana, mirando la lluvia.
+Overwhelmed by the noise, he left the party.|Abrumado por el ruido, se fue de la fiesta.
+@d Taller de escritura|Prof. Adair
+A Your first line has two short sentences. "I was tired. I sat down." Could you join them?|Tu primera línea tiene dos frases cortas. ¿Podrías unirlas?
++ "Feeling tired, I sat down."|«Sintiéndome cansado, me senté».
+- "Felt tired, I sat down."|«Felt» tiene sentido pasivo aquí. Se necesita «Feeling».
+- "Feeling tired, the chair was welcome."|La silla no estaba cansada: el sujeto debe coincidir.
+A Good. Now this: "I had lost my key. I climbed through the window."|Bien. Ahora esta: «Había perdido la llave. Entré por la ventana».
++ "Having lost my key, I climbed through the window."|«Tras haber perdido la llave, entré por la ventana».
+- "Losing my key, I climbed through the window."|Sugiere que la perdiste mientras trepabas. Lo anterior va con «having lost».
+- "Having lose my key, I climbed through the window."|Después de «having» va el participio: «lost».
+A Excellent. And the last one, about the house: "It was abandoned for years. It smelled of dust."|Excelente. Y la última: «Estuvo abandonada durante años. Olía a polvo».
++ "Abandoned for years, the house smelled of dust."|«Abandonada durante años, la casa olía a polvo».
+- "Abandoning for years, the house smelled of dust."|La casa no abandonó a nadie: el sentido es pasivo.
+- "Abandoned for years, I smelled dust."|Así parece que el abandonado eras tú.
+A You see? Same facts, but now the sentences are breathing.|¿Ves? Los mismos hechos, pero ahora las frases respiran.
+@r The lighthouse keeper's index
+Arriving on the island after six hours at sea, I had only one thought: tea. The lighthouse, automated since 1984, stood at the end of a path half swallowed by grass. Its last keeper, a man named Aldous Crane, had left behind forty-one notebooks, and I had been sent to catalogue them.
+Expecting weather reports, I found instead an index. Crane had listed, alphabetically, everything he had noticed in twenty-six years. Bees, arrival of. Boredom, uses of. Fog, seven kinds. Loneliness: see Radio. Having no one to correct him, he had developed categories of his own, some precise and some frankly eccentric. Under "Sleep" he had written only "later".
+I read all night, wrapped in a blanket that smelled of salt. Seen from outside, his must have looked like an empty life. Yet page after page, written in the same patient hand, told me the opposite: that attention, given enough time, will furnish any room. Leaving the next morning, I glanced back at the tower. Then, feeling slightly foolish, I took out my own notebook and, under A, wrote "Aldous".
+? Why did the narrator go to the island?|to organize some notebooks;to repair the lighthouse;to meet Crane|«I had been sent to catalogue them».
+? What was unexpected about the notebooks?|They formed a personal index of observations.;They were empty.;They contained only weather data.|«Expecting weather reports, I found instead an index».
+? What does "attention will furnish any room" mean?|Noticing things makes life full.;You should buy furniture.;Rooms need decoration.|La atención llena de contenido incluso una vida solitaria.
+? What does the final action show?|Crane's habit has influenced the narrator.;The narrator is bored.;The narrator is mocking Crane.|Empieza su propio índice, y la primera entrada es para él.
+@w Narra una llegada a un lugar que te marcó, condensando acciones con participios.|90|Abres una frase con -ing=(^|[.!?]\s+)(Not )?[A-Z]?[a-z]+ing\b[^.]*,;Usas «having» + participio=\bhaving [a-z]+;Usas vocabulario descriptivo=\b(vivid|dim|weary|wander(ed|ing)?|glanc(ed|ing)|whisper(ed|ing)?|crumbl\w+|overwhelmed|stumbled)\b
+m Having driven all night, we reached the village just before dawn. Expecting a hotel, we found a bakery instead, its single window glowing in the dim street. Not knowing where else to go, we knocked. An old man opened the door, wiping flour from his hands, and without a word he pointed to two chairs. Overwhelmed by the smell of bread, I nearly cried. Later we wandered through the streets, watching the shutters open one by one. Built for sheep rather than tourists, the village had no monuments at all. It is still the most vivid place I know.
+
+# c1-5|Lenguaje académico|Matizar, evaluar y argumentar con rigor|graduation
+@v
+suggest|v|sugerir; proponer; indicar|The data *suggest* a different cause.|Los datos sugieren una causa distinta.
+arguably|adv|posiblemente; podría decirse que|It is *arguably* her best work.|Podría decirse que es su mejor obra.
+tend to|phr|tender a|Prices *tend to* rise in summer.|Los precios tienden a subir en verano.
+assess|v|evaluar|We need to *assess* the damage.|Necesitamos evaluar los daños.
+assumption|n|suposición; supuesto|This is based on a false *assumption*.|Esto se basa en un supuesto falso.
+flaw|n|defecto; fallo|There is a *flaw* in your logic.|Hay un fallo en tu lógica.
+widespread|adj|extendido; generalizado|It is a *widespread* belief.|Es una creencia extendida.
+sample|n|muestra|The *sample* was too small.|La muestra era demasiado pequeña.
+findings|n|hallazgos; conclusiones|The *findings* were published in May.|Los hallazgos se publicaron en mayo.
+nevertheless|adv|no obstante|It is risky; *nevertheless*, we must try.|Es arriesgado; no obstante, debemos intentarlo.
+subtle|adj|sutil|There is a *subtle* difference.|Hay una diferencia sutil.
+undermine|v|socavar; debilitar|This *undermines* public trust.|Esto socava la confianza pública.
+draw a conclusion|phr|sacar una conclusión|It's too early to *draw a conclusion*.|Es pronto para sacar una conclusión.
+to some extent|phr|hasta cierto punto|I agree *to some extent*.|Estoy de acuerdo hasta cierto punto.
+@g Matizar afirmaciones (hedging)
+p El inglés académico evita las certezas absolutas. Matizar no es dudar: es ajustar la fuerza de la afirmación a la fuerza de la evidencia.
+t Recurso|Categórico|Matizado
+r Verbos|This proves that...|This suggests / indicates that...
+r Modales|Coffee causes...|Coffee may / could cause...
+r Adverbios|It is the best.|It is arguably the best.
+r Tendencias|Men earn more.|Men tend to earn more.
+r Impersonal|I think that...|It could be argued that...
+r Alcance|This is true.|This is true to some extent / in most cases.
+p No acumules matices: «It may possibly suggest that perhaps» debilita el texto. Uno por afirmación suele bastar.
+x The results appear to support this hypothesis.|Los resultados parecen apoyar esta hipótesis.
+x There is little evidence to suggest otherwise.|Hay poca evidencia que sugiera lo contrario.
+! This demonstrates that everybody prefers it.|This suggests that most participants preferred it.|Una muestra no permite afirmar algo sobre «todo el mundo».
+! In base of these results|On the basis of these results|La expresión inglesa es «on the basis of».
+@q
+The findings ___ that sleep may affect memory.|suggest;prove absolutely;suggest to|Es coherente con «may» y no lleva «to».
+It could be ___ that the policy failed.|argued;argue;arguing|Es una pasiva impersonal.
+Younger drivers ___ to have more accidents.|tend;are tending;tends|Tendencia general en presente simple y plural.
+This is, ___, the most important novel of the decade.|arguably;arguable;argument|Se necesita un adverbio.
+The study has several flaws. ___, it raises useful questions.|Nevertheless;Therefore;Moreover|Introduce un contraste.
+On the ___ of this evidence, we reject the theory.|basis;base;bases|La expresión es «on the basis of».
+The results ___ to contradict earlier studies.|appear;appear that;are appear|«Appear» va seguido de «to» + verbo.
+I agree with the author ___ some extent.|to;in;at|La expresión es «to some extent».
+@s
+The results suggest that the method is effective.|Los resultados sugieren que el método es eficaz.
+It could be argued that the law is unfair.|Podría argumentarse que la ley es injusta.
+This may be due to several factors.|Esto puede deberse a varios factores.|This might be due to several factors
+Prices tend to rise in December.|Los precios tienden a subir en diciembre.
+The sample was too small to draw a conclusion.|La muestra era demasiado pequeña para sacar una conclusión.|The sample was too small to draw any conclusions;The sample was too small to draw conclusions
+I agree with the author to some extent.|Estoy de acuerdo con el autor hasta cierto punto.|To some extent I agree with the author
+There is little evidence to support this claim.|Hay poca evidencia que respalde esta afirmación.
+The findings undermine a widespread assumption.|Los hallazgos socavan un supuesto muy extendido.
+@d Defensa de un trabajo|Dra. Osei
+A Your paper claims that music improves exam results. Isn't that rather strong?|Tu trabajo afirma que la música mejora los resultados. ¿No es una afirmación demasiado fuerte?
++ You're right. It would be more accurate to say it may improve them in some contexts.|Tiene razón. Sería más exacto decir que puede mejorarlos en algunos contextos.
+- No. My research proves it for everybody.|Una sola investigación no permite una afirmación universal.
+- You have right. It may to improve them.|«Tener razón» es «to be right», y «may» va sin «to».
+A And your sample was only thirty students from one school.|Y tu muestra fue de solo treinta estudiantes de una escuela.
++ That is a limitation. Nevertheless, the findings are consistent with earlier studies.|Es una limitación. No obstante, los hallazgos son coherentes con estudios anteriores.
+- That is a limitation. Therefore, the findings are consistent with earlier studies.|«Therefore» indica consecuencia; aquí hay contraste.
+- That is a limitation. Despite, the findings are consistent.|«Despite» no funciona solo. Usa «nevertheless».
+A What could have influenced the results, apart from the music?|¿Qué pudo haber influido en los resultados, aparte de la música?
++ Motivation, arguably. Students who volunteered may have been keener from the start.|La motivación, posiblemente. Quienes se ofrecieron quizá estaban más motivados desde el principio.
+- Nothing. The music was the only cause.|Descartar otras variables sin pruebas debilita el argumento.
+- Motivation, arguable. Students may had been keener.|Se necesita el adverbio «arguably», y después de «may» va «have».
+A Good. Put exactly that in your discussion section.|Bien. Pon exactamente eso en la sección de discusión.
+@r The trouble with "studies show"
+Few phrases travel as well as "studies show". It has the ring of authority, and it rarely comes with an address. Yet anyone who follows the reference back to its source tends to find something considerably more modest: a sample of forty undergraduates, a correlation, and a paragraph near the end which begins, "These results should be interpreted with caution."
+The distortion is seldom deliberate. It happens by degrees. A paper reports that chocolate consumption "was associated with" better memory in one age group. The university's press release says it "may boost" memory. The newspaper says it does. By the time the claim reaches a dinner table, chocolate has cured something.
+It would be easy to conclude that one should trust nothing, but this is arguably the more dangerous error. Scepticism that makes no distinctions is merely credulity turned inside out. A better habit is to ask three dull questions: how many people were studied, compared with whom, and who paid? The answers will not always be available. Their absence, however, is itself a kind of finding.
+? What does "it rarely comes with an address" mean?|The source is usually not given.;The studies are lost.;Scientists don't share their location.|Se cita «los estudios» sin decir cuáles.
+? How does distortion happen, according to the text?|gradually, at each retelling;through deliberate lies;because scientists exaggerate|«It happens by degrees»: cada paso refuerza la afirmación.
+? What does the writer think of trusting nothing?|It may be worse than trusting too much.;It is the best attitude.;It is typical of scientists.|«This is arguably the more dangerous error».
+? What does the last sentence imply?|Missing information should make us suspicious.;Finding answers is impossible.;Absence of data is irrelevant.|Que falten esos datos ya dice algo.
+@w Evalúa la afirmación «Trabajar desde casa es mejor que trabajar en una oficina» en tono académico.|110|Matizas con un verbo o un modal=\b(suggests?|indicates?|appears?|seems?|may|might|could|tends?)\b;Usas un matiz adverbial o de alcance=\b(arguably|to some extent|in most cases|in some contexts|generally|largely|relatively|perhaps)\b;Contrastas con un conector formal=\b(nevertheless|however|whereas|although|despite|on the other hand|conversely)\b;Evitas afirmaciones absolutas=^(?![^]*\b(everybody knows|always|never|100%|obviously)\b)[^]+$
+m The claim that working from home is superior to office work is, arguably, too broad to be useful. Several surveys suggest that remote employees tend to report higher satisfaction, largely because they spend less time commuting. Nevertheless, satisfaction is not the same as performance, and the evidence on productivity appears to be mixed. New employees may learn more slowly without colleagues nearby, whereas experienced staff could benefit from fewer interruptions. It could also be argued that housing conditions play a decisive role. On the basis of the available evidence, a flexible arrangement seems reasonable in most cases, although its success is likely to depend on the task and on the person.
+
+# c1-6|Registro formal y subjuntivo|Proponer, exigir y recomendar en contextos formales|gavel
+@v
+ensure|v|garantizar; asegurar|Please *ensure* that the door is locked.|Asegúrese de que la puerta esté cerrada.
+require|v|exigir; requerir|The rules *require* that he be present.|Las normas exigen que él esté presente.
+grant|v|conceder; otorgar|They *granted* us permission.|Nos concedieron permiso.
+comply with|phr|cumplir con|You must *comply with* the law.|Debe cumplir con la ley.
+whereby|adv|mediante el cual; por el que|It's a system *whereby* everyone benefits.|Es un sistema por el que todos se benefician.
+hereby|adv|por la presente|I *hereby* resign.|Por la presente renuncio.
+amend|v|enmendar; modificar|The contract was *amended*.|Se modificó el contrato.
+binding|adj|vinculante|The agreement is *binding*.|El acuerdo es vinculante.
+essential|adj|esencial|It is *essential* that you rest.|Es esencial que descanses.
+urge|v|instar; exhortar|We *urge* you to reconsider.|Lo instamos a reconsiderar.
+notwithstanding|prep|no obstante; a pesar de (formal)|*Notwithstanding* the cost, it was approved.|A pesar del costo, se aprobó.
+party|n|parte (en un contrato); fiesta|Each *party* must sign.|Cada parte debe firmar.
+breach|n|incumplimiento; infracción|This is a *breach* of contract.|Esto es un incumplimiento de contrato.
+waive|v|renunciar a (un derecho); eximir de|The bank *waived* the fee.|El banco eximió del pago de la comisión.
+@g El subjuntivo en inglés
+p Existe y es más sencillo que el español: es la forma base del verbo para todas las personas, sin -s. Aparece tras verbos y adjetivos que expresan exigencia, propuesta o importancia.
+t Desencadenante|Ejemplo
+r suggest, recommend, propose (that)|I suggest that he see a doctor.
+r insist, demand, require, request (that)|They demanded that she resign.
+r It is essential / vital / important (that)|It is vital that he be informed.
+r Negativa: not + verbo|I recommend that you not sign it.
+p En inglés británico es común usar «should»: «I suggest that he should see a doctor». También hay fórmulas fijas: «if need be», «be that as it may», «come what may», «far be it from me». El pasado irreal aparece en «It's time we left» y «I'd rather you didn't».
+x The judge ordered that he be released.|El juez ordenó que fuera liberado.
+x It's high time we made a decision.|Ya es hora de que tomemos una decisión.
+! I suggest you to go.|I suggest (that) you go.|«Suggest» no admite persona + «to».
+! They insisted that he pays. (exigencia)|They insisted that he pay.|Al exigir, el verbo va en forma base.
+@q
+I suggest that he ___ a lawyer.|consult;consults;to consult|Subjuntivo: forma base, sin -s.
+It is essential that everyone ___ on time.|be;is;to be|El subjuntivo de «to be» es «be».
+They demanded that she ___.|resign;resigns;to resign|«Demand that» lleva subjuntivo.
+It's high time we ___.|left;leave;will leave|«It's high time» va con pasado irreal.
+I'd rather you ___ smoke in here.|didn't;don't;not|«I'd rather you» va con pasado.
+The doctor recommended that he ___ alcohol.|not drink;doesn't drink;to not drink|La negativa es «not» + forma base.
+We ___ you to reconsider your decision.|urge;suggest;recommend that|«Urge» sí admite persona + «to».
+Be that as it ___, we must continue.|may;is;might be|Es una fórmula fija: «sea como sea».
+@s
+I suggest that he see a doctor.|Sugiero que (él) vea a un médico.|I suggest he see a doctor;I suggest that he should see a doctor
+It is essential that you be on time.|Es esencial que seas puntual.|It is essential that you are on time;It's essential that you be on time
+They insisted that she stay for dinner.|Insistieron en que ella se quedara a cenar.
+It is time we made a decision.|Es hora de que tomemos una decisión.|It's time we made a decision;It's high time we made a decision
+I would rather you didn't tell anyone.|Preferiría que no se lo dijeras a nadie.|I'd rather you didn't tell anyone
+All parties must comply with the agreement.|Todas las partes deben cumplir con el acuerdo.
+We urge you to reconsider your decision.|Lo instamos a reconsiderar su decisión.
+The contract requires that the work be finished by May.|El contrato exige que la obra esté terminada para mayo.
+@d Junta de vecinos|Presidente
+A The roof can't wait. What do you propose?|El techo no puede esperar. ¿Qué propone?
++ I propose that an engineer inspect it before we spend anything.|Propongo que un ingeniero lo inspeccione antes de gastar nada.
+- I propose that an engineer inspects it before we spend anything.|En registro formal, «propose that» lleva la forma base: «inspect».
+- I propose an engineer to inspect it before we spend anything.|«Propose» no se construye con persona + «to».
+A Reasonable. Some owners have refused to pay their share.|Razonable. Algunos propietarios se han negado a pagar su parte.
++ The rules require that every owner contribute, notwithstanding any disagreement.|Las normas exigen que todo propietario contribuya, a pesar de cualquier desacuerdo.
+- The rules require that every owner contributes, despite of any disagreement.|Es «contribute», y «despite» nunca lleva «of».
+- The rules require to every owner to contribute.|Se construye con «require that» o «require every owner to».
+A Should we take legal action, then?|¿Deberíamos emprender acciones legales, entonces?
++ I'd rather we talked to them first. If need be, we can call a lawyer.|Preferiría que habláramos con ellos antes. Si hace falta, podemos llamar a un abogado.
+- I'd rather we talk with them firstly. If needs be, we call a lawyer.|«I'd rather we» va con pasado: «talked».
+- I'd rather that we talking to them first.|«I'd rather we» va con pasado: «talked».
+A Motion approved. I suggest that this be recorded in the minutes.|Moción aprobada. Sugiero que esto conste en acta.
+@r Small print, large consequences
+In 2017 a company that provides public wi-fi inserted an unusual clause into its terms and conditions. It required that users agree to one thousand hours of community service, including the cleaning of portable toilets. Over the course of two weeks, some twenty-two thousand people clicked "accept". Only one asked about it.
+The company never insisted that anybody turn up with a brush; the point had been made. Lawmakers have long demanded that contracts be written in plain language, and most now are, at least in theory. In practice, a typical person would need several weeks a year to read every agreement they accept. It is therefore hardly surprising that they don't. What the law treats as consent is, more often than not, merely impatience.
+Some lawyers propose that essential terms be limited to a single page. Others recommend that unusual clauses be highlighted, or that they simply not be binding. Be that as it may, no reform will help a reader who has already scrolled to the bottom. It is high time we admitted that the most common lie in the world consists of five words: "I have read and agree".
+? What was the purpose of the clause?|to show that nobody reads the terms;to find volunteers;to punish users|«The point had been made»: nadie había leído.
+? Why don't people read contracts, according to the text?|It would take far too much time.;They are illegal.;They are in a foreign language.|Se necesitarían varias semanas al año.
+? What does the writer think clicking "accept" really shows?|impatience rather than consent;full agreement;fear of the law|«What the law treats as consent is... merely impatience».
+? What do some lawyers propose?|a one-page limit for essential terms;banning contracts;paying readers|«Propose that essential terms be limited to a single page».
+@w Redacta una carta formal a una institución: denuncia un problema, exige una solución y propón plazos.|110|Usas el subjuntivo=\b(suggest|recommend|propose|insist|demand|require|request|ask|essential|vital|important|imperative) that\b;Usas vocabulario formal=\b(ensure|comply|breach|hereby|binding|urge|amend|grant|notwithstanding|whereby)\b;Fijas un plazo=\b(by|within|no later than) [a-z0-9]+;Usas saludo y despedida formales=\bdear\b[^]*\b(sincerely|faithfully|regards)\b
+m Dear Sir or Madam, I am writing to report a serious breach of the safety regulations at the playground on Mill Road. Two of the swings have been broken since February, and a child was injured there last week. The council's own rules require that all equipment be inspected every month; this has clearly not happened. I therefore request that the area be closed immediately and that repairs be completed within thirty days. It is essential that parents be informed of the results. I urge you to ensure that this matter is treated as a priority. I look forward to receiving your reply by 15 June. Yours faithfully, Carmen Ibáñez
+
+# c1-7|Modismos y colocaciones|Entender y usar el inglés idiomático|sparkles
+@v
+break the ice|phr|romper el hielo|A joke helped to *break the ice*.|Un chiste ayudó a romper el hielo.
+hit the nail on the head|phr|dar en el clavo|You've *hit the nail on the head*.|Diste en el clavo.
+once in a blue moon|phr|de Pascuas a Ramos; muy rara vez|He calls *once in a blue moon*.|Llama muy rara vez.
+cut corners|phr|escatimar esfuerzos; hacer algo a medias|The builders *cut corners*.|Los constructores hicieron las cosas a medias.
+be on the same page|phr|estar en sintonía; coincidir|We need to *be on the same page*.|Necesitamos estar en sintonía.
+the last straw|phr|la gota que colmó el vaso|His lie was *the last straw*.|Su mentira fue la gota que colmó el vaso.
+get cold feet|phr|echarse atrás por miedo|He *got cold feet* before the wedding.|Se echó atrás antes de la boda.
+bite the bullet|phr|hacer de tripas corazón|I *bit the bullet* and called her.|Hice de tripas corazón y la llamé.
+a blessing in disguise|phr|no hay mal que por bien no venga|Losing that job was *a blessing in disguise*.|Perder ese trabajo resultó ser una suerte.
+heavy rain|phr|lluvia intensa|*Heavy rain* is expected tonight.|Se espera lluvia intensa esta noche.
+strong coffee|phr|café cargado|I need a *strong coffee*.|Necesito un café cargado.
+make an effort|phr|hacer un esfuerzo|You should *make an effort*.|Deberías hacer un esfuerzo.
+pay attention|phr|prestar atención|Please *pay attention*.|Presten atención, por favor.
+beat around the bush|phr|andarse con rodeos|Stop *beating around the bush*.|Deja de andarte con rodeos.
+@g Colocaciones: palabras que van juntas
+p Una colocación es una combinación que suena natural, aunque otras fueran lógicas. Se dice «strong coffee» y no «powerful coffee»; «heavy rain» y no «strong rain». Aprende las palabras en pareja.
+t Verbo|Combina con
+r make|a decision, a mistake, an effort, progress, noise, money
+r do|homework, business, research, damage, a favor, your best
+r take|a photo, a break, a risk, notes, advantage of
+r have|breakfast, a look, a rest, an argument, trouble
+r pay|attention, a visit, a compliment
+r catch|a cold, a bus, fire, someone's eye
+p Los modismos son un caso extremo: su sentido no se deduce de las palabras y su forma casi no admite cambios. Solo se conjuga el verbo: «He got cold feet».
+x She made a decision and took a risk.|Tomó una decisión y corrió un riesgo.
+x Could you do me a favor?|¿Me harías un favor?
+! do a mistake|make a mistake|«Mistake» se combina con «make».
+! make a photo|take a photo|«Photo» se combina con «take».
+@q
+We need to ___ a decision today.|make;do;take on|«Make a decision» es la colocación habitual.
+Could you ___ me a favor?|do;make;give|«Do someone a favor» es la combinación fija.
+There was ___ rain all night.|heavy;strong;hard|La lluvia intensa es «heavy rain».
+You've hit the ___ on the head.|nail;hammer;ball|El modismo es fijo: «hit the nail on the head».
+He was going to propose, but he got ___ feet.|cold;frozen;wet|«Get cold feet» es echarse atrás por miedo.
+She's ___ great progress this year.|made;done;taken|«Progress» se combina con «make».
+Stop beating around the ___ and tell me!|bush;tree;corner|«Beat around the bush» es andarse con rodeos.
+Losing the match was a blessing in ___.|disguise;costume;secret|Lo malo que resulta bueno es «a blessing in disguise».
+@s
+You hit the nail on the head.|Diste en el clavo.|You've hit the nail on the head
+We only see each other once in a blue moon.|Solo nos vemos muy de vez en cuando.
+Stop beating around the bush.|Deja de andarte con rodeos.
+That was the last straw.|Esa fue la gota que colmó el vaso.
+I need to make a decision.|Necesito tomar una decisión.|I have to make a decision
+She told a joke to break the ice.|Contó un chiste para romper el hielo.
+We are on the same page.|Estamos en sintonía.
+I decided to bite the bullet and apologize.|Decidí hacer de tripas corazón y disculparme.|I decided to bite the bullet and apologise
+@d Antes de la presentación|Felix
+A You're very quiet. Don't tell me you're getting cold feet!|Estás muy callado. ¡No me digas que te estás echando atrás!
++ A bit. I made a mistake in the last presentation, and I can't forget it.|Un poco. Cometí un error en la última presentación y no puedo olvidarlo.
+- A bit. I did a mistake in the last presentation.|«Mistake» se combina con «make».
+- A bit. My feet are cold, yes. Is there any heating?|«Get cold feet» es un modismo: tener miedo y echarse atrás.
+A Nobody noticed! Start with a joke to break the ice.|¡Nadie se dio cuenta! Empieza con un chiste para romper el hielo.
++ Good idea. And I'll get straight to the point, no beating around the bush.|Buena idea. E iré directo al grano, sin rodeos.
+- Good idea. And I'll break the glass with a joke.|El modismo es fijo: «break the ice».
+- Good idea. And I won't walk around the bush.|El modismo es fijo: «beat around the bush».
+A Exactly. Are we on the same page about the budget?|Exacto. ¿Coincidimos en lo del presupuesto?
++ Yes. We won't cut corners on safety, even if it costs more.|Sí. No escatimaremos en seguridad, aunque cueste más.
+- Yes. It's page seven, I think.|«Be on the same page» significa coincidir, no se refiere a una hoja.
+- Yes. We won't cut the corners of safety.|El modismo es «cut corners on something», sin artículo.
+A You've hit the nail on the head. Now bite the bullet and go!|Diste en el clavo. ¡Ahora, haz de tripas corazón y sal!
+@r Lost between the lines
+My first boss in Manchester told me on a Monday that the project was "a piece of cake", on a Tuesday that we were "back to square one" and on a Wednesday that somebody had "let the cat out of the bag". I had a degree in English. I went home and lay on the floor.
+Idioms are the last wall of a language. Grammar can be learned from a book and vocabulary from a list, but an idiom assumes that you were there: at the dinner table, in the playground, in front of the same bad television. Their origins are often murky, and the neat explanations found online should be taken with a pinch of salt. What is certain is that nobody thinks about them. When I asked my boss what bullets had to do with courage, he paid attention to the phrase for the first time in his life. "No idea," he said. "It's just what you say."
+I made an effort. I kept a notebook, made ridiculous mistakes and once announced in a meeting that we shouldn't count our chickens before they crossed the road. There was a silence, then a roar of laughter. It was a blessing in disguise. The ice was broken. They still say it, I hear: a new idiom, with a known author, for once.
+? Why did the writer lie on the floor?|He or she felt defeated by the idioms.;He or she was ill.;The project was too easy.|Pese a tener un título en inglés, no entendía a su jefe.
+? What does "an idiom assumes that you were there" mean?|Idioms depend on shared culture.;Idioms describe places.;Idioms are only spoken at home.|Se aprenden viviendo dentro de una cultura.
+? How reliable are online explanations of idioms, according to the writer?|not very;completely;more than dictionaries|«Taken with a pinch of salt» es tomarlas con cautela.
+? What happened after the mistake about chickens?|It brought the writer closer to colleagues.;The writer lost the job.;Nobody noticed.|«The ice was broken. They still say it».
+@w Cuenta una anécdota laboral o personal usando de forma natural al menos dos modismos y tres colocaciones.|100|Usas un modismo=\b(br(ea|o)k\w* the ice|(nail|nails) on the head|blue moon|cut(ting)? corners|same page|last straw|cold feet|bit(e|ing)? the bullet|blessing in disguise|around the bush|piece of cake|square one|pinch of salt)\b;Usas colocaciones con «make» o «do»=\b(make|makes|made|making|do|does|did|doing|done) (a |an |some |great |my |your |our |me a |him a |her a |any )*(decision|mistake|effort|progress|noise|money|homework|business|research|damage|favou?r|best)\b;Usas colocaciones con «take», «pay» o «have»=\b(take|takes|took|taking|taken|pay|paid|pays|paying|have|had|has) (a |an |any |no |some |more )*(photo|break|risk|notes|advantage|attention|visit|look|rest|argument|trouble|compliment)\b
+m Two years ago I was asked to give a talk in English for the first time. I nearly got cold feet, but a colleague told me to bite the bullet. I made an effort to prepare every slide and I took notes on everything that could go wrong. On the day itself, the projector caught fire. Nobody was hurt, yet it was a blessing in disguise. The smoke broke the ice, people laughed, and I had to speak without slides. I made a few mistakes, but the audience paid attention from beginning to end. Now I take a risk like that every year, just without the fire.
+
+# c1-8|Precisión y estilo|Nominalizar, elegir el registro y pulir tu texto|pen
+@v
+concise|adj|conciso|Keep your answers *concise*.|Da respuestas concisas.
+nuance|n|matiz|The translation loses some *nuance*.|La traducción pierde algún matiz.
+convey|v|transmitir; comunicar|Her face *conveyed* everything.|Su rostro lo transmitió todo.
+redundant|adj|redundante; superfluo|Delete any *redundant* words.|Elimina las palabras redundantes.
+blunt|adj|directo; brusco|To be *blunt*, it's not good enough.|Para ser directo, no es lo bastante bueno.
+coin|v|acuñar (una expresión)|He *coined* the term in 1950.|Acuñó el término en 1950.
+eloquent|adj|elocuente|It was an *eloquent* silence.|Fue un silencio elocuente.
+ambiguous|adj|ambiguo|The law is *ambiguous*.|La ley es ambigua.
+clarity|n|claridad|*Clarity* matters more than elegance.|La claridad importa más que la elegancia.
+draft|n|borrador|This is only a first *draft*.|Este es solo un primer borrador.
+polish|v|pulir|I need to *polish* my essay.|Necesito pulir mi ensayo.
+wordy|adj|verboso; recargado|Your introduction is too *wordy*.|Tu introducción está demasiado recargada.
+tone|n|tono|The *tone* of the email was cold.|El tono del correo era frío.
+seamless|adj|fluido; sin interrupciones|The transition was *seamless*.|La transición fue fluida.
+@g Nominalización y registro
+p Nominalizar es convertir un verbo o un adjetivo en sustantivo. Da densidad y un tono impersonal, útil en informes y ensayos. En exceso, vuelve el texto pesado.
+t Verbo o adjetivo|Sustantivo|Efecto
+r decide|decision|The decision surprised everyone.
+r fail|failure|The failure of the talks led to war.
+r reduce|reduction|A reduction in costs is needed.
+r able|ability|Her ability to listen is rare.
+r strong|strength|The strength of the argument is clear.
+p El registro también está en el vocabulario. El inglés suele tener una palabra corta de origen germánico, cotidiana, y otra de origen latino, formal. Para un hispanohablante la segunda parece más fácil, pero en conversación suena rígida.
+t Cotidiano|Formal
+r get|obtain
+r ask for|request
+r help|assist
+r start|commence
+r buy|purchase
+r enough|sufficient
+r so|therefore
+x The government's refusal to negotiate caused outrage.|La negativa del gobierno a negociar causó indignación.
+x Cheers for the help! / Thank you for your assistance.|¡Gracias por la ayuda! / Agradezco su asistencia.
+! I assist to the class every day.|I attend the class every day.|«Asistir a» es «attend». «Assist» es ayudar.
+! Actually I live in Lima. (= actualmente)|I currently live in Lima.|«Actually» significa «en realidad».
+@q
+The ___ of the bridge took two years.|construction;construct;constructing of|Se necesita el sustantivo de «construct».
+His ___ to answer annoyed the judge.|refusal;refuse;refusing of|El sustantivo de «refuse» es «refusal».
+Which is the most formal?|We request your assistance.;We need your help.;Give us a hand.|«Request» y «assistance» son de registro formal.
+Which sounds natural with friends?|Can you help me?;Could you render assistance?;I hereby request help.|En conversación se prefieren las palabras cotidianas.
+I ___ the conference last year.|attended;assisted;assisted to|«Asistir a» es «attend», sin preposición.
+There has been a sharp ___ in sales.|increase;increasing;increased|El sustantivo de «increase» es igual al verbo.
+"Actually" means ___.|in fact;at the moment;nowadays|Es un falso amigo: «en realidad».
+"Due to the fact that" is best replaced by ___.|because;although;however|Una palabra comunica lo mismo que cinco.
+@s
+Clarity is more important than elegance.|La claridad es más importante que la elegancia.|Clarity matters more than elegance
+The failure of the project surprised everyone.|El fracaso del proyecto sorprendió a todos.
+I attended the conference last year.|Asistí a la conferencia el año pasado.|Last year I attended the conference
+This sentence is ambiguous.|Esta oración es ambigua.
+Actually, I prefer the first draft.|En realidad, prefiero el primer borrador.|In fact, I prefer the first draft
+Her words conveyed both anger and hope.|Sus palabras transmitían a la vez enojo y esperanza.
+There has been a significant increase in demand.|Ha habido un aumento significativo de la demanda.
+A good writer knows what to leave out.|Un buen escritor sabe qué dejar fuera.
+@d La editora exigente|Imogen
+A I've read your draft. To be blunt, it's too wordy.|Leí tu borrador. Para ser directa, está muy recargado.
++ I was afraid of that. Which parts seem redundant?|Me lo temía. ¿Qué partes parecen redundantes?
+- I was afraid of that. Actually I'm working on it since Monday.|«Actually» es «en realidad», y con «since» va «I've been working».
+- I was afraid of that. Which parts do seem redundant to you be?|La estructura está rota: «Which parts seem redundant?».
+A "Due to the fact that sales experienced a reduction". What do you actually mean?|«Debido al hecho de que las ventas experimentaron una reducción». ¿Qué quieres decir en realidad?
++ "Because sales fell." You're right, it's far better.|«Porque las ventas cayeron». Tiene razón, es mucho mejor.
+- "Because of sales fell." You're right.|«Because of» va con sustantivo; con sujeto y verbo es «because».
+- "Due to sales fell." You have right.|«Due to» va con sustantivo, y «tener razón» es «to be right».
+A And here you wrote to a client: "Hey, gimme a call."|Y aquí le escribiste a un cliente: «Oye, dame un toque».
++ The tone is wrong. "I would be grateful if you could call me" would be more appropriate.|El tono no es adecuado. «Le agradecería que me llamara» sería más apropiado.
+- The tone is wrong. "You must call me immediately" is more appropriate.|Es más formal, pero suena a orden.
+- The tone is wrong. "I would be grateful if you will can call me" is better.|«Will» y «can» no se combinan: «if you could call me».
+A Now that conveys exactly what you need. Good writing is mostly rewriting.|Eso sí transmite justo lo que necesitas. Escribir bien es, sobre todo, reescribir.
+@r In defence of the short word
+There is a stage in learning English at which one falls in love with long words. I fell hard. Having discovered that "commence" was hiding inside "comenzar" and "encounter" inside "encontrar", I felt I had been handed the keys to the building. For a year I commenced my breakfasts and encountered my friends. They were very kind about it.
+English is really two languages sharing a flat. The Germanic one lives in the kitchen: bread, love, fight, home. The Latin one, which arrived with the Normans and stayed for the libraries, keeps the study: nutrition, affection, conflict, residence. Neither is superior. But they are not interchangeable, and the distance between "I'm sorry for your loss" and "I regret your bereavement" cannot be found in a dictionary.
+For those of us who come from Latin languages, the trap is flattering. Our most ordinary words sound educated in English, so we are praised for our vocabulary just when we are being least clear. The remedy is humbling. Read your sentence aloud. If you would not say it to someone standing in your kitchen, ask yourself whether you are writing it for the reader or for the mirror. Then, if the long word still wins, keep it. It will have earned its place.
+? What mistake did the writer make for a year?|using formal words in everyday situations;speaking too little;confusing false friends|«I commenced my breakfasts and encountered my friends».
+? What does the image of the kitchen and the study represent?|everyday versus formal vocabulary;British versus American English;speaking versus reading|Palabras germánicas cotidianas frente a latinas formales.
+? Why is the trap "flattering"?|Speakers of Latin languages sound educated without trying.;Everybody likes flattery.;Long words are easier to pronounce.|Reciben elogios justo cuando son menos claros.
+? What does the writer recommend in the end?|Use a long word only when it is justified.;Never use long words.;Always use long words.|«If the long word still wins, keep it. It will have earned its place».
+@w Escribe un ensayo breve: ¿se puede decir lo mismo en dos idiomas distintos? Cuida la precisión y el tono.|120|Usas al menos dos nominalizaciones=\b[a-z]+(tion|sion|ment|ness|ity|ance|ence)s?\b[^]*\b[a-z]+(tion|sion|ment|ness|ity|ance|ence)s?\b;Usas vocabulario sobre el lenguaje=\b(nuance|convey|tone|clarity|ambiguous|concise|eloquent|translation|meaning|register)s?\b;Desarrollas un contraste=\b(whereas|although|however|nevertheless|yet|despite|on the other hand)\b;Cierras con una idea final=\b(in conclusion|ultimately|in the end|in short|after all|to conclude)\b
+m Translation is often described as a loss, and there is some truth in that. A Spanish speaker can say "te quiero" to a friend, a mother or a lover, whereas English must choose between warmth and embarrassment. Yet the opposite also happens. The precision of a word like "privacy" has no real equivalent in my childhood, and learning it gave me something I had not known I needed. The difficulty, then, lies less in meaning than in tone. Two sentences may convey the same information and still leave the reader in different rooms. Ultimately, I doubt that we ever say the same thing twice, even in one language. What a second language offers is not a copy of the first but a place from which to hear it.

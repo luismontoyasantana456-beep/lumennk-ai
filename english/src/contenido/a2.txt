@@ -1,0 +1,571 @@
+# a2-1|Lo que pasó ayer|Contar qué hiciste y cómo estuvo tu día|calendar
+@v
+yesterday|adv|ayer|*Yesterday* was a good day.|Ayer fue un buen día.
+last night|adv|anoche|We watched a film *last night*.|Vimos una película anoche.
+ago|adv|hace (tiempo atrás)|She called ten minutes *ago*.|Ella llamó hace diez minutos.
+visit|v|visitar|We *visited* my aunt in June.|Visitamos a mi tía en junio.
+arrive|v|llegar|The train *arrived* late.|El tren llegó tarde.
+finish|v|terminar|I *finished* my homework.|Terminé mi tarea.
+start|v|empezar|The film *started* at nine.|La película empezó a las nueve.
+stay|v|quedarse|We *stayed* at home.|Nos quedamos en casa.
+clean|v|limpiar|He *cleaned* the kitchen.|Él limpió la cocina.
+help|v|ayudar|They *helped* me with the boxes.|Me ayudaron con las cajas.
+enjoy|v|disfrutar|I *enjoyed* the concert.|Disfruté el concierto.
+boring|adj|aburrido (que aburre)|The class was *boring*.|La clase fue aburrida.
+interesting|adj|interesante|It was an *interesting* book.|Era un libro interesante.
+weather|n|clima; tiempo|The *weather* was terrible.|El clima estuvo terrible.
+@g Pasado simple: «was / were» y verbos regulares
+p El pasado de «to be» tiene dos formas: «was» (I, he, she, it) y «were» (you, we, they). Los demás verbos regulares agregan -ed para todas las personas.
+t Uso|To be|Verbos regulares
+r Afirmativa|I was tired.|I worked.
+r Negativa|I wasn't tired.|I didn't work.
+r Pregunta|Were you tired?|Did you work?
+p Ortografía: live → lived, study → studied, stop → stopped. La terminación -ed solo suena como sílaba aparte después de t o d: «wanted», «needed».
+x They weren't at home yesterday.|No estaban en casa ayer.
+x Did you call your mother?|¿Llamaste a tu madre?
+! I didn't worked.|I didn't work.|«Did» ya marca el pasado, así que el verbo vuelve a su forma base.
+! I born in 1998.|I was born in 1998.|«Nacer» en inglés lleva siempre «was» o «were».
+@q
+We ___ at the beach last Sunday.|were;was;are|Con «we» el pasado de «to be» es «were».
+She ___ me yesterday.|called;calls;call|«Yesterday» pide pasado: «called».
+They didn't ___ the film.|enjoy;enjoyed;enjoying|Después de «didn't» el verbo va en forma base.
+___ you finish your work?|Did;Do;Were|«Did» forma las preguntas en pasado con verbos de acción.
+I ___ born in Quito.|was;were;did|«I was born» es la forma fija para «nací».
+He ___ English at university.|studied;studyed;study|Consonante + y cambia a -ied.
+I met her two years ___.|ago;before;last|«Ago» va al final y cuenta hacia atrás desde hoy.
+The weather ___ nice, it rained all day.|wasn't;weren't;didn't|«The weather» es singular: «wasn't».
+@s
+I was at home last night.|Anoche estuve en casa.|Last night I was at home
+We visited my grandparents yesterday.|Visitamos a mis abuelos ayer.|Yesterday we visited my grandparents
+Did you enjoy the party?|¿Disfrutaste la fiesta?|Did you like the party
+The film started ten minutes ago.|La película empezó hace diez minutos.|The movie started ten minutes ago
+She didn't clean the kitchen.|Ella no limpió la cocina.|She did not clean the kitchen
+Where were you yesterday?|¿Dónde estabas ayer?
+I was born in a small town.|Nací en un pueblo pequeño.
+They arrived late because of the rain.|Llegaron tarde por la lluvia.
+@d El lunes en la oficina|Grace
+A Hi! How was your weekend?|¡Hola! ¿Qué tal tu fin de semana?
++ It was great, thanks. I visited my cousins.|Estuvo genial, gracias. Visité a mis primos.
+- It were great, thanks.|«It» lleva «was».
+- It was great, thanks. I visit my cousins.|Ya pasó: «I visited».
+A Nice! Did you stay there on Sunday too?|¡Qué bien! ¿Te quedaste ahí también el domingo?
++ No, I didn't. I stayed at home on Sunday.|No. El domingo me quedé en casa.
+- No, I didn't stayed there.|Después de «didn't» va la forma base: «stay».
+- No, I wasn't. I stayed at home.|La pregunta usa «did», así que la respuesta es «I didn't».
+A Me too. The weather was awful, wasn't it?|Yo también. El clima estuvo horrible, ¿no?
++ Yes, it rained all day!|¡Sí, llovió todo el día!
+- Yes, rained all day!|Falta el sujeto «it». El clima siempre lo necesita.
+- Yes, it was rain all day!|«Rain» funciona como verbo: «it rained».
+A Well, I watched three films. Not a bad Sunday!|Bueno, vi tres películas. ¡No fue un mal domingo!
+@r The wrong birthday
+Last Friday was a strange day for Hannah. She finished work at five and walked home in the rain. She was tired and hungry. When she opened the door, the lights were off. Then, suddenly, twenty people shouted "Surprise!" There were balloons, music and a huge chocolate cake.
+Hannah looked at her friends and laughed. "Thank you," she said, "but my birthday is next month!" Her brother Mark was very embarrassed. He planned the party, but he looked at the wrong page of the calendar. Of course, nobody wanted to go home. They danced, talked and finished the cake. A month later, on her real birthday, Hannah stayed at home with a book. "One party a year is perfect," she said.
+? How was the weather on Friday?|It was rainy.;It was sunny.;It was snowy.|«Walked home in the rain».
+? What was the problem with the party?|It was the wrong date.;There wasn't any food.;Hannah was at work.|«My birthday is next month!»
+? Who planned the party?|her brother;her friends;Hannah|«Mark... He planned the party».
+? What did Hannah do on her real birthday?|She stayed at home.;She danced all night.;She visited Mark.|«Hannah stayed at home with a book».
+@w Cuenta qué hiciste el fin de semana pasado y cómo estuvo.|40|Usas «was» o «were»=\b(was|were|wasn't|weren't)\b;Usas un verbo regular en pasado=\b[a-z]{3,}ed\b;Dices algo que no hiciste=didn't|did not
+m Last weekend was quiet. On Saturday I cleaned my house and cooked lunch for my family. In the afternoon I visited a friend and we watched a football match. It was exciting! On Sunday I stayed at home because it rained. I didn't study, but I listened to an English podcast.
+
+# a2-2|De viaje|Contar un viaje usando verbos irregulares|plane
+@v
+airport|n|aeropuerto|We went to the *airport* by taxi.|Fuimos al aeropuerto en taxi.
+flight|n|vuelo|Our *flight* left at noon.|Nuestro vuelo salió al mediodía.
+ticket|n|boleto; entrada|I bought a cheap *ticket*.|Compré un boleto barato.
+luggage|n|equipaje|They lost my *luggage*.|Perdieron mi equipaje.
+trip|n|viaje|The *trip* took six hours.|El viaje duró seis horas.
+map|n|mapa|We didn't have a *map*.|No teníamos mapa.
+beach|n|playa|We found a quiet *beach*.|Encontramos una playa tranquila.
+mountain|n|montaña|The *mountain* was covered in snow.|La montaña estaba cubierta de nieve.
+abroad|adv|en el extranjero|She studied *abroad*.|Ella estudió en el extranjero.
+passport|n|pasaporte|I forgot my *passport*!|¡Olvidé mi pasaporte!
+leave|v|salir; irse; dejar|The bus *leaves* at six.|El autobús sale a las seis.
+miss|v|perder (un transporte); extrañar|Hurry or we'll *miss* the train.|Apúrate o perderemos el tren.
+book|v|reservar|We *booked* a hotel online.|Reservamos un hotel por internet.
+delayed|adj|retrasado|The plane was *delayed*.|El avión estaba retrasado.
+@g Pasado simple: verbos irregulares
+p Muchos de los verbos más comunes no usan -ed, sino que cambian de forma. No hay una regla única, pero la forma es igual para todas las personas.
+t Base|Pasado|Significado
+r go|went|ir
+r have|had|tener
+r see|saw|ver
+r buy|bought|comprar
+r take|took|tomar; llevar
+r find|found|encontrar
+r get|got|conseguir; llegar
+r eat|ate|comer
+p La forma irregular aparece solo en las afirmativas. En negativas y preguntas, «did» lleva el pasado y el verbo vuelve a la base.
+x We didn't see the museum, but we saw the castle.|No vimos el museo, pero vimos el castillo.
+x Where did you go?|¿A dónde fuiste?
+! Did you went?|Did you go?|Con «did», el verbo va en forma base.
+! I travel to Peru last year.|I travelled to Peru last year.|Con un momento terminado, el verbo va en pasado.
+@q
+We ___ to Paris last summer.|went;goed;gone|El pasado de «go» es «went».
+She ___ a new suitcase.|bought;buyed;brought|«Bought» es de «buy». «Brought» es de «bring».
+Did you ___ the castle?|see;saw;seen|Después de «did» va la forma base.
+The trip ___ five hours.|took;taked;taken|El pasado de «take» es «took».
+I didn't ___ my passport.|have;had;has|Después de «didn't» va la forma base.
+Where ___ they stay?|did;were;do|«Stay» es verbo de acción y va con «did».
+We ___ in a small restaurant.|ate;eated;eaten|El pasado de «eat» es «ate».
+He ___ his keys on the bus.|left;leaved;leave|El pasado de «leave» es «left».
+@s
+We went to the beach last summer.|Fuimos a la playa el verano pasado.|Last summer we went to the beach
+I forgot my passport at the hotel.|Olvidé mi pasaporte en el hotel.|I left my passport at the hotel
+Where did you go on holiday?|¿A dónde fuiste de vacaciones?|Where did you go on vacation
+The flight was delayed.|El vuelo se retrasó.
+She bought two tickets online.|Ella compró dos boletos por internet.|She bought two tickets on the internet
+We didn't have time to see the museum.|No tuvimos tiempo de ver el museo.
+They took a lot of photos.|Tomaron muchas fotos.|They took many photos;They took a lot of pictures
+I met a very nice couple on the train.|Conocí a una pareja muy simpática en el tren.
+@d Mostrador del aeropuerto|Agente
+A Good afternoon. Did you have a good flight?|Buenas tardes. ¿Tuvo un buen vuelo?
++ Yes, but my suitcase didn't arrive.|Sí, pero mi maleta no llegó.
+- Yes, but my suitcase didn't arrived.|Con «didn't» el verbo va en forma base: «arrive».
+- Yes, but my suitcase not arrived.|La negativa en pasado necesita «didn't».
+A I'm sorry. Where did you fly from?|Lo siento. ¿Desde dónde voló?
++ I flew from Bogotá this morning.|Volé desde Bogotá esta mañana.
+- I flied from Bogotá this morning.|«Fly» es irregular: «flew».
+- I fly from Bogotá this morning.|Ya ocurrió, así que va en pasado: «flew».
+A What does your suitcase look like?|¿Cómo es su maleta?
++ It's big and green, with a red label.|Es grande y verde, con una etiqueta roja.
+- It looks like my clothes.|«What does it look like?» pregunta por el aspecto: color, tamaño, forma.
+- It likes big and green.|«Look like» no es «like» (gustar). Descríbela con «It's...».
+A Thank you. We'll send it to your hotel tomorrow.|Gracias. La enviaremos a su hotel mañana.
+@r Lost in Lisbon
+Two years ago, my sister and I went to Lisbon for four days. On the first morning we left the hotel without a map and without our phones. "It's a small city," she said. It wasn't.
+We walked up and down the hills and took photos of the old yellow trams. After two hours we didn't know where we were. Then we saw an old man in front of a tiny café. He didn't speak English, but he understood our problem. He gave us coffee and two warm custard tarts, and he drew a map on a napkin. We followed it and got to the hotel in fifteen minutes.
+We saw many famous places that week, but I don't remember all of them. I remember that man very well. I still have the napkin.
+? Why did they get lost?|They didn't have a map or phones.;The map was wrong.;The city was very small.|«Without a map and without our phones».
+? What did the old man give them?|coffee, tarts and a map;a phone;tickets for the tram|«He gave us coffee and two warm custard tarts, and he drew a map».
+? How long did it take to get back?|fifteen minutes;two hours;four days|«Got to the hotel in fifteen minutes».
+? What did the writer keep?|the napkin;a yellow tram;the tarts|«I still have the napkin».
+@w Cuenta un viaje que hiciste: a dónde fuiste, qué viste y qué te pasó.|45|Usas dos verbos irregulares en pasado=\b(went|saw|had|took|bought|ate|found|got|met|left|came|made|gave|flew|drove|slept|drank)\b.*\b(went|saw|had|took|bought|ate|found|got|met|left|came|made|gave|flew|drove|slept|drank)\b;Dices cuándo fue=\b(ago|last|yesterday|in \d{4}|in (january|february|march|april|may|june|july|august|september|october|november|december))\b;Usas una frase negativa=didn't|did not|wasn't|weren't
+m Last year I went to Cusco with two friends. We took a night bus and got there very early. On the first day we saw the main square and ate a delicious soup. I had a headache, so we didn't walk much. The next day we took a train to Machu Picchu. It was amazing!
+
+# a2-3|Planes para el futuro|Hablar de tus planes e intenciones|target
+@v
+plan|n|plan|Do you have any *plans* for tonight?|¿Tienes planes para esta noche?
+next|adj|próximo; siguiente|We are moving *next* month.|Nos mudamos el próximo mes.
+tonight|adv|esta noche|I'm cooking *tonight*.|Cocino esta noche.
+soon|adv|pronto|The bus is coming *soon*.|El autobús viene pronto.
+meet|v|encontrarse con; conocer|I'm going to *meet* Sara at six.|Voy a encontrarme con Sara a las seis.
+move|v|mudarse; mover|They are going to *move* to Chile.|Van a mudarse a Chile.
+save|v|ahorrar; guardar|I'm *saving* money for a car.|Estoy ahorrando dinero para un auto.
+learn|v|aprender|She wants to *learn* Italian.|Ella quiere aprender italiano.
+invite|v|invitar|We are going to *invite* everyone.|Vamos a invitar a todos.
+wedding|n|boda|The *wedding* is in September.|La boda es en septiembre.
+job|n|trabajo; empleo|He is going to look for a *job*.|Él va a buscar trabajo.
+ready|adj|listo; preparado|Are you *ready* to go?|¿Estás listo para salir?
+busy|adj|ocupado|I'm *busy* on Friday.|Estoy ocupado el viernes.
+maybe|adv|quizás; tal vez|*Maybe* we'll stay at home.|Tal vez nos quedemos en casa.
+@g «Going to» y el presente continuo con sentido futuro
+p «Be going to» + verbo expresa una intención o algo que ya se ve venir. El presente continuo expresa un compromiso ya acordado, normalmente con fecha u hora.
+t Uso|Forma|Ejemplo
+r Intención|am / is / are going to + verbo|I'm going to learn French.
+r Evidencia|am / is / are going to + verbo|Look at the clouds! It's going to rain.
+r Cita o acuerdo|am / is / are + -ing|I'm meeting Ana at eight.
+x What are you going to do after school?|¿Qué vas a hacer después de la escuela?
+x She isn't going to come.|Ella no va a venir.
+! I going to study.|I'm going to study.|Falta el verbo «to be».
+! I go to the dentist tomorrow at 5.|I'm going to the dentist tomorrow at 5.|Las citas personales se expresan con presente continuo.
+@q
+I'm going ___ a new bike.|to buy;buy;buying|La estructura es «going to» + verbo base.
+She ___ going to call you.|is;are;do|Con «she» se usa «is».
+Look at that sky! It's ___ rain.|going to;will to;go to|Hay evidencia visible: «going to».
+We ___ dinner with Tom at eight tonight.|are having;have;having|Es un acuerdo con hora: presente continuo.
+Are you going to ___ the job?|take;taking;took|Después de «going to» va la forma base.
+They ___ going to move this year.|aren't;don't;not|La negativa se hace con «to be».
+What ___ you doing on Saturday?|are;do;will|El presente continuo usa «to be» en la pregunta.
+I ___ going to study tonight. I'm too tired.|'m not;don't;isn't|Con «I» la negativa es «I'm not».
+@s
+I am going to learn to drive.|Voy a aprender a conducir.|I'm going to learn how to drive
+What are you doing this weekend?|¿Qué vas a hacer este fin de semana?|What are you going to do this weekend
+She is going to look for a new job.|Ella va a buscar un trabajo nuevo.
+We are getting married in May.|Nos casamos en mayo.|We're getting married in May
+It is going to rain.|Va a llover.
+They are not going to come tonight.|No van a venir esta noche.|They aren't going to come tonight;They're not going to come tonight
+I am meeting my boss at three.|Me reúno con mi jefe a las tres.
+Are you going to invite your neighbors?|¿Vas a invitar a tus vecinos?|Are you going to invite your neighbours
+@d Planes de fin de semana|Ryan
+A Are you doing anything on Saturday night?|¿Haces algo el sábado por la noche?
++ Yes, I'm having dinner with my parents.|Sí, ceno con mis padres.
+- Yes, I have going to dinner with my parents.|La forma correcta es «I'm having dinner» o «I'm going to have dinner».
+- Yes, I will having dinner with my parents.|«Will» no se combina con -ing sin «be». Para una cita usa «I'm having».
+A And Sunday? We're going to climb Blue Mountain.|¿Y el domingo? Vamos a subir la montaña Azul.
++ Sounds great! What time are you leaving?|¡Suena genial! ¿A qué hora salen?
+- Sounds great! What time you leaving?|Falta «are» en la pregunta.
+- Sounds great! What time are you live?|«Live» es vivir. «Salir» es «leave», y aquí «leaving».
+A Very early, at six. Is that OK?|Muy temprano, a las seis. ¿Está bien?
++ No problem. I'm going to go to bed early.|No hay problema. Voy a acostarme temprano.
+- No problem. I going to bed early.|Falta «am»: «I'm going to go to bed».
+- No problem. I'm going to sleeping early.|Después de «going to» va la forma base: «sleep».
+A Excellent. Bring water and a warm jacket!|Excelente. ¡Lleva agua y una chaqueta abrigada!
+@r Three friends, three plans
+School finishes next week, and three friends have very different plans for the summer.
+Zoe is going to work in her uncle's hotel. She wants to save money because she is going to buy a motorbike in September. "I'm starting on Monday," she says. "My uncle is nice, but the kitchen is really hot!"
+Adam isn't going to work. He is flying to Ireland on July 2nd and he is staying with a family there for six weeks. He is going to study English every morning. "I'm a bit nervous," he says. "I don't know anyone."
+And Lena? She doesn't have a plan. "Everybody is always busy," she says. "I'm going to sleep, read and watch the sea. Maybe that's the best plan of all."
+? Why is Zoe going to work?|to buy a motorbike;to help her family;to travel to Ireland|«She is going to buy a motorbike in September».
+? How long is Adam staying in Ireland?|six weeks;two weeks;all year|«For six weeks».
+? How does Adam feel?|a little nervous;bored;angry|«I'm a bit nervous».
+? What is Lena going to do?|relax;look for a job;study|«I'm going to sleep, read and watch the sea».
+@w Cuenta tus planes para los próximos meses y algo que no vas a hacer.|40|Usas «going to»=going to [a-z]+;Dices cuándo=\b(next|tomorrow|tonight|soon|this|in|on)\b;Usas la negativa=\b(not|isn't|aren't)\b
+m Next month I'm going to start a photography course. I'm meeting my new teacher on Monday. I'm also going to save some money because I want to visit my cousin in December. I'm not going to buy new clothes this year. In November my best friend is getting married, so we are going to have a big party.
+
+# a2-4|Comparaciones|Comparar personas, lugares y cosas|scale
+@v
+big|adj|grande|Texas is *bigger* than Spain.|Texas es más grande que España.
+fast|adj|rápido|This train is very *fast*.|Este tren es muy rápido.
+slow|adj|lento|The internet is *slow* today.|Internet está lento hoy.
+easy|adj|fácil|The first exam was *easy*.|El primer examen fue fácil.
+difficult|adj|difícil|Chinese is a *difficult* language.|El chino es un idioma difícil.
+dangerous|adj|peligroso|It's a *dangerous* road.|Es un camino peligroso.
+safe|adj|seguro|Is this area *safe*?|¿Es segura esta zona?
+strong|adj|fuerte|An ant is very *strong*.|Una hormiga es muy fuerte.
+quiet|adj|tranquilo; silencioso|The library is *quiet*.|La biblioteca es silenciosa.
+noisy|adj|ruidoso|My street is *noisy*.|Mi calle es ruidosa.
+heavy|adj|pesado|That box is too *heavy*.|Esa caja es demasiado pesada.
+better|adj|mejor|My English is *better* now.|Mi inglés es mejor ahora.
+worse|adj|peor|The traffic is *worse* at six.|El tráfico está peor a las seis.
+than|conj|que (en comparaciones)|She is older *than* me.|Ella es mayor que yo.
+@g Comparativos y superlativos
+p Los adjetivos cortos agregan terminaciones; los largos usan palabras delante. Nunca se hacen las dos cosas a la vez.
+t Adjetivo|Comparativo|Superlativo
+r cheap (corto)|cheaper than|the cheapest
+r big (duplica consonante)|bigger than|the biggest
+r easy (termina en -y)|easier than|the easiest
+r expensive (largo)|more expensive than|the most expensive
+r good|better than|the best
+r bad|worse than|the worst
+p Para decir que dos cosas son iguales: «as + adjetivo + as». «Ana is as tall as Luis». Con «not as... as» dices que algo es menos.
+x This is the most interesting museum in the city.|Este es el museo más interesante de la ciudad.
+x My bag isn't as heavy as yours.|Mi bolso no es tan pesado como el tuyo.
+! more bigger|bigger|«Bigger» ya significa «más grande». No agregues «more».
+! She is taller that me.|She is taller than me.|En comparaciones «que» es «than», no «that».
+@q
+A plane is ___ than a train.|faster;more fast;fastest|«Fast» es corto: «faster».
+This phone is ___ than that one.|more expensive;expensiver;most expensive|«Expensive» es largo: «more expensive».
+She is the ___ student in the class.|best;better;goodest|El superlativo de «good» es «best».
+My house is smaller ___ yours.|than;that;as|En comparaciones se usa «than».
+Today is ___ than yesterday.|hotter;hoter;more hot|«Hot» duplica la -t: «hotter».
+It's the ___ river in the world.|longest;longer;most long|«The... in the world» indica superlativo.
+He is as tall ___ his father.|as;than;like|La igualdad se expresa con «as... as».
+The traffic is ___ on Fridays than on Mondays.|worse;badder;worst|El comparativo de «bad» es «worse».
+@s
+My brother is taller than me.|Mi hermano es más alto que yo.|My brother is taller than I am
+This is the cheapest hotel in the city.|Este es el hotel más barato de la ciudad.
+English is easier than Chinese.|El inglés es más fácil que el chino.
+Your car is more comfortable than mine.|Tu auto es más cómodo que el mío.
+It was the best day of my life.|Fue el mejor día de mi vida.
+The city is not as quiet as the village.|La ciudad no es tan tranquila como el pueblo.|The city isn't as quiet as the village
+Which is the longest river in the world?|¿Cuál es el río más largo del mundo?|What is the longest river in the world
+My English is better than before.|Mi inglés es mejor que antes.
+@d ¿Cuál teléfono compro?|Vendedora
+A So, you're looking for a phone. What about this one?|Así que busca un teléfono. ¿Qué le parece este?
++ It's nice, but it's more expensive than that one.|Es bonito, pero es más caro que aquel.
+- It's nice, but it's expensiver than that one.|«Expensive» es largo: «more expensive».
+- It's nice, but it's more expensive that that one.|«Que» en comparaciones es «than».
+A True, but the camera is much better.|Es cierto, pero la cámara es mucho mejor.
++ Which one has the longest battery life?|¿Cuál tiene la batería que más dura?
+- Which one has the most long battery life?|«Long» es corto: «the longest».
+- Which one has the longer battery life of all?|«Of all» pide superlativo: «the longest».
+A The black one. It's also lighter.|El negro. También es más liviano.
++ Good. Is it as fast as the expensive one?|Bien. ¿Es tan rápido como el caro?
+- Good. Is it so fast than the expensive one?|La igualdad se expresa con «as fast as».
+- Good. Is it as fast than the expensive one?|«As» se cierra con otro «as».
+A Almost! And it's half the price.|¡Casi! Y cuesta la mitad.
+@r City mouse or country mouse?
+Two years ago, Priya moved from a big city to a village with only three hundred people. Many people ask her which is better. Her answer is always the same: "It depends."
+"The village is quieter and safer than the city," she says. "The air is cleaner and my house is much bigger, but it is cheaper than my old apartment! My neighbors are friendlier too. In the city, I didn't even know their names."
+But not everything is perfect. The nearest hospital is forty kilometers away, and the internet is slower than a snail. There are fewer jobs, and winter nights are longer and darker than she expected. "The worst thing is the bus," she says. "There is only one a day, and it isn't as punctual as my cat." Would she go back? "Not today," she smiles.
+? Which is cheaper?|the house in the village;the apartment in the city;They cost the same.|«My house is much bigger, but it is cheaper than my old apartment».
+? What does Priya say about her neighbors in the village?|They are friendlier.;They are noisy.;She doesn't know their names.|En la ciudad era donde no sabía sus nombres.
+? What is slow in the village?|the internet;the hospital;the cat|«The internet is slower than a snail».
+? What is the worst thing for Priya?|the bus;the cold air;the neighbors|«The worst thing is the bus».
+@w Compara dos lugares que conoces: tamaño, precios, gente, clima.|45|Usas un comparativo con «than»=\b([a-z]+er|more [a-z]+|worse|less [a-z]+) than\b;Usas un superlativo=\bthe (most [a-z]+|[a-z]+est|best|worst)\b;Usas «as... as» o un segundo comparativo=as [a-z]+ as|\b(more [a-z]+|[a-z]+er)\b.*\b(more [a-z]+|[a-z]+er|better|worse)\b
+m I know Lima and Arequipa very well. Lima is bigger and noisier than Arequipa, but there are more jobs there. Arequipa is safer and cheaper. The weather in Arequipa is better because it is sunny almost every day. The food is as good as in Lima. For me, Arequipa is the most beautiful city in Peru.
+
+# a2-5|Salud y consejos|Explicar qué te duele y dar consejos|heart
+@v
+headache|n|dolor de cabeza|I have a terrible *headache*.|Tengo un dolor de cabeza terrible.
+stomach|n|estómago|My *stomach* hurts.|Me duele el estómago.
+fever|n|fiebre|The baby has a *fever*.|El bebé tiene fiebre.
+cough|n|tos|That *cough* sounds bad.|Esa tos suena mal.
+medicine|n|medicina; medicamento|Take this *medicine* twice a day.|Tome este medicamento dos veces al día.
+appointment|n|cita (médica o de trabajo)|I have an *appointment* at four.|Tengo una cita a las cuatro.
+healthy|adj|sano; saludable|Fish is very *healthy*.|El pescado es muy saludable.
+sick|adj|enfermo|He was *sick* last week.|Él estuvo enfermo la semana pasada.
+hurt|v|doler; lastimar|My feet *hurt*.|Me duelen los pies.
+rest|v|descansar|You need to *rest*.|Necesitas descansar.
+smoke|v|fumar|You shouldn't *smoke*.|No deberías fumar.
+arm|n|brazo|She broke her *arm*.|Se rompió el brazo.
+back|n|espalda|My *back* hurts when I sit.|Me duele la espalda cuando me siento.
+tooth|n|diente; muela|This *tooth* is broken.|Este diente está roto.
+@g «Should», «must» y «have to»
+p Los tres hablan de lo que conviene o hace falta hacer, pero con fuerza distinta.
+t Verbo|Significado|Ejemplo
+r should|consejo: deberías|You should rest.
+r shouldn't|consejo negativo: no deberías|You shouldn't smoke.
+r have to|obligación externa: tienes que|I have to work tomorrow.
+r don't have to|no es necesario: no hace falta|You don't have to pay.
+r must|obligación fuerte: debes|You must stop here.
+r mustn't|prohibición: no debes|You mustn't park here.
+p Cuidado: «don't have to» y «mustn't» son muy distintos. El primero da libertad, el segundo prohíbe.
+x She has to take the medicine twice a day.|Ella tiene que tomar el medicamento dos veces al día.
+x You don't have to come if you're tired.|No hace falta que vengas si estás cansado.
+! You should to rest.|You should rest.|«Should» y «must» van seguidos del verbo sin «to».
+! My head hurts me.|My head hurts.|En inglés no se agrega «me». También se dice «I have a headache».
+@q
+You look tired. You ___ go to bed.|should;should to;have|«Should» da consejos y va sin «to».
+She ___ to wear a uniform at work.|has;have;must|Con «she» es «has to».
+It's Sunday. You ___ get up early. Relax!|don't have to;mustn't;must|No es necesario, pero tampoco está prohibido.
+You ___ smoke in a hospital. It's forbidden.|mustn't;don't have to;shouldn't to|Está prohibido: «mustn't».
+I ___ a headache.|have;am;hurt|Los dolores terminados en -ache van con «have».
+My back ___.|hurts;hurts me;is hurt me|El verbo «hurt» va sin «me».
+You shouldn't ___ so much coffee.|drink;to drink;drinking|Después de «shouldn't» va la forma base.
+Do you ___ work on Saturdays?|have to;must;should|Después de «do you» solo puede ir «have to».
+@s
+You should see a doctor.|Deberías ver a un médico.
+My head hurts.|Me duele la cabeza.|I have a headache;My head is hurting
+I have to work tomorrow.|Tengo que trabajar mañana.|I must work tomorrow
+You don't have to come.|No tienes que venir.|You do not have to come;You don't need to come
+You must not park here.|No debe estacionar aquí.|You mustn't park here
+She has a fever and a cough.|Ella tiene fiebre y tos.
+Take this medicine twice a day.|Tome este medicamento dos veces al día.
+You shouldn't eat so much sugar.|No deberías comer tanta azúcar.|You should not eat so much sugar
+@d En el consultorio|Dra. Patel
+A Good morning. What seems to be the problem?|Buenos días. ¿Cuál es el problema?
++ I have a sore throat and a headache.|Me duele la garganta y la cabeza.
+- Me hurts the throat and the head.|En inglés: «My throat hurts» o «I have a sore throat».
+- I have hurt in the throat.|Se dice «I have a sore throat».
+A I see. How long have you had it? Since when?|Ya veo. ¿Desde cuándo lo tiene?
++ It started three days ago.|Empezó hace tres días.
+- It started ago three days.|«Ago» va después del tiempo: «three days ago».
+- It start before three days.|Se dice «It started three days ago».
+A You have a small infection. You should rest and drink a lot of water.|Tiene una pequeña infección. Debería descansar y beber mucha agua.
++ Do I have to take any medicine?|¿Tengo que tomar algún medicamento?
+- Have I to take any medicine?|La pregunta con «have to» usa «do».
+- Do I must take any medicine?|«Must» no se combina con «do».
+A Yes, one tablet after breakfast. You'll feel better soon.|Sí, una pastilla después del desayuno. Pronto se sentirá mejor.
+@r How to sleep better
+Do you have to drink three cups of coffee to wake up? Maybe you aren't sleeping well. Adults should sleep between seven and nine hours a night, but many people sleep less than six. Here are some ideas.
+First, you should go to bed at the same time every day, even at weekends. Your body likes routine. Second, you shouldn't look at your phone in bed. The light tells your brain that it is still day. Leave it in another room! You don't have to stop drinking coffee, but you shouldn't have any after three in the afternoon. A short walk in the evening helps too.
+And if you can't sleep? Don't stay in bed and worry. Get up, read something boring and go back when you are tired. If the problem continues for weeks, you should talk to a doctor.
+? How many hours should adults sleep?|seven to nine;less than six;three|«Between seven and nine hours a night».
+? Why is the phone a problem?|Its light confuses the brain.;It is expensive.;It makes noise.|«The light tells your brain that it is still day».
+? What does the text say about coffee?|Don't drink it late in the day.;Never drink it.;Drink three cups.|«You shouldn't have any after three in the afternoon».
+? What should you do if you can't sleep?|get up and read something boring;stay in bed;go for a run|«Get up, read something boring and go back when you are tired».
+@w Un amigo está siempre cansado y estresado. Escríbele con consejos.|40|Usas «should»=\bshould\b;Usas «shouldn't»=shouldn't|should not;Usas «have to» o «don't have to»=\b(have|has) to\b
+m Hi Leo, I'm sorry you feel so tired. I think you should go to bed earlier and you shouldn't take your laptop to bed. You don't have to answer emails at midnight! You should also do some exercise, for example walk to work. If you still feel bad next month, you should see a doctor. Take care!
+
+# a2-6|En el restaurante|Pedir comida y hablar de cantidades|chef
+@v
+menu|n|menú; carta|Can I see the *menu*, please?|¿Puedo ver el menú, por favor?
+bill|n|cuenta (de restaurante)|Could we have the *bill*?|¿Nos trae la cuenta?
+waiter|n|mesero; camarero|The *waiter* was very friendly.|El mesero fue muy amable.
+order|v|pedir; ordenar|Are you ready to *order*?|¿Están listos para pedir?
+dessert|n|postre|What's for *dessert*?|¿Qué hay de postre?
+soup|n|sopa|The *soup* is cold.|La sopa está fría.
+salt|n|sal|There is too much *salt* in it.|Tiene demasiada sal.
+sugar|n|azúcar|Two spoons of *sugar*, please.|Dos cucharadas de azúcar, por favor.
+glass|n|vaso; copa|A *glass* of water, please.|Un vaso de agua, por favor.
+knife|n|cuchillo|I need a sharp *knife*.|Necesito un cuchillo afilado.
+fork|n|tenedor|This *fork* is dirty.|Este tenedor está sucio.
+delicious|adj|delicioso|The fish was *delicious*.|El pescado estaba delicioso.
+spicy|adj|picante|Is this dish *spicy*?|¿Este plato es picante?
+tip|n|propina|We left a good *tip*.|Dejamos una buena propina.
+@g Cantidades: «much, many, a lot of, a few, a little»
+p La palabra correcta depende de si lo que mides se puede contar.
+t Cantidad|Contables (eggs)|Incontables (water)
+r pregunta|How many eggs?|How much water?
+r mucho|many / a lot of eggs|much / a lot of water
+r poco, pero algo|a few eggs|a little water
+r demasiado|too many eggs|too much water
+r suficiente|enough eggs|enough water
+p «Much» se usa sobre todo en negativas y preguntas. En afirmativas suena mejor «a lot of». Para pedir con cortesía: «I'd like...», «Could I have...?».
+x I'd like a little milk in my coffee.|Quisiera un poco de leche en el café.
+x There are too many people here.|Hay demasiada gente aquí.
+! How many money?|How much money?|«Money» no se cuenta en inglés; se cuentan los dólares.
+! I want a coffee. (a un mesero)|I'd like a coffee, please.|«I want» puede sonar brusco con desconocidos.
+@q
+How ___ sugar do you want?|much;many;few|«Sugar» no se cuenta.
+How ___ people are coming?|many;much;lot|«People» es plural contable.
+There are ___ apples in the fridge.|a few;a little;much|«Apples» se cuenta: «a few».
+Can I have ___ water, please?|a little;a few;many|«Water» no se cuenta: «a little».
+I ate ___ cakes. I feel sick!|too many;too much;enough|«Cakes» es contable, y la cantidad fue excesiva.
+There isn't ___ time.|much;many;a few|«Time» no se cuenta y la frase es negativa.
+I'd like ___ the fish, please.|to order;order;ordering|«I'd like» va seguido de «to» + verbo.
+We don't have ___ chairs for everyone.|enough;too;much|«Enough» significa «suficientes».
+@s
+I would like the chicken, please.|Quisiera el pollo, por favor.|I'd like the chicken please
+Could we have the bill, please?|¿Nos trae la cuenta, por favor?|Could we have the check please;Can we have the bill please
+How many people are there?|¿Cuántas personas hay?
+There is too much salt in the soup.|Hay demasiada sal en la sopa.
+Can I have a glass of water?|¿Me da un vaso de agua?|Could I have a glass of water
+We need a few minutes.|Necesitamos unos minutos.
+How much sugar do you take?|¿Cuánta azúcar tomas?|How much sugar do you want
+A table for two, please.|Una mesa para dos, por favor.
+@d Cena para dos|Mesero
+A Good evening. Do you have a reservation?|Buenas noches. ¿Tienen reserva?
++ Yes, a table for two under the name Torres.|Sí, una mesa para dos a nombre de Torres.
+- Yes, a table for two at name of Torres.|La expresión es «under the name».
+- Yes, we are two table Torres.|Se dice «a table for two under the name Torres».
+A Right this way. Are you ready to order?|Por aquí. ¿Están listos para pedir?
++ Yes. I'd like the soup, and then the fish.|Sí. Quisiera la sopa y luego el pescado.
+- Yes. Give me the soup and then the fish.|Es comprensible, pero suena a orden. Usa «I'd like».
+- Yes. I like the soup and the fish.|«I like» significa «me gusta». Para pedir es «I'd like».
+A Of course. And how is everything?|Por supuesto. ¿Y qué tal todo?
++ It's delicious, but could I have a little more bread?|Está delicioso, pero ¿me trae un poco más de pan?
+- It's delicious, but could I have a few more bread?|«Bread» no se cuenta: «a little more».
+- It's delicious, but can I to have more bread?|Después de «can» no va «to».
+A Certainly. Would you like to see the dessert menu?|Claro. ¿Les gustaría ver la carta de postres?
+@r The restaurant with no menu
+In a small street in Naples there is a restaurant with only six tables and no menu. When you sit down, the owner, Mrs. Greco, asks you one question: "How hungry are you?" Then she goes to the kitchen and decides what you are going to eat.
+Mrs. Greco is seventy-four. Every morning she goes to the market and buys a little of everything: a few tomatoes, some fresh fish, a lot of garlic. "I never buy too much," she explains. "If there is no fish, there is no fish soup. Simple."
+Some customers don't like it. One man wanted a hamburger and left after two minutes. But most people love the surprise. There aren't enough tables, so you have to book a month before. And how much does it cost? You pay what you think is fair. "People usually pay too much," laughs Mrs. Greco.
+? What does Mrs. Greco ask her customers?|how hungry they are;what they want to eat;how much they can pay|«How hungry are you?»
+? How does she decide what to cook?|She uses what she finds at the market.;Customers choose.;She follows a menu.|Compra un poco de cada cosa y cocina con eso.
+? Why did one man leave?|He wanted a hamburger.;It was too expensive.;There were no tables.|«One man wanted a hamburger and left».
+? How much do people pay?|what they think is fair;a fixed price;nothing|«You pay what you think is fair».
+@w Describe tu restaurante o plato favorito: qué lleva, cuánto cuesta y por qué te gusta.|40|Usas una expresión de cantidad=\b(a lot of|much|many|a few|a little|enough|some)\b;Usas un adjetivo de comida=\b(delicious|spicy|sweet|fresh|hot|cold|salty|tasty|healthy|cheap)\b;Das una razón=\bbecause\b
+m My favorite restaurant is near my house. It is small and there aren't many tables. I usually order the fish with a lot of lemon and a little rice. It is fresh and delicious. The waiters are friendly and it isn't expensive. I like it because my grandfather took me there when I was a child.
+
+# a2-7|Recuerdos e interrupciones|Describir qué estaba pasando en un momento|camera
+@v
+while|conj|mientras|I read *while* he cooked.|Leí mientras él cocinaba.
+when|conj|cuando|I was asleep *when* you called.|Estaba dormido cuando llamaste.
+suddenly|adv|de repente|*Suddenly*, the lights went out.|De repente se fue la luz.
+fall|v|caer; caerse|He *fell* off his bike.|Se cayó de la bicicleta.
+break|v|romper|I *broke* a plate.|Rompí un plato.
+hear|v|oír|Did you *hear* that noise?|¿Oíste ese ruido?
+wait|v|esperar|We were *waiting* for the bus.|Estábamos esperando el autobús.
+wear|v|llevar puesto; usar (ropa)|She was *wearing* a green coat.|Ella llevaba un abrigo verde.
+neighbor|n|vecino|Our *neighbor* was singing.|Nuestro vecino estaba cantando.
+noise|n|ruido|A loud *noise* woke me up.|Un ruido fuerte me despertó.
+accident|n|accidente|There was an *accident* on the road.|Hubo un accidente en la carretera.
+police|n|policía|The *police* arrived quickly.|La policía llegó rápido.
+afraid|adj|asustado; con miedo|I was *afraid* of the dark.|Le tenía miedo a la oscuridad.
+story|n|historia; cuento|Tell me a *story*.|Cuéntame una historia.
+@g Pasado continuo y pasado simple
+p El pasado continuo (was / were + -ing) describe la escena o la acción en curso. El pasado simple cuenta lo que ocurre y la interrumpe.
+t Función|Tiempo|Ejemplo
+r Acción en curso|pasado continuo|I was cooking...
+r Interrupción|pasado simple|...when the phone rang.
+r Dos acciones a la vez|pasado continuo en ambas|I was reading while he was sleeping.
+p «When» suele introducir la acción corta y «while» la larga.
+x What were you doing at ten o'clock?|¿Qué estabas haciendo a las diez?
+x While I was walking home, I saw an accident.|Mientras caminaba a casa, vi un accidente.
+! I was knowing the answer.|I knew the answer.|Los verbos de estado (know, want, like, need) no suelen usar -ing.
+! We was sleeping.|We were sleeping.|Con «we» es «were».
+@q
+I ___ when you called.|was sleeping;slept;am sleeping|La acción estaba en curso: pasado continuo.
+They were playing football when it ___ to rain.|started;was starting;start|La interrupción va en pasado simple.
+What ___ you doing at eight?|were;was;did|Con «you» es «were».
+___ I was cooking, he set the table.|While;During;Until|«While» introduce una acción en curso con sujeto y verbo.
+She ___ a red dress at the party.|was wearing;is wearing;wear|Describe la escena en el pasado.
+He ___ his leg while he was skiing.|broke;was breaking;breaks|El hecho puntual va en pasado simple.
+I ___ the answer, but I said nothing.|knew;was knowing;know|«Know» es un verbo de estado.
+We ___ listening to the teacher.|weren't;wasn't;didn't|Con «we» la negativa es «weren't».
+@s
+I was cooking when the phone rang.|Estaba cocinando cuando sonó el teléfono.|When the phone rang I was cooking
+What were you doing last night?|¿Qué estabas haciendo anoche?
+She was wearing a green coat.|Ella llevaba un abrigo verde.
+He fell while he was running.|Se cayó mientras corría.|He fell while running
+We were waiting for the bus.|Estábamos esperando el autobús.
+It was raining when we arrived.|Estaba lloviendo cuando llegamos.|When we arrived it was raining
+They were not listening to me.|No me estaban escuchando.|They weren't listening to me
+Suddenly we heard a loud noise.|De repente oímos un ruido fuerte.
+@d Testigo de un accidente|Oficial
+A Good evening. What were you doing when it happened?|Buenas noches. ¿Qué estaba haciendo cuando ocurrió?
++ I was waiting for the bus.|Estaba esperando el autobús.
+- I waited the bus.|La acción estaba en curso, y además «wait» lleva «for».
+- I was waiting the bus.|Falta la preposición: «waiting for the bus».
+A And what did you see?|¿Y qué vio?
++ A man was crossing the street when a bike hit him.|Un hombre cruzaba la calle cuando una bicicleta lo golpeó.
+- A man crossed the street when a bike was hitting him.|La acción larga es cruzar, y la corta el golpe.
+- A man was cross the street when a bike hit him.|Falta -ing: «was crossing».
+A Was the cyclist going fast?|¿El ciclista iba rápido?
++ Yes, and he was talking on his phone.|Sí, y estaba hablando por teléfono.
+- Yes, and he was talk on his phone.|Después de «was» va -ing: «talking».
+- Yes, and he were talking on his phone.|Con «he» es «was».
+A Thank you. That's very helpful.|Gracias. Eso ayuda mucho.
+@r The night of the goat
+One winter night, when I was nine, I was staying at my grandparents' farm. My parents were travelling and my grandparents were sleeping. Outside, the wind was blowing hard. I was lying in bed and reading when I heard a noise in the kitchen. Tap, tap, tap.
+I was afraid, but I was also curious. I took my torch and walked down the stairs very slowly. The noise stopped. Then I opened the door. Something white was standing on the table, and two yellow eyes were looking at me. I screamed!
+My grandfather ran into the kitchen in his pyjamas. He turned on the light and started to laugh. It was Rosie, the goat. She was eating our apple pie. "She opens the door with her nose," he said. "I forgot to lock it." I didn't sleep much that night, but it's still my favorite story.
+? What was the child doing when the noise started?|reading in bed;sleeping;eating pie|«I was lying in bed and reading when I heard a noise».
+? What was on the table?|a goat;a cat;a ghost|«It was Rosie, the goat».
+? How did the goat get in?|The door wasn't locked.;The window was open.;The grandfather let her in.|«I forgot to lock it».
+? How did the grandfather react?|He laughed.;He was angry.;He was afraid.|«Started to laugh».
+@w Cuenta una anécdota: qué estabas haciendo, qué pasó de repente y cómo terminó.|50|Usas el pasado continuo=\b(was|were)(n't)? [a-z]+ing\b;Unes acciones con «when» o «while»=\b(when|while)\b;Usas «suddenly» u otro conector=\b(suddenly|then|after that|finally|in the end)\b
+m Last winter I was walking home at night when I heard a strange noise. It was raining and there was nobody in the street. I was afraid, so I started to walk faster. Suddenly, something touched my leg! It was a small, wet dog. He was following me because he was hungry. In the end, I took him home, and now he lives with us.
+
+# a2-8|Experiencias de vida|Hablar de lo que has hecho alguna vez|globe
+@v
+ever|adv|alguna vez|Have you *ever* been to Asia?|¿Has estado alguna vez en Asia?
+already|adv|ya|I've *already* eaten.|Ya comí.
+yet|adv|todavía; ya (en preguntas)|I haven't finished *yet*.|Todavía no he terminado.
+just|adv|acabar de; solo|She has *just* left.|Ella acaba de irse.
+once|adv|una vez|I've met him *once*.|Lo he visto una vez.
+twice|adv|dos veces|We've been there *twice*.|Hemos estado allí dos veces.
+try|v|probar; intentar|Have you *tried* sushi?|¿Has probado el sushi?
+win|v|ganar|They have never *won* a game.|Nunca han ganado un partido.
+lose|v|perder|I've *lost* my keys.|He perdido mis llaves.
+famous|adj|famoso|I've never met a *famous* person.|Nunca he conocido a una persona famosa.
+adventure|n|aventura|It was a great *adventure*.|Fue una gran aventura.
+ride|v|montar; andar en|Have you ever *ridden* a horse?|¿Has montado a caballo alguna vez?
+dream|n|sueño|It's my *dream* to see the snow.|Mi sueño es ver la nieve.
+place|n|lugar|It's a magical *place*.|Es un lugar mágico.
+@g Presente perfecto: experiencias
+p Se forma con «have / has» y el participio del verbo. Habla de lo que has hecho en tu vida sin decir cuándo. Si dices cuándo, cambia a pasado simple.
+t Uso|Forma|Ejemplo
+r Afirmativa|have / has + participio|I've seen that film.
+r Negativa|haven't / hasn't + participio|She hasn't called.
+r Pregunta|Have / Has + sujeto + participio|Have you ever tried it?
+p Participios frecuentes: be → been, go → gone, see → seen, eat → eaten, do → done, write → written, meet → met. «Been to» es haber ido y vuelto; «gone to» es haberse ido y seguir allí.
+x I've never eaten Thai food.|Nunca he comido comida tailandesa.
+x Have you finished yet? Yes, I've already finished.|¿Ya terminaste? Sí, ya terminé.
+! I have seen him yesterday.|I saw him yesterday.|Con un momento terminado (yesterday, last year) se usa pasado simple.
+! I have went.|I have gone.|Después de «have» va el participio, no el pasado.
+@q
+Have you ___ been to Japan?|ever;never;yet|«Ever» se usa en preguntas sobre experiencias.
+She has ___ three books.|written;wrote;write|Después de «has» va el participio.
+I haven't finished ___.|yet;already;ever|«Yet» va al final en negativas.
+I ___ him last week.|saw;have seen;seen|«Last week» exige pasado simple.
+He has never ___ a horse.|ridden;rode;ride|El participio de «ride» es «ridden».
+We've ___ eaten, thanks.|already;yet;ever|«Already» va entre «have» y el participio.
+___ your sister ever lived abroad?|Has;Have;Did|Con «your sister» es «has».
+Where's Tom? He's ___ to the bank.|gone;been;went|Está allí todavía: «gone».
+@s
+Have you ever been to New York?|¿Has estado alguna vez en Nueva York?
+I have never tried sushi.|Nunca he probado el sushi.|I've never eaten sushi
+She has already finished her homework.|Ella ya terminó su tarea.|She already finished her homework
+We have been to Mexico twice.|Hemos estado en México dos veces.
+I haven't seen that film yet.|Todavía no he visto esa película.|I have not seen that movie yet;I haven't seen that movie yet
+He has just left.|Él acaba de irse.|He just left
+They have won three games.|Han ganado tres partidos.|They have won three matches
+Have you done your homework?|¿Has hecho tu tarea?
+@d Conociendo a alguien|Liam
+A Have you ever been to another country?|¿Has estado en otro país?
++ Yes, I've been to Brazil twice.|Sí, he estado en Brasil dos veces.
+- Yes, I've gone to Brazil two times.|«Gone» indica que sigues allí. Si volviste, es «been».
+- Yes, I have been in Brazil last year.|Con «last year» se usa pasado simple: «I was in Brazil last year».
+A Lucky you! When did you go?|¡Qué suerte! ¿Cuándo fuiste?
++ I went in 2022 and again last year.|Fui en 2022 y otra vez el año pasado.
+- I have gone in 2022.|Con una fecha concreta se usa pasado simple: «I went».
+- I have been in 2022.|Con una fecha concreta se usa pasado simple: «I went».
+A Did you try the food? I've never eaten Brazilian food.|¿Probaste la comida? Yo nunca he comido comida brasileña.
++ You should! There's a new Brazilian place near here. Have you seen it?|¡Deberías! Hay un lugar brasileño nuevo cerca. ¿Lo has visto?
+- You should! There's a new place. Have you saw it?|El participio de «see» es «seen».
+- You should! There's a new place. Did you seen it?|«Did» va con la forma base, «have» con el participio.
+A Not yet. Let's go on Friday!|Todavía no. ¡Vamos el viernes!
+@r A hundred things before thirty
+When Amara turned eighteen, she wrote a list with the title "100 things to do before I'm thirty". Now she is twenty-seven and she has already done seventy-one of them.
+Some things were big. She has swum with dolphins, she has learned to fly a small plane and she has lived in three different countries. Other things were small but not easier. She has written a letter to her first teacher, and she has eaten dinner alone in an elegant restaurant. "I've never been so nervous," she laughs.
+There are things she hasn't done yet. She has tried to learn the violin twice, but her neighbors weren't happy. She hasn't seen the northern lights either. "I went to Norway last winter," she says, "but it was cloudy every single night." Is she worried about the time? Not really. "I've just written a new list," she says. "It's called 'before I'm fifty'."
+? How many things has Amara done?|seventy-one;a hundred;twenty-seven|«She has already done seventy-one of them».
+? What made her nervous?|eating alone in a restaurant;flying a plane;swimming with dolphins|«She has eaten dinner alone... I've never been so nervous».
+? Why hasn't she seen the northern lights?|It was cloudy.;She hasn't been to Norway.;It was summer.|«It was cloudy every single night».
+? What has she just done?|written another list;bought a violin;moved to Norway|«I've just written a new list».
+@w Escribe sobre tres cosas que has hecho en tu vida y dos que todavía no.|45|Usas el presente perfecto=\b(have|has|'ve|haven't|hasn't) ((never|already|just|ever|also) )?[a-z]+;Usas «never» o «yet»=\b(never|yet)\b;Usas un pasado simple con fecha=\b(in \d{4}|last|ago|when i was)\b
+m I have done some interesting things in my life. I have climbed a volcano, I have been on television once and I have worked in a circus! I climbed the volcano in 2019 with my cousin. But there are many things I haven't done yet. I have never seen the snow and I haven't learned to swim. I want to do both next year.

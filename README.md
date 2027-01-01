@@ -34,3 +34,7 @@ Desde una terminal: `npm ci` y después `npm run abrir`.
 ## Pruebas
 
 `npm test`
+
+## Lumennk English
+
+En `english/` hay una aplicación independiente para aprender inglés, sin IA y en un solo archivo. Ver [english/README.md](english/README.md).

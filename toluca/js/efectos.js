@@ -1,0 +1,36 @@
+// Clima, luces de la calle y faros, y emision de particulas segun lo que pasa alrededor.
+import { lim, acerca } from './mate.js';
+import { X0, Z0, CH } from './datos.js';
+export const CLIMAS = {
+  despejado: { n: 'Despejado', cob: .14, llu: 0, moj: 0, cha: 0, nie: 0, vie: .28 }, nubes: { n: 'Nubes sueltas', cob: .43, llu: 0, moj: 0, cha: 0, nie: 0, vie: .38 }, nublado: { n: 'Nublado', cob: .8, llu: 0, moj: 0, cha: 0, nie: .012, vie: .42 },
+  lluvia: { n: 'Lluvia', cob: .94, llu: .62, moj: 1, cha: .75, nie: .03, vie: .5 }, tormenta: { n: 'Tormenta', cob: 1, llu: 1, moj: 1, cha: 1, nie: .055, vie: .95 }, neblina: { n: 'Neblina', cob: .62, llu: 0, moj: .3, cha: 0, nie: .5, vie: .1 },
+};
+export function crearClima(R) {
+  const C = { id: 'nubes', t: 8 }; C.pon = (id, ya) => { C.id = id; if (ya) { aplica(1e9); R.cieloYa = true; } }; const aplica = dt => { const q = CLIMAS[C.id], f = (a, b, k) => acerca(a, b, k, dt); R.cielo.cob = f(R.cielo.cob, q.cob, .16); R.lluvia = f(R.lluvia, q.llu, .3); if (R.lluvia < .004 && !q.llu) R.lluvia = 0; R.mojado = f(R.mojado, q.moj, q.moj > R.mojado ? .22 : .022); R.charcos = f(R.charcos, q.cha, q.cha > R.charcos ? .05 : .018); R.neblina = f(R.neblina, q.nie, .2); R.viento[2] = f(R.viento[2], q.vie, .4); };
+  C.paso = dt => { aplica(dt); if (C.id === 'tormenta' && R.lluvia > .5 && (C.t -= dt) < 0) { C.t = 7 + Math.random() * 16; if (C.alRayo) C.alRayo(Math.random() * 2.4); } }; return C;
+}
+// tipo de farol: [alcance, [r,g,b]]
+const FAROL = { 0: [25, [150, 84, 32]], 1: [30, [150, 146, 134]], 2: [15, [46, 34, 20]], 3: [8, [17, 18, 19]], 4: [14, [44, 40, 33]], 5: [95, [3000, 3100, 3200]] };
+export function crearEfectos(R, W, F, V, TR, Q) {
+  const E = { n: 0 }, po = [], o = { y: 0, m: 0, d: null }; for (let i = 0; i < 90; i++) po.push({ x: 0, y: 0, z: 0, r: 0, c: [0, 0, 0], d: [0, -1, 0], cos: 0 });
+  /** faroles fijos de los bloques cercanos y faros de los vehiculos */
+  E.luces = (cam, J) => {
+    const L = R.luces; L.length = 0; let k = 0; if (R.lamparas < .01) return; const am = R.lamparas; const pon = (x, y, z, r, a, b, c, d, co) => { if (k >= po.length) return; const q = po[k++]; q.x = x; q.y = y; q.z = z; q.r = r; q.c[0] = a; q.c[1] = b; q.c[2] = c; if (d) { q.d[0] = d[0]; q.d[1] = d[1]; q.d[2] = d[2]; } q.cos = co; L.push(q); };
+    const faros = (v, D, r, g) => { const f = [-v.b[0], -v.b[1] - .09, -v.b[2]], l = Math.hypot(...f); if (v.li & 1) pon(v.x - v.b[0] * D.L * .5, v.y + (D.bus ? .85 : .66), v.z - v.b[2] * D.L * .5, r, 150 * g, 138 * g, 112 * g, [f[0] / l, f[1] / l, f[2] / l], .84); if (v.li & 2 && r > 20) pon(v.x + v.b[0] * (D.L * .5 + .3), v.y + .8, v.z + v.b[2] * (D.L * .5 + .3), 7, 7, .35, .2, null, 0); if (v.li & 32 && D.bus && r > 20) pon(v.x, v.y + D.H - .5, v.z, 7, 9, 9.4, 9.8, null, 0); };
+    if (J.auto) faros(J.auto.v, J.auto.D, 62, 2.6 * am); const c = []; for (const q of [...TR.lista, ...TR.cuerpos]) { if (!(q.v.li & 1)) continue; const d = Math.hypot(q.x - cam.x, q.z - cam.z); if (d < 130) c.push([d, q]); } c.sort((a, b) => a[0] - b[0]); c.slice(0, 22).forEach(([, q], i) => faros(q.v, q.D, i < 10 ? 34 : 18, 1.1 * am));
+    for (const b of W.orden || []) { if (b.d > 340 || L.length > 640) break; const S = b.m[b.ver]; if (!S || !S.luces || !S.luces.length) continue; if (!S.lw) { S.lw = []; for (let i = 0; i < S.luces.length; i += 4) { const f = FAROL[S.luces[i + 3]] || FAROL[0]; S.lw.push({ x: b.x + S.luces[i], y: S.yb + S.luces[i + 1], z: b.z + S.luces[i + 2], r: f[0], c: f[1].slice(), b: f[1] }); } } for (const l of S.lw) { l.c[0] = l.b[0] * am; l.c[1] = l.b[1] * am; l.c[2] = l.b[2] * am; L.push(l); } }
+  };
+  const humo = (v, D, ace, u, dt, k) => { const s = D.bus ? 1 : .36, n = (D.bus ? 7 + 46 * lim(ace) : 3 + 12 * lim(ace)) * dt * k, x = v.x + v.b[0] * (D.L / 2 + .05) - v.r[0] * D.W * .3, z = v.z + v.b[2] * (D.L / 2 + .05) - v.r[2] * D.W * .3; Q.emite(0, [x, v.y + (D.bus ? .42 : .3), z], [v.b[0] * (1.1 - u * .55), .25, v.b[2] * (1.1 - u * .55)], { n, tam: .13 * s + .05, vida: D.bus ? 2.1 : 1, disp: .22, radio: .05, piso: v.y }); };
+  /** J: jugador; ra: particulas por segundo escaladas por calidad */
+  E.particulas = (dt, J, cam, ra) => {
+    const A = J.auto, S = Math.sin(cam.yaw), K = -Math.cos(cam.yaw); if (A) { const v = A.v, D = A.D, u = A.u, au = Math.abs(u), ti = [2, 9, 14, 17, 19].includes(A.sup[2]), ve = [4, 8, 12].includes(A.sup[2]); humo(v, D, A.acel, u, dt, ra);
+      for (const s of [-1, 1]) { const x = A.x + v.b[0] * -D.e2 + v.r[0] * s * D.via, z = A.z + v.b[2] * -D.e2 + v.r[2] * s * D.via, y = A.y + .1; if (A.aire) break; if (A.der > .42 && !ti && !ve && R.mojado < .5) Q.emite(6, [x, y, z], [v.b[0] * .6, .5, v.b[2] * .6], { n: (A.der - .36) * 46 * dt * ra, tam: .2, vida: 1.2, disp: .6, radio: .12, piso: y }); if ((ti || ve) && au > 2.5) Q.emite(1, [x, y, z], [-v.b[0] * u * .25, .5 + au * .03, -v.b[2] * u * .25], { n: (ve ? .7 : 1.8) * au * dt * ra, tam: .22 + au * .008, vida: ti ? 2.4 : 1, disp: .8, radio: .15, piso: y }); if (R.mojado > .4 && au > 6) Q.emite(6, [x, y, z], [-v.b[0] * u * .35, 1 + au * .04, -v.b[2] * u * .35], { n: au * 1.7 * dt * ra * R.mojado, tam: .2, vida: .55, disp: .9, radio: .12, piso: y }); }
+      if (A.golpe > 2.2) { const p = [A.gx, A.y + .5, A.gz]; Q.emite(2, p, [A.vx * .3, 1.6, A.vz * .3], { n: A.golpe * 3.4 * ra, tam: .006, vida: .7, disp: 3.2, radio: .1, piso: A.y }); Q.emite(1, p, [0, .6, 0], { n: A.golpe * .8 * ra, tam: .25, vida: 1.2, disp: .9, radio: .25, piso: A.y }); } }
+    const c = []; for (const q of TR.lista) if (q.dj < 52 && (q.bus || q.v.m === 'vocho' || q.v.m === 'combi' || q.v.sem > .7)) c.push(q); c.sort((a, b) => a.dj - b.dj); for (const q of c.slice(0, 5)) humo(q.v, q.D, q.ace * .5 + .1, q.u, dt, ra * (q === J.veh ? .3 : 1));
+    // fuentes
+    let nf = 0; for (const b of W.orden || []) { if (b.d > 70 || nf > 5) break; const f = b.fis; if (!f || !f.chor) continue; for (let i = 0; i < f.chor.length && nf < 6; i += 4) { const x = b.x + f.chor[i], z = b.z + f.chor[i + 2], y = f.yb + f.chor[i + 1], d = Math.hypot(x - cam.x, z - cam.z); if (d > 75) continue; nf++; const p = f.chor[i + 3] || 1; Q.emite(4, [x, y, z], [0, 2.9 + 1.7 * p, 0], { n: 150 * dt * ra * (d < 30 ? 1 : .5), tam: d < 20 ? .0075 : .012, vida: 1.5, disp: .3 * p, radio: .035, piso: y - .35 }); } }
+    // hojas que trae el viento y salpicaduras de lluvia
+    if (R.viento[2] > .2 && R.lluvia < .3) for (let i = 0; i < 2; i++) { const a = 3 + Math.random() * 17, l = (Math.random() - .5) * a * 1.3, x = cam.x + S * a - K * l, z = cam.z + K * a + S * l, m = F.tipo(x, z); if (m !== 4 && m !== 8 && m !== 12 && m !== 19) continue; F.suelo(x, z, cam.y + 2, o); Q.emite(3, [x, o.y + 1.4 + Math.random() * 4, z], [0, -.2, 0], { n: R.viento[2] * 7 * dt * ra, tam: .042, vida: 8, disp: .5, radio: 1.2, piso: o.y }); }
+    if (R.lluvia > .08 && !J.techo) { const n = Math.min(7, 2 + R.lluvia * 6 * ra); for (let i = 0; i < n; i++) { const a = 1 + Math.random() ** 1.5 * 9, l = (Math.random() - .5) * a * 1.7, x = cam.x + S * a - K * l, z = cam.z + K * a + S * l; F.suelo(x, z, cam.y + .3, o); Q.emite(5, [x, o.y + .02, z], [0, 1, 0], { n: 2.4 * ra, tam: .005, vida: .26, disp: .75, radio: .03, piso: o.y }); } }
+  }; return E;
+}

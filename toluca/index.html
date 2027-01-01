@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Ruta Toluca</title>
+<meta name="claude:search" content="Videojuego 3D de mundo abierto de la ciudad de Toluca y Metepec, Estado de México, para jugar en el navegador. Se recorre a pie, manejando o de pasajero en los camiones urbanos: el centro, Cosmovitral, Galerías Toluca, Galerías Metepec, Town Square, la terminal, el tren El Insurgente y las prepas de la UAEMéx, con la Prepa 2 a detalle. Usa calles, edificios y relieve reales, clima, día y noche.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173d31">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="cargando">
+<canvas id="lienzo" tabindex="0" aria-label="Vista en tres dimensiones de Toluca"></canvas>
+<div id="rayo" aria-hidden="true"></div>
+<div id="velo" aria-hidden="true"><p id="velo-t" class="letrero"></p></div>
+
+<div id="hud" hidden>
+  <div id="sup"><p id="reloj"><span id="hora">17:10</span> <span id="temp">16 °C</span></p><button id="b-menu" class="redondo" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <p id="aviso" role="status" aria-live="polite"></p>
+  <div id="ruta-hud" hidden><p class="letrero" id="ruta-t"></p><p id="ruta-s"></p></div>
+  <div id="radar-c"><canvas id="radar" width="360" height="300" aria-hidden="true"></canvas><p id="calle"></p></div>
+  <div id="tablero" hidden><p><span id="vel">0</span> <span class="uni">km/h</span></p><p id="marcha"></p></div>
+  <ul id="sug"></ul>
+  <div id="tactil" hidden>
+    <div id="palanca" aria-hidden="true"><i></i></div>
+    <div id="t-acc"></div>
+    <div id="t-ped"><button type="button" id="t-fre" aria-label="Frenar o ir de reversa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button><button type="button" id="t-ace" aria-label="Acelerar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button></div>
+  </div>
+</div>
+
+<main id="portada">
+  <div id="cielo" aria-hidden="true"><svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"><path fill="#5b7f93" d="M0 300 210 262 360 214 470 170 552 118 596 96 622 104 650 128 676 122 706 96 742 112 800 152 905 196 1050 236 1240 262 1420 280 1600 290V420H0Z"/><path fill="#eef4f5" d="M552 118 596 96 622 104 650 128 676 122 706 96 742 112 776 136 752 140 730 130 712 142 692 136 668 150 640 148 618 130 598 134 580 126 560 140 536 130Z"/><path fill="#355f55" d="M0 352 160 330 330 338 520 318 760 332 980 316 1180 330 1380 318 1600 334V420H0Z"/><path fill="#1f4338" d="M0 392 300 378 640 386 980 374 1300 384 1600 376V420H0Z"/></svg></div>
+  <div id="parabrisas">
+    <div id="titulo">
+      <h1 class="letrero">Ruta Toluca</h1>
+      <p id="bajada">La ciudad completa a 2,660 metros de altura, sin gente. Camina, maneja o súbete al camión.</p>
+    </div>
+    <div id="carga">
+      <div id="linea" role="progressbar" aria-label="Carga de la ciudad" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><ol id="paradas"></ol><i id="avance"></i><svg id="camion" viewBox="0 0 76 30" aria-hidden="true"><rect x="1" y="2" width="72" height="22" rx="3" fill="#fbfcf8"/><path fill="#c4161f" d="M1 15h40l8-5h24v11a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3Z"/><path fill="#1b489c" d="M1 13.4h39.6l8-5H73v1.4H49l-8 5H1Z"/><path fill="#16302a" d="M5 5h9v6H5Zm11 0h9v6h-9Zm11 0h9v6h-9Zm11 0h9v4.400l-2 1.600h-7Zm11 0h9v3h-9Zm12 0h10v5H61Z"/><circle cx="17" cy="24" r="5" fill="#101010"/><circle cx="57" cy="24" r="5" fill="#101010"/><circle cx="17" cy="24" r="2" fill="#b9c0bd"/><circle cx="57" cy="24" r="2" fill="#b9c0bd"/></svg></div>
+      <p id="carga-t">Abriendo el mapa de la ciudad</p>
+    </div>
+    <div id="inicio" hidden>
+      <button id="b-jugar" class="letrero grande" type="button">Empezar</button>
+      <p id="pista-ini"></p>
+      <h2 id="ir-t">O bájate directo en</h2>
+      <div id="letreros"></div>
+    </div>
+  </div>
+</main>
+
+<section id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-t" hidden>
+  <header>
+    <h2 id="menu-t" class="letrero chico">Ruta Toluca</h2>
+    <div role="tablist" aria-label="Secciones del menú">
+      <button role="tab" id="t-mapa" aria-controls="p-mapa" aria-selected="true" type="button">Mapa</button>
+      <button role="tab" id="t-veh" aria-controls="p-veh" aria-selected="false" type="button" tabindex="-1">Vehículos</button>
+      <button role="tab" id="t-cli" aria-controls="p-cli" aria-selected="false" type="button" tabindex="-1">Clima y hora</button>
+      <button role="tab" id="t-aju" aria-controls="p-aju" aria-selected="false" type="button" tabindex="-1">Ajustes</button>
+      <button role="tab" id="t-con" aria-controls="p-con" aria-selected="false" type="button" tabindex="-1">Controles</button>
+    </div>
+    <button id="b-seguir" type="button" class="pri">Seguir</button>
+  </header>
+  <div id="p-mapa" role="tabpanel" aria-labelledby="t-mapa">
+    <div id="lugares"></div>
+    <div id="mapa-c"><canvas id="mapa" aria-label="Mapa de Toluca y Metepec. Arrastra para moverlo y usa la rueda o los botones para acercarlo."></canvas><div id="marcas"></div><div id="mapa-b"><button type="button" id="m-mas" aria-label="Acercar">+</button><button type="button" id="m-men" aria-label="Alejar">−</button><button type="button" id="m-yo">Dónde estoy</button></div><div id="mapa-i" hidden><p></p><button type="button" class="pri" id="m-ir">Ir aquí</button><button type="button" id="m-gui">Marcar en el radar</button></div></div>
+  </div>
+  <div id="p-veh" role="tabpanel" aria-labelledby="t-veh" hidden>
+    <p>Elige uno y aparece en la calle más cercana, contigo al volante.</p>
+    <h3>Camiones de Toluca</h3><div id="lineas"></div>
+    <h3>Coches</h3><div id="coches"></div>
+  </div>
+  <div id="p-cli" role="tabpanel" aria-labelledby="t-cli" hidden>
+    <fieldset id="climas"><legend>Clima</legend></fieldset>
+    <div class="campo"><label for="c-hora">Hora del día</label><output id="c-hora-v" for="c-hora">17:10</output><input id="c-hora" type="range" min="0" max="23.95" step="0.05"></div>
+    <div class="campo"><label for="c-paso">Paso del tiempo</label><select id="c-paso"><option value="0">Detenido</option><option value="1">Una hora cada 4 minutos</option><option value="4">Una hora por minuto</option><option value="48">Un día en 2 minutos</option></select></div>
+  </div>
+  <div id="p-aju" role="tabpanel" aria-labelledby="t-aju" hidden>
+    <div class="campo"><label for="a-cal">Calidad gráfica</label><select id="a-cal"><option value="auto">Automática</option><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option><option value="ultra">Ultra</option></select><p id="a-cal-n" class="nota"></p></div>
+    <div class="campo"><label for="a-mov">Desenfoque de movimiento</label><input id="a-mov" type="range" min="0" max="1" step="0.05"></div>
+    <div class="campo"><label for="a-fov">Campo de visión</label><input id="a-fov" type="range" min="50" max="90" step="1"></div>
+    <div class="campo"><label for="a-tra">Cantidad de tránsito</label><input id="a-tra" type="range" min="0" max="1.6" step="0.05"></div>
+    <div class="campo"><label for="a-vol">Volumen</label><input id="a-vol" type="range" min="0" max="1" step="0.02"></div>
+    <div class="campo"><label for="a-sen">Sensibilidad al mirar</label><input id="a-sen" type="range" min="0.3" max="2.5" step="0.05"></div>
+    <label class="palomita"><input type="checkbox" id="a-din"> Bajar la resolución cuando la imagen se trabe</label>
+    <label class="palomita"><input type="checkbox" id="a-inv"> Invertir la vista vertical</label>
+    <label class="palomita"><input type="checkbox" id="a-rad"> Música cuando vas de pasajero</label>
+  </div>
+  <div id="p-con" role="tabpanel" aria-labelledby="t-con" hidden>
+    <div id="teclas"></div>
+    <h3>Sobre este juego</h3>
+    <p>Proyecto hecho por un aficionado, sin relación con la UAEMéx, las plazas comerciales ni las líneas de camiones. Las calles, los edificios, las rutas y el relieve salen de datos abiertos; los colores de cada línea, los interiores y muchas fachadas son una interpretación.</p>
+    <p>Datos: Overture Maps Foundation y © colaboradores de OpenStreetMap (ODbL), Microsoft Building Footprints, Google Open Buildings (CC BY 4.0), Meta y WRI Canopy Height (CC BY 4.0), Terrain Tiles en AWS y datos modificados de Copernicus Sentinel 2025. Triangulación: earcut, de Mapbox (ISC).</p>
+  </div>
+</section>
+
+<div id="falla" role="alert" hidden><p></p><button type="button" class="pri">Volver a cargar</button></div>
+<script type="module" src="js/juego.js"></script>
+</body>
+</html>

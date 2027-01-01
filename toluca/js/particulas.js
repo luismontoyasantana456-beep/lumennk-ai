@@ -3,7 +3,7 @@ import { gl, prog, usar } from './gl.js';
 import { CUADRO } from './sombreado.js';
 import { ATM } from './cielo.js';
 export const TIPO = { humo: 0, polvo: 1, chispa: 2, hoja: 3, agua: 4, gota: 5, llanta: 6 };
-const NE = 24;
+const NE = 36;
 const VS_SIM = CUADRO + `layout(location=0) in vec4 aA; layout(location=1) in vec4 aB; layout(location=2) in vec4 aC; out vec4 oA,oB,oC; uniform vec4 uA[${NE}],uB[${NE}],uC[${NE}]; uniform float uAc[${NE}]; uniform vec4 uR; // inicio, cuantas, total, semilla
 void main(){ float id=float(gl_VertexID),dt=dcam.w,k=mod(id-uR.x+uR.z,uR.z); oA=aA; oB=aB; oC=aC;
  if(k<uR.y){ int e=0; for(int i=0;i<${NE};i++){ if(k<uAc[i]){ e=i; break; } } vec3 h=h13(id*.37+uR.w*17.3),g=h13(id*.91+uR.w*5.1+3.); float an=h.x*6.2832,u=h.y*2.-1.,s=sqrt(1.-u*u); vec3 d=vec3(s*cos(an),u,s*sin(an)); vec4 A=uA[e],B=uB[e],C=uC[e]; float v=C.z*(.65+.7*g.y); oA=vec4(A.xyz+d*A.w*pow(h.z,.33)+B.xyz*dt*g.x,v); oB=vec4(B.xyz*(.75+.5*g.z)+d*B.w*(.4+.6*g.x),v); oC=vec4(C.x,g.y,C.y*(.7+.6*h.z),C.w); return; }

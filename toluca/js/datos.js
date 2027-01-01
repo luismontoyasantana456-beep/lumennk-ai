@@ -1,4 +1,5 @@
-// Lectura de los archivos de la ciudad: base.bin (relieve, calles, tren, rutas) y c_X_Z.bin (bloques de 256 m).
+// Lectura de los archivos de la ciudad: base (relieve, calles, tren, rutas) y c_X_Z (bloques de 256 m).
+// Viajan dentro de PNG de grises (ver herramientas/empaca.py) para que el sitio los entregue como imagenes.
 import { lim } from './mate.js';
 export const CH = 256, NX = 60, NZ = 38, X0 = -6144, Z0 = -4096, X1 = 9216, Z1 = 5632;
 export const RAIZ = new URL('../datos/', import.meta.url).href;
@@ -11,12 +12,19 @@ export class Lector {
   t() { const n = this.u(), s = TD.decode(this.b.subarray(this.i, this.i + n)); this.i += n; return s; }
 }
 const TD = new TextDecoder();
+/** Saca los bytes guardados en un PNG de grises de 8 bits sin filtros: une los IDAT, infla y quita el byte de filtro de cada fila. */
+export async function desempaca(u8) {
+  const v = new DataView(u8.buffer, u8.byteOffset, u8.length), p = []; if (v.getUint32(0) !== 0x89504e47) return u8; let w = 0, h = 0;
+  for (let i = 8; i < u8.length;) { const n = v.getUint32(i), t = v.getUint32(i + 4); if (t === 0x49484452) { w = v.getUint32(i + 8); h = v.getUint32(i + 12); } else if (t === 0x49444154) p.push(u8.subarray(i + 8, i + 8 + n)); else if (t === 0x49454e44) break; i += 12 + n; }
+  const f = new Uint8Array(await new Response(new Blob(p).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()), o = new Uint8Array(w * h); for (let y = 0; y < h; y++) o.set(f.subarray(y * (w + 1) + 1, (y + 1) * (w + 1)), y * w);
+  const n = o[0] + o[1] * 256 + o[2] * 65536 + o[3] * 16777216; return o.slice(4, 4 + n);
+}
 export async function bajar(url, alBajar) {
   for (let n = 0; ; n++) try {
     const r = await fetch(url); if (!r.ok) throw new Error(r.status + ' ' + url);
-    if (!alBajar || !r.body) return new Uint8Array(await r.arrayBuffer());
+    const fin = u => url.endsWith('.png') ? desempaca(u) : u; if (!alBajar || !r.body) return await fin(new Uint8Array(await r.arrayBuffer()));
     const l = r.body.getReader(), p = []; let t = 0; for (;;) { const { done, value } = await l.read(); if (done) break; p.push(value); t += value.length; alBajar(t); }
-    const o = new Uint8Array(t); let k = 0; for (const x of p) { o.set(x, k); k += x.length; } return o;
+    const o = new Uint8Array(t); let k = 0; for (const x of p) { o.set(x, k); k += x.length; } return await fin(o);
   } catch (e) { if (n > 3) throw e; await new Promise(r => setTimeout(r, 400 * 2 ** n)); }
 }
 

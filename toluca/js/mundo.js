@@ -31,7 +31,7 @@ export function crearMundo(R, cal) {
     terr = { tHc: hc, tHl: hl, uHl: [L.x0, L.z0, L.paso, L.w], tSc: im(imC, imC.width, imC.height), tSl: im(imL, imL.width, imL.height), tNo: no, tCo: tCob }; W.tSc = terr.tSc;
     W.obreros = []; for (let i = 0; i < nh; i++) { const w = new Worker(new URL('./obrero.js', import.meta.url), { type: 'module' }); w.uso = 0; w.listo = false; w.onmessage = e => recibir(w, e.data); w.onerror = e => { W.errores++; W.ultimo = e.message; console.error('obrero', e.message, e.filename, e.lineno); }; const c = u8.slice(); w.postMessage({ t: 'base', b: c }, [c.buffer]); W.obreros.push(w); }
   };
-  const archivo = (cx, cz) => { const k = (cx >> 3) + '_' + (cz >> 3); let a = arch.get(k); if (!a) { a = { l: null }; arch.set(k, a); a.p = bajar(RAIZ + 'c_' + k + '.bin').then(u => { a.l = partirArchivo(u); W.bajado = (W.bajado || 0) + u.length; }).catch(e => { W.errores++; W.ultimo = e.message; arch.delete(k); }); } return a.l ? a.l[(cx & 7) + 8 * (cz & 7)] : undefined; };
+  const archivo = (cx, cz) => { const k = (cx >> 3) + '_' + (cz >> 3); let a = arch.get(k); if (!a) { a = { l: null }; arch.set(k, a); a.p = bajar(RAIZ + 'c_' + k + '.png').then(u => { a.l = partirArchivo(u); W.bajado = (W.bajado || 0) + u.length; }).catch(e => { W.errores++; W.ultimo = e.message; arch.delete(k); }); } return a.l ? a.l[(cx & 7) + 8 * (cz & 7)] : undefined; };
   W.archivo = archivo;
   const bloque = (cx, cz) => { const k = cx + 1000 * cz; let b = W.bloques.get(k); if (!b) W.bloques.set(k, b = { k, cx, cz, x: X0 + cx * CH, z: Z0 + cz * CH, m: [null, null, null], ped: [0, 0, 0], ver: -1, ant: null, f: 1, d: 1e9 }); return b; };
   function recibir(w, d) {

@@ -4,7 +4,7 @@ import { lim, azar } from './mate.js';
 import * as A from './arqui.js';
 import { objeto } from './calle.js';
 import { bandera } from './lugares.js';
-const PI = Math.PI, VERDE = [24, 96, 64], ORO = [198, 154, 62], CREMA = [242, 237, 224], CONC = [214, 210, 202];
+const PI = Math.PI, VERDE = [16, 62, 30], ORO = [198, 154, 62], CREMA = [242, 237, 224], CONC = [214, 210, 202];
 export const PLANTEL = [
   { n: 1, x: -35, z: 1459, nom: 'Plantel Lic. Adolfo López Mateos', ac: [-45.5, 1507.2, 0, 1] },
   { n: 2, x: 2540, z: 1150, nom: 'Plantel Nezahualcóyotl', ac: [2523.6, 1229.2, -.353, .936] },
@@ -12,12 +12,14 @@ export const PLANTEL = [
   { n: 4, x: -1470, z: -350, nom: 'Plantel Ignacio Ramírez Calzada', ac: [-1448, -285.4, 0, 1] },
   { n: 5, x: 1226, z: 3537, nom: 'Plantel Dr. Ángel Ma. Garibay Kintana', ac: [1236, 3575.4, 0, 1] },
 ];
+// semilla de muro sin pintura descascarada (misma cuenta que h11 del sombreado)
+const h11 = p => { p = p * .1031 % 1; p *= p + 33.33; p *= p + p; return p % 1; }, sano = s => { for (let k = 0; k < 256; k++) { const q = (s + k * 37) & 255; if (h11(q / 255 * 9) < .33 && h11(q / 255 * 13) < .7) return q; } return s; };
 const cerca = (x, z) => PLANTEL.reduce((a, p) => Math.hypot(p.x - x, p.z - z) < Math.hypot(a.x - x, a.z - z) ? p : a);
 const piso = (C, F, u0, v0, u1, v1, d, w) => { const a = F.P(u0, v0, d), b = F.P(u1, v1, d); C.cub.push(a[0] + C.ox, a[1] + C.yb, a[2] + C.oz, b[0] + C.ox, b[1] + C.yb, b[2] + C.oz, w); };
 const muro = (C, a, b) => C.muros.push(a[0], a[2], b[0], b[2]);
 
 export function prepa(e, C, B, U) {
-  if (C.lod > 1) return false; const P = cerca(e.p[0] + C.ox, e.p[1] + C.oz), D = C.lod === 0, b = caja2(B.p), S = Math.abs(area(B.p)), c1 = CREMA, c2 = VERDE;
+  B.sem = (B.sem & ~255) | sano(B.sem & 255); if (C.lod > 1) return false; const P = cerca(e.p[0] + C.ox, e.p[1] + C.oz), D = C.lod === 0, b = caja2(B.p), S = Math.abs(area(B.p)), c1 = CREMA, c2 = VERDE;
   if (B.n === 8 && S > 400 && b.w > 22) return octagono(e, C, B, U);
   if (e.h < 3.3 && S > 600 && b.w > 15) return domo(C, B, b, D);
   if (e.h < .5) return cobertizo(C, B, b, D, true);

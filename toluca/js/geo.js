@@ -3,7 +3,7 @@ import earcut from './earcut.js';
 import { MAT } from './materiales.js';
 export const M = Object.fromEntries(Object.entries(MAT).map(([k, v]) => [k, v[0]]));
 // materiales especiales resueltos en el sombreador
-Object.assign(M, { ventana: 24, cortina: 25, porton: 26, letrero: 27, luz: 28, vial: 29, vidrio: 30, liso: 31, fachada: 32, agua: 48, reja: 49, baranda: 50, hoja: 51, pintura: 52, llanta: 53, cromo: 54, vitral: 55, hule: 56, malla: 57, faro: 58, interior: 59, reloj: 60, trasluz: 61, seto: 62, panel: 63, butaca: 64 });
+Object.assign(M, { ventana: 24, cortina: 25, porton: 26, letrero: 27, luz: 28, vial: 29, vidrio: 30, liso: 31, fachada: 32, agua: 48, reja: 49, baranda: 50, hoja: 51, pintura: 52, llanta: 53, cromo: 54, vitral: 55, hule: 56, malla: 57, faro: 58, interior: 59, reloj: 60, trasluz: 61, seto: 62, panel: 63, butaca: 64, mural: 65 });
 
 export class Malla {
   constructor(n = 2048) { this.cap = n; this.buf = new ArrayBuffer(n * 20); this.v(); this.ind = new Uint32Array(n * 2); this.nv = 0; this.ni = 0; this.mat = 0; this.cr = this.cg = this.cb = 255; this.cs = 0; this.esc = 64; }
@@ -38,8 +38,10 @@ export class Marco {
   lado(u, v0, v1, d0, d1, s, ao = .85) { const m = this.m; if (s > 0) m.cuad(this.vt(u, v0, d1, 1, 0, 0, 0, v0, ao), this.vt(u, v0, d0, 1, 0, 0, d1 - d0, v0, ao), this.vt(u, v1, d0, 1, 0, 0, d1 - d0, v1, ao), this.vt(u, v1, d1, 1, 0, 0, 0, v1, ao)); else m.cuad(this.vt(u, v0, d0, -1, 0, 0, 0, v0, ao), this.vt(u, v0, d1, -1, 0, 0, d1 - d0, v0, ao), this.vt(u, v1, d1, -1, 0, 0, d1 - d0, v1, ao), this.vt(u, v1, d0, -1, 0, 0, 0, v1, ao)); }
   arriba(u0, u1, v, d0, d1, ao = 1) { this.m.cuad(this.vt(u0, v, d1, 0, 1, 0, u0, 0, ao), this.vt(u1, v, d1, 0, 1, 0, u1, 0, ao), this.vt(u1, v, d0, 0, 1, 0, u1, d1 - d0, ao), this.vt(u0, v, d0, 0, 1, 0, u0, d1 - d0, ao)); }
   abajo(u0, u1, v, d0, d1, ao = .5) { this.m.cuad(this.vt(u0, v, d0, 0, -1, 0, u0, 0, ao), this.vt(u1, v, d0, 0, -1, 0, u1, 0, ao), this.vt(u1, v, d1, 0, -1, 0, u1, d1 - d0, ao), this.vt(u0, v, d1, 0, -1, 0, u0, d1 - d0, ao)); }
-  /** caja que sobresale: frente, lados, tapa y fondo */
-  caja(u0, v0, d0, u1, v1, d1, piso = true, ao) { this.r(u0, v0, u1, v1, d1, ao); this.lado(u1, v0, v1, d0, d1, 1, ao ?? .9); this.lado(u0, v0, v1, d0, d1, -1, ao ?? .9); this.arriba(u0, u1, v1, d0, d1); if (piso) this.abajo(u0, u1, v0, d0, d1); }
+  /** rectangulo visto desde atras */
+  atras(u0, v0, u1, v1, d, ao = .85) { this.m.cuad(this.vt(u1, v0, d, 0, 0, -1, u0, v0, ao), this.vt(u0, v0, d, 0, 0, -1, u1, v0, ao), this.vt(u0, v1, d, 0, 0, -1, u1, v1, ao), this.vt(u1, v1, d, 0, 0, -1, u0, v1, ao)); }
+  /** caja que sobresale: frente, lados, tapa y fondo; si no nace del muro tambien lleva espalda */
+  caja(u0, v0, d0, u1, v1, d1, piso = true, ao) { this.r(u0, v0, u1, v1, d1, ao); if (Math.abs(d0) > .029) this.atras(u0, v0, u1, v1, d0, ao); this.lado(u1, v0, v1, d0, d1, 1, ao ?? .9); this.lado(u0, v0, v1, d0, d1, -1, ao ?? .9); this.arriba(u0, u1, v1, d0, d1); if (piso) this.abajo(u0, u1, v0, d0, d1); }
   /** muro u0..u1,v0..v1 con hueco a0..a1,b0..b1 y derrames de profundidad p */
   hueco(u0, v0, u1, v1, a0, b0, a1, b1, p) {
     this.r(u0, v0, u1, b0); this.r(u0, b1, u1, v1); this.r(u0, b0, a0, b1); this.r(a1, b0, u1, b1); if (p <= 0) return;

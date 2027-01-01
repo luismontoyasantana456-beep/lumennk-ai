@@ -5,8 +5,9 @@ import * as A from './arqui.js';
 import { corta } from './suelo.js';
 import { plaza, townSquare, estadio, terminal, mercado, extrasPlazas, LIMPIA_PLAZA, PISOS_PLAZA, CAMBIA } from './plazas.js';
 import { viaducto } from './viaducto.js';
+import { veracruz, calvario, kiosco, extrasTemplos, LIMPIA_CU } from './templos.js';
 import { prepa, extrasPrepa, arreglaPrepa, PISOS_PREPA } from './prepas.js';
-const PI = Math.PI, PIEDRA = [186, 180, 172], CLARA = [208, 202, 192], LATERAL = [230, 212, 196], MARMOL = [248, 246, 242], HIERRO = [34, 36, 38], BRONCE = [84, 70, 48];
+const PI = Math.PI, PIEDRA = [212, 206, 196], CLARA = [230, 225, 215], LATERAL = [238, 223, 208], MARMOL = [248, 246, 242], HIERRO = [34, 36, 38], BRONCE = [84, 70, 48];
 
 /** lado de la huella cuya normal apunta mas hacia (nx,nz), el mas largo */
 export function lado(B, nx, nz) { let k = 0, v = -1e9; for (let i = 0; i < B.n; i++) { const F = B.F(i), d = F.nx * nx + F.nz * nz; if (d > .8 && F.L > v) { v = F.L; k = i; } } return k; }
@@ -184,15 +185,18 @@ function torresB(e, C, B) {
 
 // ---------- entrada: por estilo
 // zonas que se limpian de relleno generico: [x0,z0,x1,z1, estilo que se respeta (-1 ninguno), quita bardas]
-const LIMPIA = [[281, 722, 394, 800, 30, 0], [2872, 520, 2936, 584, 38, 1], [-62, 58, -12, 79.95, 20, 1]];
+// zonas con fachada o campus propios: ahi no van las bardas de lote inventadas (tipos 0 y 1)
+const SIN_BARDAS = [[-330, -230, 430, 330], [3660, 3500, 3990, 3960], [3440, 140, 3760, 480], [5150, 2560, 5560, 3060], [-1180, 480, -880, 740], [1290, 1470, 1510, 1770], [240, 680, 450, 870], [-110, 1430, 70, 1512], [2440, 1040, 2650, 1245], [1120, -1500, 1264, -1360], [-1535, -425, -1395, -284], [1195, 3480, 1305, 3585], [2850, 490, 2960, 610]];
+const LIMPIA = [[1226, 3550, 1240, 3577, 18], [1203, 3517, 1243, 3535, 18], [3798, 3888, 3862, 3932, -2], [67, 70, 98, 93, 32], [5388, 4683, 5409, 4698, 36], [3850, 3618, 3876, 3634, 99], [3515, 240, 3535, 265, 99], [3495, 320, 3515, 340, 99], [-80, -24, -64, -8, 99], [48, 8, 61, 18, 99], [20, 35, 33, 44, 99], [58, -13, 67, -5, 99], [281, 722, 394, 800, 30, 0], [2872, 520, 2936, 584, 38, 1], [-62, 58, -12, 79.95, 20, 1]];
 // explanadas repavimentadas: material y poligono en coordenadas del juego
 const PISOS = [[6, [-60, 66, -14, 64.6, -14, 80, -60, 80]], ...PISOS_PLAZA];
 /** ajusta los datos crudos de un bloque antes de construirlo */
 export function arregla(R, ox, oz) {
-  const en = (o, x, z) => x > o[0] && x < o[2] && z > o[1] && z < o[3], Z = LIMPIA.concat(LIMPIA_PLAZA).filter(o => o[0] < ox + 300 && o[2] > ox - 44 && o[1] < oz + 300 && o[3] > oz - 44), v = new Set();
-  R.edif = R.edif.filter(e => { let x = ox, z = oz; const n = e.p.length / 2; for (let i = 0; i < n; i++) { x += e.p[i * 2] / n; z += e.p[i * 2 + 1] / n; } if (Z.some(o => o[4] !== e.s && en(o, x, z))) return false; const k = e.s + ':' + Math.round(e.p[0] * 4) + ',' + Math.round(e.p[1] * 4) + ',' + n; return v.has(k) ? false : v.add(k); });
+  const en = (o, x, z) => x > o[0] && x < o[2] && z > o[1] && z < o[3], Z = LIMPIA.concat(LIMPIA_PLAZA, LIMPIA_CU).filter(o => o[0] < ox + 300 && o[2] > ox - 44 && o[1] < oz + 300 && o[3] > oz - 44), v = new Set();
+  R.edif = R.edif.filter(e => { let x = ox, z = oz; const n = e.p.length / 2; for (let i = 0; i < n; i++) { x += e.p[i * 2] / n; z += e.p[i * 2 + 1] / n; } if (Z.some(o => (o[4] === -2 ? e.s < 5 : o[4] !== e.s) && en(o, x, z))) return false; if (e.s === 5 && e.nom === 'Galerías Metepec') { e.s = 16; e.nom = 'Galerías'; e.h = 11; } if (e.s < 16 && x > 5467 && x < 5477 && z > 4508 && z < 4518) e.s = 39; const k = e.s + ':' + Math.round(e.p[0] * 4) + ',' + Math.round(e.p[1] * 4) + ',' + n; return v.has(k) ? false : v.add(k); });
   if (Z.some(o => o[5])) { R.bardas = R.bardas.filter(b => !Z.some(o => o[5] && en(o, ox + (b[0] + b[2]) / 2, oz + (b[1] + b[3]) / 2))); const a = []; for (let i = 0; i < R.arb.length; i += 4) if (!Z.some(o => o[5] && en(o, ox + R.arb[i], oz + R.arb[i + 1]))) for (let k = 0; k < 4; k++) a.push(R.arb[i + k]); R.arb = a; }
   for (const c of CAMBIA) for (const g of R.suelo) if (g.m === c[4]) { const p = g.an[0].p; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); z0 = Math.min(z0, p[i + 1]); z1 = Math.max(z1, p[i + 1]); } if (en(c, ox + (x0 + x1) / 2, oz + (z0 + z1) / 2)) g.m = c[5]; }
+  const sb = SIN_BARDAS.filter(o => o[0] < ox + 256 && o[2] > ox && o[1] < oz + 256 && o[3] > oz); if (sb.length) R.bardas = R.bardas.filter(b => b[4] > 1 || !sb.some(o => en(o, ox + (b[0] + b[2]) / 2, oz + (b[1] + b[3]) / 2)));
   arreglaPrepa(R, ox, oz); for (const [m, q] of [...PISOS, ...PISOS_PREPA]) { let P = []; for (let i = 0; i < q.length; i += 2) P.push([q[i] - ox, q[i + 1] - oz]); if (Math.min(...P.map(p => p[0])) > 256 || Math.min(...P.map(p => p[1])) > 256 || Math.max(...P.map(p => p[0])) < 0 || Math.max(...P.map(p => p[1])) < 0) continue; for (const [e, l, s] of [[0, 0, 1], [0, 256, -1], [1, 0, 1], [1, 256, -1]]) P = corta(P, e, l, s); if (P.length > 2) R.suelo.push({ m, dy: .02, an: [{ p: new Float32Array(P.flat()), f: new Uint8Array(P.length) }] }); }
 }
 export function lugar(e, C, B, U) {
@@ -200,7 +204,7 @@ export function lugar(e, C, B, U) {
   switch (e.s) {
     case 16: return plaza(e, C, B, U); case 17: return townSquare(e, C, B, U); case 18: return prepa(e, C, B, U); case 20: return catedral(e, C, B, U); case 21: return portales(e, C, B, U); case 22: return cosmovitral(e, C, B, U);
     case 23: return palacio(e, C, B, U, { n: [0, 1], nom: 'Palacio de Gobierno' }); case 24: return palacio(e, C, B, U, { n: [-1, 0], nom: 'Palacio del Poder Legislativo', tz: [168, 126, 120] }); case 25: return palacio(e, C, B, U, { n: [1, 0], nom: 'Palacio de Justicia', tz: [168, 126, 120] });
-    case 27: return bellasArtes(e, C, B, U); case 28: return teatro(e, C, B, U); case 29: return estadio(e, C, B, U); case 30: return rectoria(e, C, B, U); case 31: return capillaExenta(e, C, B, U); case 33: return mercado(e, C, B, U); case 34: return terminal(e, C, B, U); case 38: return torresB(e, C, B);
+    case 27: return bellasArtes(e, C, B, U); case 28: return teatro(e, C, B, U); case 29: return estadio(e, C, B, U); case 30: return rectoria(e, C, B, U); case 31: return capillaExenta(e, C, B, U); case 32: return veracruz(e, C, B, U); case 36: return calvario(e, C, B, U); case 39: return kiosco(e, C, B, U); case 33: return mercado(e, C, B, U); case 34: return terminal(e, C, B, U); case 38: return torresB(e, C, B);
   } return false;
 }
-export function extrasLugar(C, R) { extrasPlazas(C, R); extrasPrepa(C, R); viaducto(C, C.U && C.U.letrero); }
+export function extrasLugar(C, R) { extrasPlazas(C, R); extrasPrepa(C, R); extrasTemplos(C); viaducto(C, C.U && C.U.letrero); }

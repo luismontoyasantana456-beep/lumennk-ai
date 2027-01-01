@@ -14,7 +14,7 @@ function porTerreno(T, ox, oz, tri, emite) {
   for (let i = i0; i < i1; i++) { let P = corta(corta(tri, 0, i * G, 1), 0, (i + 1) * G, -1); if (P.length < 3) continue; for (let j = j0; j < j1; j++) { const Q = corta(corta(P, 1, j * G, 1), 1, (j + 1) * G, -1); if (Q.length < 3) continue; const a = cortaD(Q, i * G - j * G, 1), b = cortaD(Q, i * G - j * G, -1); if (a.length > 2) emite(a); if (b.length > 2) emite(b); } }
 }
 export function corta(P, e, v, s) { const o = []; for (let i = 0, n = P.length; i < n; i++) { const a = P[i], b = P[(i + 1) % n], da = (a[e] - v) * s, db = (b[e] - v) * s; if (da >= 0) o.push(a); if (da > 0 && db < 0 || da < 0 && db > 0) { const t = da / (da - db); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return o; }
-function cortaD(P, v, s) { const o = []; for (let i = 0, n = P.length; i < n; i++) { const a = P[i], b = P[(i + 1) % n], da = (a[0] - a[1] - v) * s, db = (b[0] - b[1] - v) * s; if (da >= 0) o.push(a); if (da > 1e-7 && db < -1e-7 || da < -1e-7 && db > 1e-7) { const t = da / (da - db); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return o; }
+function cortaD(P, v, s) { const o = []; for (let i = 0, n = P.length; i < n; i++) { const a = P[i], b = P[(i + 1) % n], da = (a[0] - a[1] - v) * s, db = (b[0] - b[1] - v) * s; if (da > -1e-6) o.push(a); if (da > 1e-6 && db < -1e-6 || da < -1e-6 && db > 1e-6) { const t = da / (da - db); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return o; }
 /** parametros donde un segmento cruza la malla del terreno */
 function cortes(ax, az, bx, bz) { const r = [0, 1], G = 16, f = (a, b) => { const d = b - a; if (Math.abs(d) < 1e-6) return; const i = Math.min(a, b), j = Math.max(a, b); for (let k = Math.ceil(i / G); k * G < j; k++) { const t = (k * G - a) / d; if (t > 1e-4 && t < .9999) r.push(t); } }; f(ax, bx); f(az, bz); f(ax - az, bx - bz); return r.sort((a, b) => a - b); }
 
@@ -31,6 +31,8 @@ export function suelo(R, T, cx, cz, yb, lod) {
       }
     }
   }
+  // tierra bajo todo el bloque: tapa las rendijas entre poligonos vecinos
+  if (lod < 2) { m.usa(M.seco, [150, 138, 120], 0); const v = []; for (let j = 0; j <= 16; j++) for (let i = 0; i <= 16; i++) v.push(m.vert(i * 16, T.y(ox + i * 16, oz + j * 16) - .5 - yb, j * 16, 0, 1, 0, i * 16, j * 16, .6)); for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) { const a = v[j * 17 + i], b = v[j * 17 + i + 1], c = v[j * 17 + i + 18], d = v[j * 17 + i + 17]; m.tri(a, c, b); m.tri(a, d, c); } }
   return m;
 }
 
@@ -64,7 +66,7 @@ export function vialidad(m, topes, B, T, cx, cz, yb) {
 export function puentes(m, B, T, cx, cz, yb, lod, seg) {
   const ox = X0 + cx * CH, oz = Z0 + cz * CH, es = B.porBloque.get(cx + 1000 * cz) || [], o = [0, 0, 0, 0, 0];
   for (const e of es) {
-    const pe = e.c >= 7; if (!(e.oa > .7 || e.ob > .7 || pe && e.br) || e.tu) continue; const n = Math.max(1, Math.ceil(e.l / 8)), H = e.hw + (pe ? 0 : .35), sec = [];
+    const pe = e.c >= 7; if (pe || !(e.oa > .7 || e.ob > .7) || e.tu) continue; const n = Math.max(1, Math.ceil(e.l / 8)), H = e.hw + (pe ? 0 : .35), sec = [];
     for (let i = 0; i <= n; i++) { sobre(e, e.l * i / n, o); const ex = pe ? (e.oa || e.ob ? o[4] : 5.4) : o[4]; sec.push([o[0] - ox, T.y(o[0], o[1]) + ex - yb, o[1] - oz, -o[3], o[2], ex]); }
     for (let i = 0; i < n; i++) {
       const a = sec[i], b = sec[i + 1], mx = (a[0] + b[0]) / 2, mz = (a[2] + b[2]) / 2; if (mx < 0 || mz < 0 || mx >= CH || mz >= CH) continue; const u0 = e.l * i / n, u1 = e.l * (i + 1) / n, gr = Math.max(a[5], b[5]) > 4.4 || e.br ? 1.1 : Math.max(a[5], b[5]) + .6; seg.push(a[0] + ox, a[1] + yb, a[2] + oz, b[0] + ox, b[1] + yb, b[2] + oz, H);

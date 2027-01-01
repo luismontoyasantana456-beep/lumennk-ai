@@ -36,8 +36,8 @@ void salida(vec3 alb,vec3 n,float ru,float met,float ao,float emi,float aux,int 
 // tabla de materiales -> capa, tamano, relieve
 const nm = 72, TAB = Array.from({ length: nm }, () => [18, 2, 0]); for (const k in MAT) TAB[M[k]] = MAT[k];
 const pon = (k, b, e, r) => { TAB[M[k]] = [MAT[b][0], e || MAT[b][1], r]; };
-pon('ventana', 'metal', 2, 0); pon('cortina', 'metal', 2, 1); pon('porton', 'metal', 2, 1); pon('letrero', 'metal', 2, 0); pon('vial', 'asfalto', 4, 1); pon('vidrio', 'metal', 2, 0); pon('liso', 'metal', 2, .4); pon('agua', 'metal', 2, 0);
-pon('reja', 'metal', 1, .5); pon('baranda', 'metal', 1, .5); pon('malla', 'metal', 1, .5); pon('pintura', 'concreto', 4, 1); pon('vitral', 'metal', 2, 0); pon('trasluz', 'metal', 2, 0); pon('seto', 'metal', 2, 0); pon('reloj', 'metal', 2, 0); pon('interior', 'metal', 2, 0); pon('panel', 'metal', 2, 0); pon('butaca', 'metal', 2, 0); pon('mural', 'concreto', 4, 1); for (let i = 0; i < 16; i++) TAB[M.fachada + i] = [MAT.aplanado[0], 4, 1]; TAB.forEach(t => { if (t[2] && t[2] < .2) t[2] = 1; });
+pon('ventana', 'metal', 2, 0); pon('cortina', 'metal', 2, 1); pon('porton', 'metal', 2, 1); pon('letrero', 'metal', 2, 0); pon('vial', 'asfalto', 4, 1); pon('vidrio', 'metal', 2, 0); pon('liso', 'metal', 2, 0); pon('agua', 'metal', 2, 0);
+pon('reja', 'metal', 1, .5); pon('baranda', 'metal', 1, .5); pon('malla', 'metal', 1, .5); pon('pintura', 'concreto', 4, 1); pon('vitral', 'metal', 2, 0); pon('trasluz', 'metal', 2, 0); pon('seto', 'metal', 2, 0); pon('reloj', 'metal', 2, 0); pon('interior', 'metal', 2, 0); pon('panel', 'metal', 2, 0); pon('butaca', 'metal', 2, 0); pon('mural', 'concreto', 4, 1); for (let i = 0; i < 16; i++) TAB[M.fachada + i] = [MAT.aplanado[0], 4, 1]; TAB.forEach(t => { if (t[2] && t[2] < .2) t[2] = 1; }); TAB[M.metal] = [18, 2, .3];
 export const TABLA = `const vec3 TAB[${nm}]=vec3[${nm}](${TAB.map(t => `vec3(${t[0]}.,${(1 / t[1]).toFixed(5)},${t[2].toFixed(2)})`).join(',')});`;
 
 export const VS_BLOQUE = CUADRO + `
@@ -162,7 +162,7 @@ void main(){
 #endif
  if(tex){ float fl=smoothstep(60.,20.,dist)*.6+.4; S.n=normalize(F*vec3(nt.xy*fl,1.)); }
  // lluvia: todo lo que mira al cielo se moja; charcos en lo plano
- float moj=cli.x*smoothstep(-.2,.5,N.y+.3*ma.b)*step(.3,vAO); if(moj>0.&&S.cl!=3){ float po=m<24&&piso?smoothstep(.62-.3*cli.z,.70-.3*cli.z,ma.a+.10*(1.-h))*cli.z*step(.97,N.y):0.; S.al*=mix(1.,.55,moj*(1.-S.me)*step(S.ax,.5)); S.ru=mix(S.ru,mix(S.ru*.45,.04,po),moj); vec3 np=N; if(po>.01&&cli.y>.0){ vec2 q=(vR.xz+cam.xz)*2.2; vec2 g=vec2(0); for(int i=0;i<2;i++){ vec2 c=floor(q),f=fract(q)-.5; float r=h21(c+float(i)*17.),t=fract(cam.w*1.4+r); float d=length(f); g+=f/max(d,.01)*sin(d*40.-t*26.)*exp(-d*7.)*(1.-t)*cli.y; q=q*1.37+3.1; } np=normalize(vec3(g.x*.22,1.,g.y*.22)); } S.n=normalize(mix(S.n,np,po*moj)); S.ax=max(S.ax,moj*(.35+.65*po)); if(S.cl==0) S.cl=2; }
+ float moj=cli.x*smoothstep(-.2,.5,N.y+.3*ma.b)*step(.3,vAO); if(moj>0.&&S.cl!=3){ float po=m<24&&piso?smoothstep(.62-.17*cli.z,.69-.17*cli.z,ma.a+.10*(1.-h))*cli.z*step(.97,N.y)*(m==4||m==22?.22:1.):0.; S.al*=mix(1.,.55,moj*(1.-S.me)*step(S.ax,.5)); S.ru=mix(S.ru,mix(S.ru*.45,.04,po),moj); vec3 np=N; if(po>.01&&cli.y>.0){ vec2 q=(vR.xz+cam.xz)*2.2; vec2 g=vec2(0); for(int i=0;i<2;i++){ vec2 c=floor(q),f=fract(q)-.5; float r=h21(c+float(i)*17.),t=fract(cam.w*1.4+r); float d=length(f); g+=f/max(d,.01)*sin(d*40.-t*26.)*exp(-d*7.)*(1.-t)*cli.y; q=q*1.37+3.1; } np=normalize(vec3(g.x*.22,1.,g.y*.22)); } S.n=normalize(mix(S.n,np,po*moj)); S.ax=max(S.ax,moj*(.35+.65*po)); if(S.cl==0) S.cl=2; }
  if(S.cl==0) S.ax=0.;
  salida(S.al,S.n,S.ru,S.me,S.ao,S.em,S.ax,S.cl); }`;
 

@@ -1,5 +1,5 @@
 // Particulas simuladas en la GPU con transform feedback: humo, polvo, chispas, hojas, agua y salpicaduras; y lluvia sin estado.
-import { gl, prog, usar } from './gl.js';
+import { gl, prog, usar, pantalla, VS_PANT } from './gl.js';
 import { CUADRO } from './sombreado.js';
 import { ATM } from './cielo.js';
 export const TIPO = { humo: 0, polvo: 1, chispa: 2, hoja: 3, agua: 4, gota: 5, llanta: 6 };
@@ -22,11 +22,15 @@ const FS = CUADRO + AER + `in vec2 vU; in vec3 vR; flat in vec4 vP; flat in floa
  if(a<.004) discard; if(hor.y>.01) col+=(t==2?0.:.02)*hor.y; vec4 ae=aerea(gl_FragCoord.xy*res.zw,di/1000.); o=vec4((min(col,vec3(600.))*ae.a+ae.rgb)*a,a); }`;
 // lluvia: cada gota vive en una caja que envuelve a la camara; su posicion sale de un hash y del tiempo
 const VS_L = CUADRO + `uniform vec4 uCa; uniform vec4 uTe[4]; uniform int uNt; out vec2 vU; flat out float vA; out vec3 vR; void main(){ vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; float id=float(gl_InstanceID); vec3 h=h13(id*.731+uCa.w*91.); float S=uCa.x,H=uCa.y,v=8.6+2.4*h.y; vec3 vel=vec3(vie.x*cli.w*3.2,-v,vie.y*cli.w*3.2); vec3 p=h*vec3(S,H,S)+vel*mod(cam.w,600.); p-=cam.xyz; p=mod(p,vec3(S,H,S))-vec3(S,H,S)*.5; p.y+=H*.12; vec3 w=p+cam.xyz; float tap=1.; for(int i=0;i<uNt;i++){ vec4 t=uTe[i]; if(length(w.xz-t.xz)<t.w&&w.y<t.y) tap=0.; }
- vec3 d=normalize(vel-dcam.xyz/max(dcam.w,1e-3)*.8),la=normalize(cross(d,normalize(p))); float z=max(length(p),.3),an=uCa.z,mi=z*ext.x*res.w*1.1,g=max(an,mi); vA=an/g*smoothstep(S*.5,S*.3,length(p.xz))*smoothstep(.35,1.3,z)*tap*cli.y; vU=q; vR=p+la*q.x*g+d*q.y*(.15+.17*h.z); gl_Position=vA<.01?vec4(2.,2.,2.,1.):VP*vec4(vR,1.); }`;
-const FS_L = CUADRO + `in vec2 vU; flat in float vA; in vec3 vR; uniform sampler2D tEnv; out vec4 o; void main(){ vec3 d=normalize(vR); vec3 c=textureLod(tEnv,octE(vec3(d.x,abs(d.y)*.5+.25,d.z)),4.).rgb*1.25+hor.y*.12*vec3(1.,.9,.75); float a=vA*.85*(1.-vU.x*vU.x)*(1.-vU.y*vU.y); o=vec4(c*a*1.15,a*.6); }`;
+ vec3 d=normalize(vel-dcam.xyz/max(dcam.w,1e-3)*.8),la=normalize(cross(d,normalize(p))); float z=max(length(p),.3),an=uCa.z,mi=z*ext.x*res.w*1.1,g=max(an,mi); vA=an/g*smoothstep(S*.5,S*.3,length(p.xz))*smoothstep(.35,1.3,z)*tap*cli.y; vU=q; vR=p+la*q.x*g+d*q.y*(.15+.17*h.z); gl_Position=vA<.01?vec4(2.,2.,2.,1.):VPn*vec4(vR,1.); }`;
+const FS_L = CUADRO + `in vec2 vU; flat in float vA; in vec3 vR; uniform sampler2D tEnv,tZ; uniform vec2 uPx; out vec4 o; void main(){ float zs=textureLod(tZ,gl_FragCoord.xy*uPx,0.).r,zg=dot(vR,-vec3(VM[0].z,VM[1].z,VM[2].z)); if(zg>zs) discard; vec3 d=normalize(vR); vec3 c=textureLod(tEnv,octE(vec3(d.x,abs(d.y)*.5+.35,d.z)),4.).rgb*1.7+hor.y*.12*vec3(1.,.9,.75); float a=vA*(1.-vU.x*vU.x)*(1.-vU.y*vU.y); o=vec4(c*a,a*.75); }`;
+// cortina de lluvia lejana: tres cilindros con trazos que caen y se ladean con el viento
+const FS_CO = CUADRO + `in vec2 uv; uniform sampler2D tZ,tEnv; uniform vec4 uCo; out vec4 o; void main(){ vec3 e=vec3((uv*2.-1.)*ext.x*vec2(ext.y,1.),-1.),d=normalize(e*mat3(VM)); float z=textureLod(tZ,uv,0.).r*length(e),hl=max(length(d.xz),.06),an=atan(d.x,-d.z),a=0.; vec2 w=vec2(vie.x,vie.y)*cli.w*3.2; float la=dot(w,vec2(cos(an),sin(an)))/9.5;
+ for(int i=int(uCo.x);i<3;i++){ float D=i==0?9.:i==1?21.:52.,de=i==0?7.:i==1?4.5:3.; if(z<D) continue; float y=d.y/hl*D,u=(an*D-y*la)*de,id=floor(u),fx=fract(u)-.5; float r=h21(vec2(id,float(i)*31.+2.)),v=8.4+2.4*r,P=2.6+1.6*h21(vec2(id,float(i)+9.)); float q=(y+cam.y*.0+mod(cam.w,600.)*v)/P+r*37.,j=floor(q),f=q-j; if(h21(vec2(id+j*17.,float(i)*7.+j))>uCo.y) continue; float an2=.035*de*.5,px=D*ext.x*uCo.w*de*1.2,wd=max(an2*.35,px),L=(.3+.4*r)/P; a+=smoothstep(wd,0.,abs(fx+(r-.5)*.6))*smoothstep(0.,.25*L,f)*smoothstep(L,.5*L,f)*min(1.,an2*.35/px*1.6)*(i==0?.5:i==1?.62:.75)*smoothstep(.985,.9,abs(d.y)); }
+ a=min(a*cli.y,.8); if(a<.004) discard; vec3 c=textureLod(tEnv,octE(vec3(d.x,abs(d.y)*.5+.35,d.z)),4.).rgb*1.55+hor.y*.05*vec3(1.,.9,.75); o=vec4(c*a,a*.8); }`;
 
 export function crearParticulas(R, W, cal) {
-  const N = cal.part ?? 6000, P = { sim: prog('particulas-paso', VS_SIM, '', { tf: ['oA', 'oB', 'oC'] }), dib: prog('particulas', VS, FS), llu: prog('lluvia', VS_L, FS_L) }, d0 = new Float32Array(N * 12); for (let i = 0; i < N; i++) d0[i * 12 + 3] = -1;
+  const N = cal.part ?? 6000, P = { sim: prog('particulas-paso', VS_SIM, '', { tf: ['oA', 'oB', 'oC'] }), dib: prog('particulas', VS, FS), llu: prog('lluvia', VS_L, FS_L), cor: prog('cortina', VS_PANT, FS_CO) }, d0 = new Float32Array(N * 12); for (let i = 0; i < N; i++) d0[i * 12 + 3] = -1;
   const bu = [0, 1].map(() => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d0, gl.DYNAMIC_COPY); return b; }), va = k => bu.map(b => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 48, i * 16); gl.vertexAttribDivisor(i, k); } return v; }), vSim = va(0), vDib = va(1), vacio = gl.createVertexArray(); gl.bindVertexArray(null); const tf = gl.createTransformFeedback();
   const uA = new Float32Array(NE * 4), uB = new Float32Array(NE * 4), uC = new Float32Array(NE * 4), uAc = new Float32Array(NE); let n = 0, tot = 0, cab = 0, k = 0, sem = 0, vivas = 0; const Q = { n: 0, lluviaN: cal.gotas ?? 16000 };
   /** emite cuantas particulas (puede ser fraccion) desde p con velocidad v */
@@ -36,7 +40,8 @@ export function crearParticulas(R, W, cal) {
   });
   R.delante.push((ctx, u) => {
     gl.disable(gl.CULL_FACE); if (vivas > -1) { usar(P.dib, { tZ: u.tZ, tEnv: u.tEnv, tAp: u.tAp, tMa: R.mats.M }); gl.bindVertexArray(vDib[k]); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N); }
-    if (R.lluvia > .02) { const c = ctx.cam, T = R.cuartos.filter(q => Math.hypot(q[0] - c.x, q[2] - c.z) < q[5] + 30).slice(0, 4), te = new Float32Array(16); T.forEach((q, i) => te.set([q[0], q[1] + q[7], q[2], q[5]], i * 4)); gl.bindVertexArray(vacio); for (const [S, H, an, s, f] of [[13, 9, .0016, 1, .4], [46, 26, .0032, 2, .6]]) { usar(P.llu, { tEnv: u.tEnv, uCa: [S, H, an, s], uTe: te, uNt: R.techado ? 0 : T.length }); if (!(R.techado && S < 20)) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Math.round(Q.lluviaN * f * Math.min(1, R.lluvia))); } }
     gl.bindVertexArray(null); gl.enable(gl.CULL_FACE);
-  }); return Q;
+  });
+  // la lluvia va despues del filtro temporal, a resolucion completa, para que los trazos queden nitidos
+  R.encima.push((ctx, u, px, py) => { gl.disable(gl.CULL_FACE); if (R.lluvia > .02) { const c = ctx.cam, T = R.cuartos.filter(q => Math.hypot(q[0] - c.x, q[2] - c.z) < q[5] + 30).slice(0, 4), te = new Float32Array(16); T.forEach((q, i) => te.set([q[0], q[1] + q[7], q[2], q[5]], i * 4)); pantalla(P.cor, { tZ: u.tZ, tEnv: u.tEnv, uCo: [R.techado ? 1 : 0, .25 + .5 * R.lluvia, 0, py] }); gl.bindVertexArray(vacio); for (const [S, H, an, s, f] of [[13, 9, .0016, 1, .4], [46, 26, .0032, 2, .6]]) { usar(P.llu, { tEnv: u.tEnv, tZ: u.tZ, uPx: [px, py], uCa: [S, H, an, s], uTe: te, uNt: R.techado ? 0 : T.length }); if (!(R.techado && S < 20)) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Math.round(Q.lluviaN * f * Math.min(1, R.lluvia))); } } gl.bindVertexArray(null); gl.enable(gl.CULL_FACE); }); return Q;
 }

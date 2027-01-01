@@ -3,7 +3,7 @@ import { lim, acerca } from './mate.js';
 import { X0, Z0, CH } from './datos.js';
 export const CLIMAS = {
   despejado: { n: 'Despejado', cob: .14, llu: 0, moj: 0, cha: 0, nie: 0, vie: .28 }, nubes: { n: 'Nubes sueltas', cob: .43, llu: 0, moj: 0, cha: 0, nie: 0, vie: .38 }, nublado: { n: 'Nublado', cob: .8, llu: 0, moj: 0, cha: 0, nie: .012, vie: .42 },
-  lluvia: { n: 'Lluvia', cob: .94, llu: .62, moj: 1, cha: .75, nie: .03, vie: .5 }, tormenta: { n: 'Tormenta', cob: 1, llu: 1, moj: 1, cha: 1, nie: .055, vie: .95 }, neblina: { n: 'Neblina', cob: .62, llu: 0, moj: .3, cha: 0, nie: .5, vie: .1 },
+  lluvia: { n: 'Lluvia', cob: .94, llu: .62, moj: 1, cha: .75, nie: .03, vie: .5 }, tormenta: { n: 'Tormenta', cob: 1, llu: 1, moj: 1, cha: 1, nie: .055, vie: .95 }, neblina: { n: 'Neblina', cob: .62, llu: 0, moj: .3, cha: 0, nie: .62, vie: .1 },
 };
 export function crearClima(R) {
   const C = { id: 'nubes', t: 8 }; C.pon = (id, ya) => { C.id = id; if (ya) { aplica(1e9); R.cieloYa = true; } }; const aplica = dt => { const q = CLIMAS[C.id], f = (a, b, k) => acerca(a, b, k, dt); R.cielo.cob = f(R.cielo.cob, q.cob, .16); R.lluvia = f(R.lluvia, q.llu, .3); if (R.lluvia < .004 && !q.llu) R.lluvia = 0; R.mojado = f(R.mojado, q.moj, q.moj > R.mojado ? .22 : .022); R.charcos = f(R.charcos, q.cha, q.cha > R.charcos ? .05 : .018); R.neblina = f(R.neblina, q.nie, .2); R.viento[2] = f(R.viento[2], q.vie, .4); };

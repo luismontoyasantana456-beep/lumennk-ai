@@ -4,9 +4,10 @@ import { abrirBase, Terreno, leerBloque, inflar, CH, X0, Z0, sobre } from './dat
 import { Malla, M } from './geo.js';
 import { suelo, vialidad, puentes, elev } from './suelo.js';
 import { edificio, UTILES } from './edificios.js';
-import { barda, objeto, semaforos } from './calle.js';
+import { libraTorres, barda, objeto, semaforos } from './calle.js';
 import { pintaLetrero } from './rotulos.js';
 import { extrasLugar, arregla } from './lugares.js';
+import { jardines } from './jardines.js';
 import { azar, hash2 } from './mate.js';
 let B, T; const SW = 256, SH = 64; let lz, cx2;
 const GR = new Uint8Array(256); GR[M.baranda] = GR[M.reja] = GR[M.malla] = GR[M.hoja] = 1; GR[M.vial] = 2;
@@ -21,10 +22,10 @@ export function usarBase(b, t) { B = b; T = t; }
 
 export function bloque(R, cx, cz, lod) {
   const ox = X0 + cx * CH, oz = Z0 + cz * CH; let lo = 1e9; for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) lo = Math.min(lo, T.y(ox + i * 32, oz + j * 32)); const yb = Math.floor(lo), yS = (x, z) => T.y(ox + x, oz + z) + .15 - yb;
-  arregla(R, ox, oz); despeja(R, B, ox, oz); const S = { lod, yb, tr: [] }, m = lod < 2 ? suelo(R, T, cx, cz, yb, lod) : new Malla(4096), niS = m.ni, circ = [], luces = [], cub = [], topes = [], C = { m, T, ox, oz, yb, lod, letreros: [], cub, circ, luces, B, cx, cz, yS, muros: [], muh: [], arb: [], chor: [], cuar: [], R, U: UTILES };
+  arregla(R, ox, oz); despeja(R, B, ox, oz); if (lod < 2) libraTorres(R, B, cx, cz, ox, oz); const S = { lod, yb, tr: [] }, m = lod < 2 ? suelo(R, T, cx, cz, yb, lod) : new Malla(4096), niS = m.ni, circ = [], luces = [], cub = [], topes = [], C = { m, T, ox, oz, yb, lod, letreros: [], cub, circ, luces, B, cx, cz, yS, muros: [], muh: [], arb: [], chor: [], cuar: [], R, U: UTILES };
   for (const e of R.edif) edificio(e, C);
   extrasLugar(C, R);
-  if (lod < 2) { puentes(m, B, T, cx, cz, yb, lod, cub); peatonales(m, B, T, cx, cz, yb, lod, cub, circ); const r = azar(cx * 91 + cz * 7); for (const b of R.bardas) barda(m, b, yS, lod, r); R.obj.forEach((o, i) => objeto(m, o, yS, lod, luces, circ, azar(hash2(Math.round((ox + o[0]) * 8), Math.round((oz + o[1]) * 8))))); semaforos(m, B, T, cx, cz, yb, ox, oz, circ, lod); }
+  if (lod < 2) { puentes(m, B, T, cx, cz, yb, lod, cub); peatonales(m, B, T, cx, cz, yb, lod, cub, circ); const r = azar(cx * 91 + cz * 7); for (const b of R.bardas) barda(m, b, yS, lod, r); R.obj.forEach((o, i) => objeto(m, o, yS, lod, luces, circ, azar(hash2(Math.round((ox + o[0]) * 8), Math.round((oz + o[1]) * 8))))); jardines(C, R); semaforos(m, B, T, cx, cz, yb, ox, oz, circ, lod); }
   if (!lod) vialidad(m, topes, B, T, cx, cz, yb);
   // ordenar triangulos por grupo (opaco, recortado, pintura, suelo) y por celda para descartar lo que no se ve
   const nc = lod ? lod > 1 ? 1 : 2 : 4, NC = nc * nc, tc = CH / nc, id = m.ind, p = m.p, n = m.ni, cub_ = new Int32Array(4 * NC + 1), lla = new Uint8Array(n / 3), caj = new Float32Array(4 * NC * 8); for (let i = 0; i < 4 * NC; i++) { caj[i * 8 + 2] = caj[i * 8 + 3] = caj[i * 8 + 4] = 1e9; caj[i * 8 + 5] = caj[i * 8 + 6] = caj[i * 8 + 7] = -1e9; }

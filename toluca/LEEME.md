@@ -15,6 +15,15 @@ python3 -m http.server 8000
 
 y entra a `http://localhost:8000`. Opciones en la dirección: `?q=baja`, `media`, `alta` o `ultra`.
 
+## Un solo archivo HTML
+
+Para tener todo el juego en un archivo de unos 21 MB que se abre con doble clic, sin servidor ni internet:
+
+```
+npm i esbuild
+node toluca/herramientas/unhtml.mjs Ruta-Toluca.html node_modules/esbuild/lib/main.js
+```
+
 ## Qué hay en cada carpeta
 
 | Ruta | Contenido |

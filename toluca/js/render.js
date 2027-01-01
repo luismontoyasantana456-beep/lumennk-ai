@@ -43,7 +43,9 @@ const FS_VOLU = CUADRO + SOMBRA + LUCES + `in vec2 uv; uniform sampler2D tZ; uni
 void main(){ float z=textureLod(tZ,uv,0.).r; vec3 d=vec3((uv*2.-1.)*ext.x*vec2(ext.y,1.),-1.)*mat3(VM); float l=length(d); d/=l; float tm=min(z*l,160.),n=ignT(gl_FragCoord.xy),T=1.; vec3 L=vec3(0); const int N=12; float c=dot(d,sol.xyz),fa=mix(fm(c,.72),fm(c,-.2),.3); float t0=0.; for(int i=0;i<N;i++){ float a=(float(i)+1.)/float(N),t1=tm*a*a; float t=mix(t0,t1,n),dt=t1-t0; t0=t1; vec3 p=d*t; float y=p.y+cam.y-uNie.y; float de=uNie.x*exp(-max(y,0.)/14.)*(1.+cli.y*1.5); float s=sombra(p,vec3(0,1,0),t,n,0,2); vec3 S=solC.rgb*fa*s; if(hor.y>.0) S+=lucesV(p)*.09; L+=T*S*de*dt; T*=exp(-de*dt); } o=vec4(L,T); }`;
 
 const FS_LUZ = CUADRO + `#define PI 3.14159265
-uniform sampler2D tG0,tG1,tG2,tD,tAO,tZ,tSsr,tVo,tEnv,tSomN,tAp; uniform vec3 uSomC; uniform float uCs; in vec2 uv; flat in vec3 sh[9]; out vec4 o;
+uniform sampler2D tG0,tG1,tG2,tD,tAO,tZ,tSsr,tVo,tEnv,tSomN,tAp; uniform vec3 uSomC; uniform float uCs; uniform vec4 uIa[8],uIb[8],uIc[8]; uniform int uIn; in vec2 uv; flat in vec3 sh[9]; out vec4 o;
+// volumenes interiores: a=centro,semilargo | b=eje xz,semiancho,semialto | c=luz artificial,fraccion de luz de dia
+float interior(vec3 p,vec3 n,out vec3 e){ float w=0.; e=vec3(0); float lo=dot(sh[0],vec3(.0846,.141,.0564)); for(int i=0;i<uIn;i++){ vec3 q=p-uIa[i].xyz; vec2 u=uIb[i].xy; vec3 l=abs(vec3(dot(q.xz,u),q.y,dot(q.xz,vec2(-u.y,u.x))))-vec3(uIa[i].w,uIb[i].w,uIb[i].z); float k=clamp(-l.x/2.5,0.,1.)*clamp(-l.z/.12,0.,1.)*clamp(-l.y/.25,0.,1.); if(k>w){ w=k; e=(vec3(1.03,1.,.94)*lo*uIc[i].a*1.15+uIc[i].rgb)*(.9+.22*n.y+.1*abs(n.x)); } } return w; }
 ` + SOMBRA + LUCES + ATM.slice(ATM.indexOf('vec4 aerea(')) + `
 vec3 irr(vec3 n){ vec3 e=sh[0]*.282095+sh[1]*.488603*n.y+sh[2]*.488603*n.z+sh[3]*.488603*n.x+sh[4]*1.092548*n.x*n.y+sh[5]*1.092548*n.y*n.z+sh[6]*.315392*(3.*n.z*n.z-1.)+sh[7]*1.092548*n.x*n.z+sh[8]*.546274*(n.x*n.x-n.y*n.y); return max(e,vec3(0)); }
 vec2 dfg(float nv,float r){ vec4 k=r*vec4(-1,-.0275,-.572,.022)+vec4(1,.0425,1.04,-.04); float a=min(k.x*k.x,exp2(-9.28*nv))*k.x+k.y; return vec2(-1.04,1.04)*a+k.zw; }
@@ -55,13 +57,13 @@ void main(){ float d=textureLod(tD,uv,0.).r; if(esCielo(d)) discard; vec3 p=punt
  vec3 f0=mix(vec3(cl==3?.055:cl==2?.03+.02*ax:.04),al,me),df=al*(1.-me); vec3 L=sol.xyz; float nl=dot(n,L); float cs=1.; { vec2 q=(p.xz+cam.xz-uSomC.xz)/24000.+.5; cs=mix(1.,textureLod(tSomN,q,0.).r,uCs); } vec3 lu=solC.rgb*cs; vec3 C=vec3(0);
  float sm=1.; bool fol=cl==1; if(nl>0.||fol){ sm=sombra(p,fol?L:n,di,no,hor.w>.5?10:6,hor.w>.5?14:8);
   if(sm>.01&&di<60.&&!fol){ vec3 q=p+n*(.01+.002*di); float l=min(.35+.012*di,1.); for(int i=0;i<8;i++){ vec3 w=q+L*l*(float(i)+no)/8.; vec4 s=VPn*vec4(w,1.); vec2 u=s.xy/s.w*.5+.5; float zz=lineal(textureLod(tD,u,0.).r),df2=s.w-zz; if(df2>.015+.002*di&&df2<.35){ sm*=smoothstep(40.,60.,di); break; } } } }
- vec3 E=irr(n); E=mix(E,vec3(dot(E,vec3(.3,.5,.2)))*vec3(1.05,1.,.95),.42)*1.12; 
+ vec3 E=irr(n); E=mix(E,vec3(dot(E,vec3(.3,.5,.2)))*vec3(1.05,1.,.95),.42)*1.12; vec3 Ei=vec3(0); float wi=uIn>0?interior(p,n,Ei):0.; if(wi>0.) E=mix(E,Ei,wi); 
  if(cl==3){ C+=al*E*.34*aoT+al*lu*max(nl,0.)*sm*.035; } else if(fol){ float w=clamp(nl*.75+.25,0.,1.); float tr=pow(clamp(dot(-v,L),0.,1.),4.)*1.2+.38*clamp(-nl+.3,0.,1.); C+=df/PI*lu*sm*(w*.95+tr*ax*vec3(1.05,1.15,.45)); C+=df/PI*(E*.75+irr(-n)*.3*ax)*aoT; } else { vec3 oc=vec3(aoT); oc=max(oc,((2.0404*al-.3324)*aoT+(-4.7951*al+.6417))*aoT*aoT+(2.7552*al+.6903)*aoT)*.6+oc*.4; C+=df/PI*(lu*max(nl,0.)*sm+E*oc); }
  // brillo directo
  float aL=max(ru*ru,.0025); if(nl>0.&&sm>0.){ vec3 h=normalize(L+v); float nh=clamp(dot(n,h),0.,1.),vh=clamp(dot(v,h),0.,1.); float a2=aL*aL,de=nh*nh*(a2-1.)+1.,D=a2/(PI*de*de); vec3 F=f0+(1.-f0)*pow(1.-vh,5.); C+=lu*nl*sm*min(D,1800.)*vis(nl,nv,aL)*F*(fol?.35:1.); }
  // ambiente especular
- vec3 r=reflect(-v,n); vec2 ab=dfg(nv,ru); vec3 sp=f0*ab.x+ab.y; float lo=sqrt(ru)*6.5; vec3 en=textureLod(tEnv,octE(normalize(mix(r,n,ru*ru))),lo).rgb; float so=clamp(pow(nv+aoT,exp2(-16.*ru-1.))-1.+aoT,0.,1.); if(cl!=3) so*=mix(1.,.55,ru); if(r.y<0.&&cl==3) en*=.8; vec3 es=en*so; es=es*(1.-re.a)+re.rgb; C+=es*sp;
- if(cl==2){ float fc=(.04+.96*pow(1.-nv,5.))*ax; vec3 cn=textureLod(tEnv,octE(r),1.).rgb*so*(1.-re.a)+re.rgb; C=C*(1.-fc)+cn*fc; }
+ vec3 r=reflect(-v,n); vec2 ab=dfg(nv,ru); vec3 sp=f0*ab.x+ab.y; float lo=sqrt(ru)*6.5; vec3 en=textureLod(tEnv,octE(normalize(mix(r,n,ru*ru))),lo).rgb; if(wi>0.) en=mix(en,Ei*.3,wi); float so=clamp(pow(nv+aoT,exp2(-16.*ru-1.))-1.+aoT,0.,1.); if(cl!=3) so*=mix(1.,.55,ru); if(r.y<0.&&cl==3) en*=.8; vec3 es=en*so; es=es*(1.-re.a)+re.rgb; C+=es*sp;
+ if(cl==2){ float fc=(.04+.96*pow(1.-nv,5.))*ax; vec3 cn=mix(textureLod(tEnv,octE(r),1.).rgb,Ei*.3,wi)*so*(1.-re.a)+re.rgb; C=C*(1.-fc)+cn*fc; }
  float em=exp2(c.g*10.)-1.; C+=al*em;
  if(hor.y>.0) C+=lucesD(p,n,v,df,f0,max(ru,.12),fol?ax:0.)*hor.y*mix(.45,1.,aoT);
  vec4 ae=aerea(uv,di/1000.); C=C*ae.a+ae.rgb+vec3(0.);
@@ -118,6 +120,8 @@ export function crearRender(lienzo, cal) {
   const exA = [0, 1].map(() => tex({ f: 'rgba16f', w: 1, h: 1, lin: false })), exF = exA.map(t => fbo([t])); let ex = 0;
   // luces puntuales: rejilla de 12 m alrededor de la camara
   const GN = 64, CE = 12, MAXL = 680, lD = new Float32Array(MAXL * 12), lG = new Uint16Array(GN * 3 * GN * 4), tLd = gl.createTexture(), tLg = gl.createTexture(); for (const [t, f, w, h] of [[tLd, gl.RGBA32F, MAXL * 3, 1], [tLg, gl.RGBA16UI, GN * 3, GN]]) { gl.activeTexture(gl.TEXTURE15); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, f, w, h); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); } const LD = { t: tLd, b: gl.TEXTURE_2D }, LG = { t: tLg, b: gl.TEXTURE_2D }; let orL = [0, 0];
+  // interiores: [x,y,z, ejeX,ejeZ, semilargo,semiancho,semialto, dia, r,g,b] en el mundo; usa los 8 mas cercanos
+  R.cuartos = []; const cA = new Float32Array(32), cB = new Float32Array(32), cC = new Float32Array(32), cuar = cam => { const L = R.cuartos.map(q => [Math.hypot(Math.max(0, Math.hypot(q[0] - cam.x, q[2] - cam.z) - q[5])), q]).filter(a => a[0] < 160).sort((a, b) => a[0] - b[0]).slice(0, 8); L.forEach(([, q], i) => { cA.set([q[0] - cam.x, q[1] - cam.y, q[2] - cam.z, q[5]], i * 4); cB.set([q[3], q[4], q[6], q[7]], i * 4); cC.set([q[9], q[10], q[11], q[8]], i * 4); }); return { uIa: cA, uIb: cB, uIc: cC, uIn: L.length }; };
   let T = null, W = 0, H = 0, w = 0, h = 0, hist = 0;
   const soltar = () => { if (!T) return; for (const k in T) { const q = T[k]; (Array.isArray(q) ? q : [q]).forEach(x => x.f && typeof x.f === 'object' ? borrarFbo(x) : x.t ? borrarTex(x) : 0); } T = null; };
   R.tam = (nW, nH, esc = R.esc) => {
@@ -168,7 +172,7 @@ export function crearRender(lienzo, cal) {
     pantalla(P.prof, { tD: T.d }, T.fZ); const lu = { tLd: LD, tLg: LG, uLg: [orL[0] - cam.x, orL[1] - cam.z, CE, GN] }, sm = { tSo: so, tSc: conSampler(so, sComp), uTs: cal.som };
     if (cal.ao) { pantalla(P.ao, { tZ: T.z, tG1: T.g1, uN: cal.ao }, T.fA0); pantalla(P.aob, { tA: T.ao0, tZ: T.z }, T.fA); }
     if (cal.ssr && !R.corte) pantalla(P.ssr, { tZ: T.z, tG1: T.g1, tG2: T.g2, tHist: T.h[hist] }, T.fR); const vol = cal.vol || R.neblina > .002 || lam > .05; if (vol) pantalla(P.vol, { ...sm, ...lu, tZ: T.z, uNie: [.0009 + R.neblina * .02 + noc * .0009, R.pisoY || cam.y] }, T.fVo);
-    const uc = C.uniformes(), vo = vol ? T.vo : neg, ssr = cal.ssr && !R.corte ? T.ssr : cero; pantalla(P.luz, { tG0: T.g0, tG1: T.g1, tG2: T.g2, tD: T.d, tAO: cal.ao ? T.ao : bla, tZ: T.z, tSsr: ssr, tVo: vo, tEnv: uc.tEnv, tSH: uc.tSH, tSomN: uc.tSomN, tAp: uc.tAp, uSomC: [C.somC[0], 0, C.somC[1]], uCs: 1, ...sm, ...lu }, T.fC);
+    const uc = C.uniformes(), vo = vol ? T.vo : neg, ssr = cal.ssr && !R.corte ? T.ssr : cero; pantalla(P.luz, { tG0: T.g0, tG1: T.g1, tG2: T.g2, tD: T.d, tAO: cal.ao ? T.ao : bla, tZ: T.z, tSsr: ssr, tVo: vo, tEnv: uc.tEnv, tSH: uc.tSH, tSomN: uc.tSomN, tAp: uc.tAp, uSomC: [C.somC[0], 0, C.somC[1]], uCs: 1, ...cuar(cam), ...sm, ...lu }, T.fC);
     // cielo donde no hay geometria
     destino(T.fCd); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.EQUAL); gl.depthRange(0, 1); pantalla(P.fondo, { ...uc, tVo: vo }); gl.depthFunc(cap.rz ? gl.GEQUAL : gl.LEQUAL);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); for (const f of R.delante) f(ctx, { ...lu, tEnv: uc.tEnv, tSH: uc.tSH, tAp: uc.tAp, tZ: T.z }); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);

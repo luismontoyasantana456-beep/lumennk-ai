@@ -42,9 +42,9 @@ export function crearMundo(R, cal) {
     if (d.letD) { const v = new Uint8Array(d.v); S.esp = []; gl.activeTexture(gl.TEXTURE15); gl.bindTexture(tLe.b, tLe.t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); d.let.forEach((k, i) => { const e = libres.length ? libres.pop() : 0; if (e) { S.esp.push(e); for (let n = 0; n < 5; n++) { const w = 256 >> n, h = 64 >> n; gl.texSubImage3D(tLe.b, n, (e & 7) * w, ((e & 255) >> 3) * h, e >> 8, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, d.letD[n], i * w * h * 4); } } const lu = hash2(k, b.k) % 10 < 6 ? 255 : 0; for (let j = 0; j < 4; j++) { const o = (k + j) * 20 + 12; v[o] = e & 255; v[o + 1] = e >> 8; v[o + 2] = lu; } }); W.letras = libres.length; }
     S.va = gl.createVertexArray(); gl.bindVertexArray(S.va); S.bv = bufer(new Uint8Array(d.v)); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.SHORT, false, paso, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, paso, 8); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, paso, 12); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 2, gl.SHORT, false, paso, 16); S.bi = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, S.bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(d.i), gl.STATIC_DRAW); gl.bindVertexArray(null); S.bytes = d.v.byteLength + d.i.byteLength;
     if (d.cab && d.cab.length) { S.nc2 = d.cab.length / 7; const o = new Float32Array(S.nc2 * 8); for (let i = 0; i < S.nc2; i++) { o[i * 8] = d.cab[i * 7]; o[i * 8 + 1] = d.cab[i * 7 + 1]; o[i * 8 + 2] = d.cab[i * 7 + 2]; o[i * 8 + 3] = d.cab[i * 7 + 6]; o[i * 8 + 4] = d.cab[i * 7 + 3]; o[i * 8 + 5] = d.cab[i * 7 + 4]; o[i * 8 + 6] = d.cab[i * 7 + 5]; } S.bc = bufer(o); }
-    if (!l) b.fis = { yb: d.yb, seg: d.seg, circ: d.circ, cub: d.cub, sup: d.sup, topes: d.topes, rej: null }; W.listos++; if (W.alSubir) W.alSubir(b, S);
+    if (!l) b.cua = d.cuar; if (!l) b.fis = { yb: d.yb, seg: d.seg, circ: d.circ, cub: d.cub, sup: d.sup, topes: d.topes, chor: d.chor, muh: d.muh, rej: null }; W.listos++; if (W.alSubir) W.alSubir(b, S);
   }
-  function soltar(b, l) { const S = b.m[l]; if (!S) return; gl.deleteVertexArray(S.va); gl.deleteBuffer(S.bv); gl.deleteBuffer(S.bi); if (S.bc) gl.deleteBuffer(S.bc); if (S.esp) libres.push(...S.esp); if (W.alSoltar) W.alSoltar(b, S); b.m[l] = null; if (!l) b.fis = null; if (b.ant === S) b.ant = null; }
+  function soltar(b, l) { const S = b.m[l]; if (!S) return; gl.deleteVertexArray(S.va); gl.deleteBuffer(S.bv); gl.deleteBuffer(S.bi); if (S.bc) gl.deleteBuffer(S.bc); if (S.esp) libres.push(...S.esp); if (W.alSoltar) W.alSoltar(b, S); b.m[l] = null; if (!l) { b.fis = null; b.cua = null; } if (b.ant === S) b.ant = null; }
   const dist = (b, x, z) => Math.hypot(Math.max(b.x - x, 0, x - b.x - CH), Math.max(b.z - z, 0, z - b.z - CH));
   /** decide niveles, pide lo que falta y libera lo lejano */
   W.actualizar = (cam, dt) => {
@@ -64,6 +64,7 @@ export function crearMundo(R, cal) {
       if (b.m[0] && b.d > A[0] * 1.3 + 90 && b.ver !== 0 && b.ant !== b.m[0]) soltar(b, 0); if (b.m[1] && b.d > A[1] * 1.2 + 120 && b.ver !== 1 && b.ant !== b.m[1]) soltar(b, 1); if (b.d > A[2] * 1.2 + 200) { for (let l = 0; l < 3; l++) soltar(b, l); W.bloques.delete(b.k); }
     }
     if (cambio) { gl.activeTexture(gl.TEXTURE15); gl.bindTexture(tCob.b, tCob.t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(tCob.b, 0, 0, 0, NX, NZ, gl.RED, gl.UNSIGNED_BYTE, cob); }
+    R.cuartos.length = 0; for (const b of W.bloques.values()) if (b.cua) for (const q of b.cua) R.cuartos.push(q);
     W.orden = [...W.bloques.values()].filter(b => b.ver >= 0).sort((a, b) => a.d - b.d);
   };
   const tramos = (S, g, ox, oy, oz, Pl) => { // junta celdas visibles contiguas

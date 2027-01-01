@@ -3,7 +3,7 @@ import earcut from './earcut.js';
 import { MAT } from './materiales.js';
 export const M = Object.fromEntries(Object.entries(MAT).map(([k, v]) => [k, v[0]]));
 // materiales especiales resueltos en el sombreador
-Object.assign(M, { ventana: 24, cortina: 25, porton: 26, letrero: 27, luz: 28, vial: 29, vidrio: 30, liso: 31, fachada: 32, agua: 48, reja: 49, baranda: 50, hoja: 51, pintura: 52, llanta: 53, cromo: 54, vitral: 55, hule: 56, malla: 57, faro: 58, interior: 59, cartel: 60 });
+Object.assign(M, { ventana: 24, cortina: 25, porton: 26, letrero: 27, luz: 28, vial: 29, vidrio: 30, liso: 31, fachada: 32, agua: 48, reja: 49, baranda: 50, hoja: 51, pintura: 52, llanta: 53, cromo: 54, vitral: 55, hule: 56, malla: 57, faro: 58, interior: 59, reloj: 60, trasluz: 61, seto: 62, panel: 63, butaca: 64 });
 
 export class Malla {
   constructor(n = 2048) { this.cap = n; this.buf = new ArrayBuffer(n * 20); this.v(); this.ind = new Uint32Array(n * 2); this.nv = 0; this.ni = 0; this.mat = 0; this.cr = this.cg = this.cb = 255; this.cs = 0; this.esc = 64; }
@@ -24,11 +24,11 @@ export class Malla {
 
 /** Marco de fachada: u a lo largo (izquierda a derecha visto desde afuera), v altura, d hacia la calle. */
 export class Marco {
-  constructor(m, ax, az, bx, bz, y) { this.m = m; const dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz) || 1; this.L = l; this.x = ax; this.z = az; this.tx = dx / l; this.tz = dz / l; this.nx = -dz / l; this.nz = dx / l; this.y = y; this.ao0 = 2.4; }
+  constructor(m, ax, az, bx, bz, y) { this.m = m; const dx = bx - ax, dz = bz - az, l = Math.hypot(dx, dz) || 1; this.L = l; this.x = ax; this.z = az; this.tx = dx / l; this.tz = dz / l; this.nx = -dz / l; this.nz = dx / l; this.y = y; this.ao0 = 2.4; this.sl = 0; }
   sale(d) { const f = Object.create(Marco.prototype); Object.assign(f, this); f.x += this.nx * d; f.z += this.nz * d; return f; }
-  P(u, v, d = 0) { return [this.x + this.tx * u + this.nx * d, this.y + v, this.z + this.tz * u + this.nz * d]; }
+  P(u, v, d = 0) { return [this.x + this.tx * u + this.nx * d, this.y + v + this.sl * u, this.z + this.tz * u + this.nz * d]; }
   ao(v) { return v < this.ao0 ? .55 + .45 * Math.max(0, v) / this.ao0 : 1; }
-  vt(u, v, d, nu, nv, nd, s, t, ao) { return this.m.vert(this.x + this.tx * u + this.nx * d, this.y + v, this.z + this.tz * u + this.nz * d, this.tx * nu + this.nx * nd, nv, this.tz * nu + this.nz * nd, s, t, ao); }
+  vt(u, v, d, nu, nv, nd, s, t, ao) { return this.m.vert(this.x + this.tx * u + this.nx * d, this.y + v + this.sl * u, this.z + this.tz * u + this.nz * d, this.tx * nu + this.nx * nd, nv, this.tz * nu + this.nz * nd, s, t, ao); }
   /** rectangulo de frente */
   r(u0, v0, u1, v1, d = 0, ao) { if (u1 - u0 < .004 || v1 - v0 < .004) return; const a = ao ?? this.ao(v0), b = ao ?? this.ao(v1); this.m.cuad(this.vt(u0, v0, d, 0, 0, 1, u0, v0, a), this.vt(u1, v0, d, 0, 0, 1, u1, v0, a), this.vt(u1, v1, d, 0, 0, 1, u1, v1, b), this.vt(u0, v1, d, 0, 0, 1, u0, v1, b)); }
   /** muro con oclusion correcta cerca del piso */

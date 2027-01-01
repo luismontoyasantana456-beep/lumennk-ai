@@ -4,6 +4,7 @@ import { azar, lim } from './mate.js';
 import * as A from './arqui.js';
 import { corta } from './suelo.js';
 import { plaza, townSquare, estadio, terminal, mercado, extrasPlazas, LIMPIA_PLAZA, PISOS_PLAZA, CAMBIA } from './plazas.js';
+import { viaducto } from './viaducto.js';
 import { prepa, extrasPrepa, arreglaPrepa, PISOS_PREPA } from './prepas.js';
 const PI = Math.PI, PIEDRA = [186, 180, 172], CLARA = [208, 202, 192], LATERAL = [230, 212, 196], MARMOL = [248, 246, 242], HIERRO = [34, 36, 38], BRONCE = [84, 70, 48];
 
@@ -202,4 +203,4 @@ export function lugar(e, C, B, U) {
     case 27: return bellasArtes(e, C, B, U); case 28: return teatro(e, C, B, U); case 29: return estadio(e, C, B, U); case 30: return rectoria(e, C, B, U); case 31: return capillaExenta(e, C, B, U); case 33: return mercado(e, C, B, U); case 34: return terminal(e, C, B, U); case 38: return torresB(e, C, B);
   } return false;
 }
-export function extrasLugar(C, R) { extrasPlazas(C, R); extrasPrepa(C, R); }
+export function extrasLugar(C, R) { extrasPlazas(C, R); extrasPrepa(C, R); viaducto(C, C.U && C.U.letrero); }

@@ -189,7 +189,9 @@ export function edificio(e, C) {
   for (let i = 0; i < n; i++) { const y = yS(p[i * 2], p[i * 2 + 1]), j = (i + 1) % n; lo = Math.min(lo, y); hi = Math.max(hi, y); const l = Math.hypot(p[j * 2] - p[i * 2], p[j * 2 + 1] - p[i * 2 + 1]); if (e.f[i] === 1 && l > fl) { fl = l; fr = i; } } let y0 = hi;
   if (fr >= 0) { const j = (fr + 1) % n; y0 = Math.max(yS(p[fr * 2], p[fr * 2 + 1]), yS(p[j * 2], p[j * 2 + 1])); } else { let q = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n, l = Math.hypot(p[j * 2] - p[i * 2], p[j * 2 + 1] - p[i * 2 + 1]); if (l > q) { q = l; fr = i; } } }
   const B = { p, n, y0, base: Math.max(.02, y0 - lo + .1), sem, frente: fr, cr: C.rnd() < .5 ? AZ[sem % 3] : AZ[3 + sem % 5], F: i => { const j = (i + 1) % n; return new Marco(C.m, p[i * 2], p[i * 2 + 1], p[j * 2], p[j * 2 + 1], y0); }, L: i => { const j = (i + 1) % n; return Math.hypot(p[j * 2] - p[i * 2], p[j * 2 + 1] - p[i * 2 + 1]); } };
-  const s = e.s; if (s > 15 && lugar(e, C, B, { escuela, mixto, tienda, azotea, ventana, letrero, campanario, cupula, marcoV, balcon, tejado, toldo, cortina })) return;
+  const s = e.s; if (s > 15 && lugar(e, C, B, UTILES)) return;
   if (C.lod > 0 && s !== 10 && s !== 13 && s !== 14) return lejano(C, e, B, C.lod); if (C.lod > 1) return lejano(C, e, B, 2);
   if (s === 0 || s === 1 || s === 9) casa(C, e, B); else if (s === 2) comercio(C, e, B); else if (s === 3) colonial(C, e, B); else if (s === 4) mixto(C, e, B, false); else if (s === 11) mixto(C, e, B, true); else if (s === 5 || s === 6) torre(C, e, B); else if (s === 7) nave(C, e, B); else if (s === 8) escuela(C, e, B); else if (s === 10) iglesia(C, e, B); else if (s === 12) tienda(C, e, B); else if (s === 13) techumbre(C, e, B, false); else if (s === 14) techumbre(C, e, B, true); else mixto(C, e, B, true);
 }
+/** herramientas de fachada que comparten los lugares emblematicos */
+export const UTILES = { escuela, mixto, tienda, azotea, ventana, letrero, campanario, cupula, marcoV, balcon, tejado, toldo, cortina };

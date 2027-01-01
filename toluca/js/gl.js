@@ -60,7 +60,7 @@ function preparar(P) {
     const a = G.getActiveUniform(P.p, i), nm = a.name.replace(/\[0\]$/, ''), l = G.getUniformLocation(P.p, a.name);
     if (!l) continue; P.l[nm] = l;
     if (SAMP.has(a.type)) { const k = un; un += a.size; if (a.size > 1) G.uniform1iv(l, Array.from({ length: a.size }, (_, q) => k + q)); else G.uniform1i(l, k); P.u[nm] = t => atar(k, t); }
-    else { const f = PON[a.type]; P.u[nm] = v => f(l, v); }
+    else if (a.size > 1 && a.type === G.FLOAT) P.u[nm] = v => G.uniform1fv(l, v); else { const f = PON[a.type]; P.u[nm] = v => f(l, v); }
   }
   const b = G.getUniformBlockIndex(P.p, 'Cuadro'); if (b !== 0xffffffff) G.uniformBlockBinding(P.p, b, 0);
   P.listo = true;

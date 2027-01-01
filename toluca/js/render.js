@@ -103,10 +103,10 @@ const FS_COPIA = `in vec2 uv; uniform sampler2D tC; out vec4 o; void main(){ o=t
 const FS_VER = CUADRO + `in vec2 uv; uniform sampler2D tG0,tG1,tG2,tD,tAO,tSsr,tVo; uniform int uQ; out vec4 o; void main(){ vec4 a=texture(tG0,uv),b=texture(tG1,uv),c=texture(tG2,uv); float d=texture(tD,uv).r; o=vec4(uQ==1?a.rgb:uQ==2?octN(b.xy)*.5+.5:uQ==3?vec3(b.z):uQ==4?vec3(texture(tAO,uv).r*a.a):uQ==5?c.rgb:uQ==6?vec3(b.w):uQ==7?sqrt(texture(tSsr,uv).rgb):uQ==8?sqrt(texture(tVo,uv).rgb):vec3(log2(lineal(d))/14.),1); }`;
 
 export const CALIDADES = {
-  baja: { esc: .6, somN: 3, som: 1024, rango: [22, 90, 380, 380], ao: 0, ssr: 0, vol: 0, mb: 6, nubes: 384, nubesTeselas: 24, nubesPasos: 28, mats: 512, lod0: 110, lod1: 520, lod2: 1700, pasto: 0, arbol: 45, alta: 0 },
-  media: { esc: .75, somN: 4, som: 1536, rango: [20, 80, 300, 1000], ao: 1, ssr: 1, vol: 0, mb: 9, nubes: 512, nubesTeselas: 24, nubesPasos: 36, mats: 512, lod0: 170, lod1: 800, lod2: 2400, pasto: .5, arbol: 65, alta: 0 },
-  alta: { esc: .85, somN: 4, som: 2048, rango: [20, 80, 320, 1300], ao: 2, ssr: 1, vol: 1, mb: 12, nubes: 768, nubesTeselas: 16, nubesPasos: 48, mats: 1024, lod0: 230, lod1: 1100, lod2: 3200, pasto: 1, arbol: 90, alta: 1 },
-  ultra: { esc: 1, somN: 4, som: 3072, rango: [22, 90, 360, 1600], ao: 3, ssr: 1, vol: 1, mb: 16, nubes: 1024, nubesTeselas: 16, nubesPasos: 64, mats: 1024, lod0: 300, lod1: 1500, lod2: 4200, pasto: 1.5, arbol: 130, alta: 1 },
+  baja: { esc: .6, somN: 3, som: 1024, rango: [22, 90, 380, 380], ao: 0, ssr: 0, vol: 0, mb: 6, nubes: 448, nubesTeselas: 24, nubesPasos: 28, mats: 512, lod0: 110, lod1: 520, lod2: 1700, pasto: 0, arbol: 45, alta: 0 },
+  media: { esc: .75, somN: 4, som: 1536, rango: [20, 80, 300, 1000], ao: 1, ssr: 1, vol: 0, mb: 9, nubes: 640, nubesTeselas: 24, nubesPasos: 36, mats: 512, lod0: 170, lod1: 800, lod2: 2400, pasto: .5, arbol: 65, alta: 0 },
+  alta: { esc: .85, somN: 4, som: 2048, rango: [20, 80, 320, 1300], ao: 2, ssr: 1, vol: 1, mb: 12, nubes: 1024, nubesTeselas: 16, nubesPasos: 48, nubesIni: 5, mats: 1024, lod0: 230, lod1: 1100, lod2: 3200, pasto: 1, arbol: 90, alta: 1 },
+  ultra: { esc: 1, somN: 4, som: 3072, rango: [22, 90, 360, 1600], ao: 3, ssr: 1, vol: 1, mb: 16, nubes: 1408, nubesTeselas: 16, nubesPasos: 60, nubesIni: 4, mats: 1024, lod0: 300, lod1: 1500, lod2: 4200, pasto: 1.5, arbol: 130, alta: 1 },
 };
 
 export function crearRender(lienzo, cal) {

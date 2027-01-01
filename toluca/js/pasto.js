@@ -13,11 +13,11 @@ const VS = `layout(location=0) in vec3 aP; layout(location=1) in vec4 aI; layout
 uniform vec3 uO; uniform vec2 uB; uniform vec3 uRg; uniform sampler2DArray tA; uniform sampler2D tMa; out vec3 vN; out vec4 vC;
 float hp(float x){ return fract(sin(x)*43758.5453); }
 void main(){
- vec3 b=aI.xyz+uO; float d=length(b.xz),k=min(1.,pow(uRg.x/max(d,.01),1.45))*smoothstep(uRg.y,uRg.y*.68,d),vi=smoothstep(k,k*.8,aJ.y); vN=vec3(0,1,0); vC=vec4(0); if(vi<=0.){ gl_Position=vec4(2.,2.,2.,1.); return; }
+ vec3 b=aI.xyz+uO; float d=length(b.xz),k=min(1.,pow(uRg.x/max(d,.01),1.45))*smoothstep(uRg.y,uRg.y*.68,d),vi=smoothstep(k,k*.8,aJ.y); vN=vec3(0,1,0); vC=vec4(0); vec2 uv=aI.xz+uB,zo=vec2(0); float mm=textureLod(tMa,uv/113.,1.).a; if(aJ.z*255.<5.){ float zs=textureLod(tMa,uv/53.+.37,1.).b,zt=textureLod(tMa,uv/17.+.61,1.).b; zo=vec2(smoothstep(.45,.72,zs*.6+mm*.4),smoothstep(.58,.7,zt*.55+zs*.3+.075)); } vi*=1.-zo.y*(.72+.28*step(.35,aJ.x)); if(vi<=0.){ gl_Position=vec4(2.,2.,2.,1.); return; }
  float r1=hp(aP.z*12.9898+aJ.x*78.233),r2=hp(aP.z*39.346+aJ.x*11.135),an=aJ.x*6.2832+aP.z*2.39996+r2; vec2 di=vec2(cos(an),sin(an)),la=vec2(-di.y,di.x); float t=aP.y,H=aI.w*(.6+.75*r1)*vi,in_=.3+1.05*r2*r2; float le=smoothstep(3.,16.,d);
  vec2 w=b.xz+cam.xz; float o1=sin(dot(w,vie.xy)*.42-cam.w*2.3+sin(w.x*.31+w.y*.23)*1.7)*.5+.5,o2=sin(cam.w*(5.+3.*r1)+aJ.x*40.); float vt=cli.w*(.12+.75*o1*o1)+cli.w*.1*o2;
  vec2 of=di*(.008+.075*r1)+di*in_*H*t*t+vie.xy*H*t*t*vt; float an_=uRg.z*(.65+.7*r2)*min(3.4,pow(1./max(k,.02),.6))*(1.-t*t*.96); vec3 p=b+vec3(of.x+la.x*aP.x*an_,H*t*(1.-.3*in_*t-.25*vt*t),of.y+la.y*aP.x*an_);
- vec2 uv=aI.xz+uB; vec4 ma=textureLod(tMa,uv/32.,1.),m2=textureLod(tMa,uv/113.,1.); vec3 c=textureLod(tA,vec3(uv*.5,aJ.z*255.),4.5).rgb*aT; c*=mix(.9,1.08,ma.b)*mix(.86,1.14,m2.b); c=mix(c,c*vec3(1.2,1.06,.76),smoothstep(.36,.72,m2.a)*.7);
+ vec4 ma=textureLod(tMa,uv/32.,1.),m2=textureLod(tMa,uv/113.,1.); vec3 c=textureLod(tA,vec3(uv*.5,aJ.z*255.),4.5).rgb*aT; c*=mix(.9,1.08,ma.b)*mix(.86,1.14,m2.b); c=mix(c,c*vec3(1.2,1.06,.76),smoothstep(.36,.72,m2.a)*.7); c=mix(c,c*vec3(1.75,1.28,.95)+vec3(.05,.035,.012),zo.x*.62);
  c*=mix(mix(.6,1.32,t),1.,le)*mix(mix(.8,1.22,r1),1.,le*.7); c=mix(c,vec3(dot(c,vec3(.4,.5,.1)))*vec3(1.35,1.16,.62),step(.93,r2)*.7*t*(1.-le)); vC=vec4(c,mix(mix(.5,1.,t),.95,le)); vN=normalize(vec3(di.x*.42*(1.-t*.5)+la.x*aP.x*.3,1.,di.y*.42*(1.-t*.5)+la.y*aP.x*.3)); gl_Position=VP*vec4(p,1.); }`;
 const FS = `in vec3 vN; in vec4 vC; void main(){ salida(vC.rgb,normalize(vN),mix(.72,.4,cli.x),0.,vC.a,0.,.55,1); }`;
 

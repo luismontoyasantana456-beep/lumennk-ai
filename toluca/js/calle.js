@@ -3,6 +3,8 @@ import { Marco, M, caja, cilindro, tubo, revolucion } from './geo.js';
 import { azar, hash2, lim } from './mate.js';
 import { sobre, CH } from './datos.js';
 
+/** bancas del bloque que se esta armando: [x, y, z, angulo] para que la gente se siente */
+export const BANCAS = [];
 export function barda(m, b, yS, lod, rnd) { // [ax,az,bx,bz,tipo,alto]
   const [ax, az, bx, bz, t, h] = b, L = Math.hypot(bx - ax, bz - az); if (L < .3) return; const n = Math.max(1, Math.ceil(L / 16));
   const col = rnd() < .4 ? null : [[232, 224, 206], [214, 190, 150], [205, 203, 198], [222, 163, 142], [240, 238, 232]][Math.floor(rnd() * 5)], mat = col ? M.aplanado : M.block, c = col || [255, 255, 255], s = Math.floor(rnd() * 255);
@@ -28,7 +30,7 @@ export function objeto(m, o, yS, lod, luces, circ, rnd) {
   if (t === 9) { torreAlta(m, x, y, z, a); m.usa(M.concreto, [206, 200, 190], 0); for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { if (!lod) caja(m, x + p * 2.5, y - .3, z + q * 2.5, .8, .75, .8, 0); circ.push(x + p * 2.5, z + q * 2.5, .45, y + 4); } return; }
   if (t === 13) { posteAcero(m, x, y, z, a, lod); circ.push(x, z, .75, y + 28); return; }
   if (lod) return;
-  if (t === 3) { m.usa(M.metal, [34, 52, 44], 0); for (const q of [-.7, .7]) caja(m, x + c * q, y, z + s * q, .07, .45, .45, a); m.usa(M.madera, [132, 92, 62], 0); for (let i = 0; i < 4; i++) caja(m, x - s * (i * .12 - .18), y + .45, z + c * (i * .12 - .18), 1.7, .04, .1, a); for (let i = 0; i < 3; i++) caja(m, x - s * -.26, y + .58 + i * .13, z + c * -.26, 1.7, .1, .04, a); circ.push(x, z, .5, y + .5); }
+  if (t === 3) { BANCAS.push(x, y, z, a); m.usa(M.metal, [34, 52, 44], 0); for (const q of [-.7, .7]) caja(m, x + c * q, y, z + s * q, .07, .4, .45, a); m.usa(M.madera, [132, 92, 62], 0); for (let i = 0; i < 4; i++) caja(m, x - s * (i * .12 - .18), y + .4, z + c * (i * .12 - .18), 1.7, .04, .1, a); for (let i = 0; i < 3; i++) caja(m, x - s * -.26, y + .54 + i * .13, z + c * -.26, 1.7, .1, .04, a); circ.push(x, z, .5, y + .5); }
   else if (t === 4) { m.usa(M.concreto, [205, 200, 190], 0); cilindro(m, x, y, z, .12, .1, .75, 8); circ.push(x, z, .14, y + .7); }
   else if (t === 5) fuente(m, x, y, z, 2.6 + (hash2(x * 9, z * 9) % 5) * .4, circ);
   else if (t === 6) { m.usa(M.metal, [46, 92, 70], 0); cilindro(m, x, y + .15, z, .2, .26, .7, 10); circ.push(x, z, .25, y + .8); }

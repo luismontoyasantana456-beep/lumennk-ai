@@ -40,17 +40,17 @@ export function crearFisica(W) {
 
 // ---------- peaton
 export function crearPeaton(F) {
-  const P = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, r: .27, h: 1.72, ojo: 1.62, suelo: true, m: 3, paso: 0, vel: 0, agua: false, cayo: 0 }, o = { y: 0, m: 0, d: null };
+  const P = { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, v1: 2.1, v2: 6.3, r: .27, h: 1.72, ojo: 1.62, suelo: true, m: 3, paso: 0, vel: 0, agua: false, cayo: 0 }, o = { y: 0, m: 0, d: null };
   P.pon = (x, z, y) => { P.x = x; P.z = z; P.vx = P.vy = P.vz = 0; P.y = F.suelo(x, z, y ?? F.W.T.y(x, z) + 1.5, o).y; };
   /** ix,iz: direccion deseada en el mundo (largo 0..1) */
   P.mover = (dt, ix, iz, rapido, salta, cuerpos) => {
-    const v = rapido ? 6.6 : 2.35, k = P.suelo ? (ix || iz ? 9 : 12) : 1.5; P.vx = acerca(P.vx, ix * v, k, dt); P.vz = acerca(P.vz, iz * v, k, dt); if (salta && P.suelo) { P.vy = 4.3; P.suelo = false; P.salto = true; } const n = Math.max(1, Math.ceil(Math.hypot(P.vx, P.vz) * dt / .12)), h = dt / n;
+    const v = rapido ? P.v2 : P.v1, k = P.suelo ? (ix || iz ? 9 : 12) : 1.5; P.vx = acerca(P.vx, ix * v, k, dt); P.vz = acerca(P.vz, iz * v, k, dt); if (salta && P.suelo) { P.vy = 4.3; P.suelo = false; P.salto = true; } const n = Math.max(1, Math.ceil(Math.hypot(P.vx, P.vz) * dt / .12)), h = dt / n;
     for (let i = 0; i < n; i++) { P.x += P.vx * h; P.z += P.vz * h; for (let q = 0; q < 3; q++) { let px = 0, pz = 0, mx = 0; F.toca(P.x, P.z, P.r, P.y + .35, P.y + P.h, (nx, nz, d) => { if (d > mx) { mx = d; px = nx; pz = nz; } }); if (!mx) break; P.x += px * (mx + 1e-3); P.z += pz * (mx + 1e-3); const c = P.vx * px + P.vz * pz; if (c < 0) { P.vx -= px * c; P.vz -= pz * c; } } }
     if (cuerpos) for (const B of cuerpos) { // coches y camiones: empujan al peaton
       const dx = P.x - B.x, dz = P.z - B.z, L = B.D.L / 2 + 1; if (dx * dx + dz * dz > L * L || P.y > B.y + B.D.H * .92 || P.y + P.h < B.y) continue; const s = Math.sin(B.yaw), c = -Math.cos(B.yaw), lo = dx * s + dz * c, la = dx * -c + dz * s, pe = B.D.L / 2 + P.r - Math.abs(lo), pa = B.D.W / 2 + P.r - Math.abs(la); if (pe <= 0 || pa <= 0) continue; const e = pa < pe, g = e ? Math.sign(la) || 1 : Math.sign(lo) || 1, nx = e ? -c * g : s * g, nz = e ? s * g : c * g, d = e ? pa : pe; P.x += nx * d; P.z += nz * d; const vn = (P.vx - (B.vx || 0)) * nx + (P.vz - (B.vz || 0)) * nz; if (vn < 0) { P.vx -= nx * vn; P.vz -= nz * vn; if (vn < -4) { P.vy = Math.min(4, -vn * .35); P.suelo = false; P.golpe = -vn; } }
     }
     F.suelo(P.x, P.z, P.y + .62, o); P.cayo = 0; if (P.suelo && P.vy <= 0 && o.y > P.y - .55) { P.y = o.y > P.y ? Math.min(o.y, P.y + Math.max(3.4, Math.hypot(P.vx, P.vz) * 1.1) * dt) : Math.max(o.y, P.y - Math.max(4, Math.hypot(P.vx, P.vz) * 1.4) * dt); P.vy = 0; } else { P.vy -= 9.78 * dt; P.y += P.vy * dt; P.suelo = false; if (P.y <= o.y) { P.cayo = -P.vy; P.y = o.y; P.vy = 0; P.suelo = true; } }
-    P.m = o.m; P.agua = o.m === 15; P.vel = Math.hypot(P.vx, P.vz); if (P.suelo) P.paso += P.vel * dt / (rapido ? 1.18 : .74); return P;
+    P.m = o.m; P.agua = o.m === 15; P.vel = Math.hypot(P.vx, P.vz); if (P.suelo && !P.pies) P.paso += P.vel * dt / (rapido ? 1.18 : .74); return P;
   };
   return P;
 }

@@ -36,7 +36,7 @@
   <div id="parabrisas">
     <div id="titulo">
       <h1 class="letrero">Ruta Toluca</h1>
-      <p id="bajada">La ciudad completa a 2,660 metros de altura, sin gente. Camina, maneja o súbete al camión.</p>
+      <p id="bajada">Toda la ciudad a 2,660 metros de altura. Camina entre la gente, maneja o súbete al camión.</p>
     </div>
     <div id="carga">
       <div id="linea" role="progressbar" aria-label="Carga de la ciudad" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><ol id="paradas"></ol><i id="avance"></i><svg id="camion" viewBox="0 0 76 30" aria-hidden="true"><rect x="1" y="2" width="72" height="22" rx="3" fill="#fbfcf8"/><path fill="#c4161f" d="M1 15h40l8-5h24v11a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3Z"/><path fill="#1b489c" d="M1 13.4h39.6l8-5H73v1.4H49l-8 5H1Z"/><path fill="#16302a" d="M5 5h9v6H5Zm11 0h9v6h-9Zm11 0h9v6h-9Zm11 0h9v4.400l-2 1.600h-7Zm11 0h9v3h-9Zm12 0h10v5H61Z"/><circle cx="17" cy="24" r="5" fill="#101010"/><circle cx="57" cy="24" r="5" fill="#101010"/><circle cx="17" cy="24" r="2" fill="#b9c0bd"/><circle cx="57" cy="24" r="2" fill="#b9c0bd"/></svg></div>
@@ -79,6 +79,9 @@
   </div>
   <div id="p-aju" role="tabpanel" aria-labelledby="t-aju" hidden>
     <div class="campo"><label for="a-cal">Calidad gráfica</label><select id="a-cal"><option value="auto">Automática (se ajusta a tu equipo)</option><option value="minima">Mínima</option><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option><option value="ultra">Ultra</option></select><p id="a-cal-n" class="nota"></p></div>
+    <div class="campo"><label for="a-per">Tu personaje</label><select id="a-per"></select></div>
+    <div class="campo"><label for="a-vis">Vista al caminar</label><select id="a-vis"><option value="3">Detrás del personaje</option><option value="1">En primera persona</option></select></div>
+    <div class="campo"><label for="a-gen">Cantidad de gente</label><input id="a-gen" type="range" min="0" max="1.6" step="0.05"></div>
     <div class="campo"><label for="a-mov">Desenfoque de movimiento</label><input id="a-mov" type="range" min="0" max="1" step="0.05"></div>
     <div class="campo"><label for="a-fov">Campo de visión</label><input id="a-fov" type="range" min="50" max="90" step="1"></div>
     <div class="campo"><label for="a-tra">Cantidad de tránsito</label><input id="a-tra" type="range" min="0" max="1.6" step="0.05"></div>

@@ -7,6 +7,7 @@ import { plaza, townSquare, estadio, terminal, mercado, extrasPlazas, LIMPIA_PLA
 import { viaducto } from './viaducto.js';
 import { veracruz, calvario, kiosco, extrasTemplos, LIMPIA_CU } from './templos.js';
 import { prepa, extrasPrepa, arreglaPrepa, PISOS_PREPA } from './prepas.js';
+import { prepa2, extrasP2, arreglaP2, PISOS_P2 } from './prepa2.js';
 const PI = Math.PI, PIEDRA = [212, 206, 196], CLARA = [230, 225, 215], LATERAL = [238, 223, 208], MARMOL = [248, 246, 242], HIERRO = [34, 36, 38], BRONCE = [84, 70, 48];
 
 /** lado de la huella cuya normal apunta mas hacia (nx,nz), el mas largo */
@@ -197,14 +198,14 @@ export function arregla(R, ox, oz) {
   if (Z.some(o => o[5])) { R.bardas = R.bardas.filter(b => !Z.some(o => o[5] && en(o, ox + (b[0] + b[2]) / 2, oz + (b[1] + b[3]) / 2))); const a = []; for (let i = 0; i < R.arb.length; i += 4) if (!Z.some(o => o[5] && en(o, ox + R.arb[i], oz + R.arb[i + 1]))) for (let k = 0; k < 4; k++) a.push(R.arb[i + k]); R.arb = a; }
   for (const c of CAMBIA) for (const g of R.suelo) if (g.m === c[4]) { const p = g.an[0].p; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); z0 = Math.min(z0, p[i + 1]); z1 = Math.max(z1, p[i + 1]); } if (en(c, ox + (x0 + x1) / 2, oz + (z0 + z1) / 2)) g.m = c[5]; }
   const sb = SIN_BARDAS.filter(o => o[0] < ox + 256 && o[2] > ox && o[1] < oz + 256 && o[3] > oz); if (sb.length) R.bardas = R.bardas.filter(b => b[4] > 1 || !sb.some(o => en(o, ox + (b[0] + b[2]) / 2, oz + (b[1] + b[3]) / 2)));
-  arreglaPrepa(R, ox, oz); for (const [m, q] of [...PISOS, ...PISOS_PREPA]) { let P = []; for (let i = 0; i < q.length; i += 2) P.push([q[i] - ox, q[i + 1] - oz]); if (Math.min(...P.map(p => p[0])) > 256 || Math.min(...P.map(p => p[1])) > 256 || Math.max(...P.map(p => p[0])) < 0 || Math.max(...P.map(p => p[1])) < 0) continue; for (const [e, l, s] of [[0, 0, 1], [0, 256, -1], [1, 0, 1], [1, 256, -1]]) P = corta(P, e, l, s); if (P.length > 2) R.suelo.push({ m, dy: .02, an: [{ p: new Float32Array(P.flat()), f: new Uint8Array(P.length) }] }); }
+  arreglaPrepa(R, ox, oz); arreglaP2(R, ox, oz); for (const [m, q, dy = .02] of [...PISOS, ...PISOS_PREPA, ...PISOS_P2]) { let P = []; for (let i = 0; i < q.length; i += 2) P.push([q[i] - ox, q[i + 1] - oz]); if (Math.min(...P.map(p => p[0])) > 256 || Math.min(...P.map(p => p[1])) > 256 || Math.max(...P.map(p => p[0])) < 0 || Math.max(...P.map(p => p[1])) < 0) continue; for (const [e, l, s] of [[0, 0, 1], [0, 256, -1], [1, 0, 1], [1, 256, -1]]) P = corta(P, e, l, s); if (P.length > 2) R.suelo.push({ m, dy, an: [{ p: new Float32Array(P.flat()), f: new Uint8Array(P.length) }] }); }
 }
 export function lugar(e, C, B, U) {
   C.U = U;
   switch (e.s) {
-    case 16: return plaza(e, C, B, U); case 17: return townSquare(e, C, B, U); case 18: return prepa(e, C, B, U); case 20: return catedral(e, C, B, U); case 21: return portales(e, C, B, U); case 22: return cosmovitral(e, C, B, U);
+    case 16: return plaza(e, C, B, U); case 17: return townSquare(e, C, B, U); case 18: return e.p2 ? prepa2(e, C, B, U) : prepa(e, C, B, U); case 20: return catedral(e, C, B, U); case 21: return portales(e, C, B, U); case 22: return cosmovitral(e, C, B, U);
     case 23: return palacio(e, C, B, U, { n: [0, 1], nom: 'Palacio de Gobierno' }); case 24: return palacio(e, C, B, U, { n: [-1, 0], nom: 'Palacio del Poder Legislativo', tz: [168, 126, 120] }); case 25: return palacio(e, C, B, U, { n: [1, 0], nom: 'Palacio de Justicia', tz: [168, 126, 120] });
     case 27: return bellasArtes(e, C, B, U); case 28: return teatro(e, C, B, U); case 29: return estadio(e, C, B, U); case 30: return rectoria(e, C, B, U); case 31: return capillaExenta(e, C, B, U); case 32: return veracruz(e, C, B, U); case 36: return calvario(e, C, B, U); case 39: return kiosco(e, C, B, U); case 33: return mercado(e, C, B, U); case 34: return terminal(e, C, B, U); case 38: return torresB(e, C, B);
   } return false;
 }
-export function extrasLugar(C, R) { extrasPlazas(C, R); extrasPrepa(C, R); extrasTemplos(C); viaducto(C, C.U && C.U.letrero); }
+export function extrasLugar(C, R) { extrasPlazas(C, R); extrasPrepa(C, R); extrasP2(C); extrasTemplos(C); viaducto(C, C.U && C.U.letrero); }

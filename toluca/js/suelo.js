@@ -4,7 +4,7 @@ import { Malla, Marco, M, tubo, cilindro, area } from './geo.js';
 import { CH, X0, Z0, sobre } from './datos.js';
 import { azar, lim, hash2 } from './mate.js';
 // material visual, tinte y elevacion por tipo de suelo
-const S = [[M.asfalto, [255, 255, 255]], [M.adoquin, [255, 250, 245]], [M.terraceria, [235, 225, 210]], [M.banqueta, [255, 253, 248]], [M.pasto, [255, 255, 255]], [M.concreto, [235, 232, 225]], [M.cantera, [255, 255, 255]], [M.andador, [255, 250, 245]], [M.pasto, [255, 255, 255]], [M.seco, [255, 255, 255]], [M.concreto, [215, 208, 196]], [M.asfalto, [225, 225, 228]], [M.pasto, [235, 255, 225]], [M.concreto, [120, 165, 135]], [M.seco, [215, 205, 180]], [M.agua, [255, 255, 255]], [M.concreto, [225, 218, 205]], [M.grava, [255, 255, 255]], [M.concreto, [190, 92, 70]], [M.pasto, [235, 245, 225]]];
+const S = [[M.asfalto, [255, 255, 255]], [M.adoquin, [255, 250, 245]], [M.terraceria, [235, 225, 210]], [M.banqueta, [255, 253, 248]], [M.pasto, [255, 255, 255]], [M.concreto, [235, 232, 225]], [M.cantera, [255, 255, 255]], [M.andador, [255, 250, 245]], [M.pasto, [255, 255, 255]], [M.seco, [255, 255, 255]], [M.concreto, [215, 208, 196]], [M.asfalto, [225, 225, 228]], [M.pasto, [235, 255, 225]], [M.concreto, [120, 165, 135]], [M.seco, [215, 205, 180]], [M.agua, [255, 255, 255]], [M.concreto, [225, 218, 205]], [M.grava, [255, 255, 255]], [M.concreto, [190, 92, 70]], [M.pasto, [235, 245, 225]], [M.tabique, [255, 226, 214]], [M.asfalto, [205, 207, 210]], [M.adoquin, [206, 198, 194]], [M.sintetico, [255, 255, 255]]];
 export const elev = m => m < 3 || m === 11 ? 0 : m === 15 ? -.35 : .15;
 
 /** Recorta un triangulo contra la malla de 16 m (y su diagonal) para que siga exactamente el terreno. */

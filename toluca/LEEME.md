@@ -30,7 +30,7 @@ node toluca/herramientas/unhtml.mjs Ruta-Toluca.html node_modules/esbuild/lib/ma
 | --- | --- |
 | `js/render.js`, `cielo.js`, `sombreado.js`, `materiales.js`, `particulas.js` | Motor: sombras, oclusión, reflejos, dispersión atmosférica, nubes, texturas PBR, partículas en GPU, desenfoque de movimiento |
 | `js/obrero.js`, `suelo.js`, `edificios.js`, `calle.js`, `arqui.js`, `jardines.js` | Construcción de la ciudad por bloques de 256 m, en segundo plano |
-| `js/lugares.js`, `plazas.js`, `prepas.js`, `templos.js`, `viaducto.js`, `pasos.js` | Lugares modelados a mano |
+| `js/lugares.js`, `plazas.js`, `prepas.js`, `prepa2.js`, `templos.js`, `viaducto.js`, `pasos.js` | Lugares modelados a mano |
 | `js/vehiculos.js`, `camiones.js`, `tren.js`, `trafico.js`, `fisica.js` | Vehículos, rutas de camión, tren, tránsito y manejo |
 | `js/juego.js`, `interfaz.js`, `mapa.js`, `mando.js`, `sonido.js`, `destinos.js` | Juego, menús, mapa, controles y sonido |
 | `datos/` | La ciudad empacada en imágenes PNG |
@@ -58,6 +58,10 @@ Con Python 3 y `numpy scipy shapely pyproj rasterio pyarrow requests pillow`, de
 - Color del terreno: datos Copernicus Sentinel modificados, 2025.
 - `js/earcut.js`: Mapbox, licencia ISC.
 - Tipografía Sofia Sans: Google Fonts, licencia OFL.
+- Personas: Microsoft Rocketbox, licencia MIT.
+- Prepa 2 (`js/prepa2.js`): modelada a mano a partir de las fotos de la página oficial del plantel Nezahualcóyotl
+  (<https://plantelnezahualcoyotl.uaemex.mx/conoce-tu-espacio/galeria-fotografica.html>). Las fotos no se incluyen.
+  La posición de las esculturas, el mural, el mobiliario y los árboles es aproximada.
 
 Las fachadas, los interiores, las libreas de los camiones y el mobiliario son aproximaciones hechas a partir de fotos y
 descripciones; no es material oficial de las empresas ni de las instituciones que aparecen.

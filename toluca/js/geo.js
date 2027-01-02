@@ -3,7 +3,7 @@ import earcut from './earcut.js';
 import { MAT } from './materiales.js';
 export const M = Object.fromEntries(Object.entries(MAT).map(([k, v]) => [k, v[0]]));
 // materiales especiales resueltos en el sombreador
-Object.assign(M, { ventana: 24, cortina: 25, porton: 26, letrero: 27, luz: 28, vial: 29, vidrio: 30, liso: 31, fachada: 32, agua: 48, reja: 49, baranda: 50, hoja: 51, pintura: 52, llanta: 53, cromo: 54, vitral: 55, hule: 56, malla: 57, faro: 58, interior: 59, reloj: 60, trasluz: 61, seto: 62, panel: 63, butaca: 64, mural: 65, herreria: 66, lona: 67, viejo: 68 });
+Object.assign(M, { ventana: 24, cortina: 25, porton: 26, letrero: 27, luz: 28, vial: 29, vidrio: 30, liso: 31, fachada: 32, agua: 48, reja: 49, baranda: 50, hoja: 51, pintura: 52, llanta: 53, cromo: 54, vitral: 55, hule: 56, malla: 57, faro: 58, interior: 59, reloj: 60, trasluz: 61, seto: 62, panel: 63, butaca: 64, mural: 65, herreria: 66, lona: 67, viejo: 68, volcan: 69, pintab: 70, sintetico: 71 });
 
 export class Malla {
   constructor(n = 2048) { this.cap = n; this.buf = new ArrayBuffer(n * 20); this.v(); this.ind = new Uint32Array(n * 2); this.nv = 0; this.ni = 0; this.mat = 0; this.cr = this.cg = this.cb = 255; this.cs = 0; this.esc = 64; }

@@ -18,5 +18,5 @@ export function crearBandera(R, W, sitio) {
   const t = tex({ f: 'srgb', w: 1024, h: 586, mip: true, aniso: 8 }); gl.activeTexture(gl.TEXTURE15); gl.bindTexture(t.b, t.t); gl.texSubImage2D(t.b, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, pinta()); gl.generateMipmap(t.b);
   const P = prog('bandera', VS, FS, { def: '#define MUEVE\n' }), S = prog('bandera-sombra', VS_S, ''), { x, z, h, w, al } = sitio, y = W.T.y(x, z) + .15 + h - al / 2 - .6, u = { uT: [w, al], uP: [x, y, z, 1] }, lejos = c => Math.hypot(c.x - x, c.z - z) > 1600;
   R.gbuffer.push(c => { if (lejos(c.cam)) return; c.movil(); gl.disable(gl.CULL_FACE); usar(P, { ...u, tT: t }); gl.bindVertexArray(va); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0); gl.bindVertexArray(null); gl.enable(gl.CULL_FACE); c.fijo(); });
-  R.somb.push(c => { if (lejos(c.cam)) return; gl.disable(gl.CULL_FACE); usar(S, { ...u, uSM: c.M }); gl.bindVertexArray(va); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0); gl.bindVertexArray(null); gl.enable(gl.CULL_FACE); }); return sitio;
+  R.somb.push(c => { if (lejos(c.cam) || c.i > 1) return; gl.disable(gl.CULL_FACE); usar(S, { ...u, uSM: c.M }); gl.bindVertexArray(va); gl.drawElements(gl.TRIANGLES, ix.length, gl.UNSIGNED_SHORT, 0); gl.bindVertexArray(null); gl.enable(gl.CULL_FACE); }); return sitio;
 }

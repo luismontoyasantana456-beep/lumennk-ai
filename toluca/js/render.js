@@ -1,6 +1,6 @@
 // Motor de dibujo diferido: sombras en cascada, oclusion ambiental, reflejos, luz volumetrica, antialias temporal con reescalado,
 // desenfoque de movimiento por pixel, resplandor, exposicion automatica y revelado.
-import { gl, cap, prog, tex, fbo, destino, pantalla, usar, borrarTex, borrarFbo, sampler, conSampler, VS_PANT } from './gl.js';
+import { gl, cap, prog, tex, fbo, destino, pantalla, usar, borrarTex, borrarFbo, sampler, conSampler, copiaProf, cronometro, VS_PANT } from './gl.js';
 import { CUADRO } from './sombreado.js';
 import { crearCielo, CIELO, ATM, astros, nochePara, E_SOL } from './cielo.js';
 import { crearMateriales } from './materiales.js';
@@ -102,21 +102,30 @@ void main(){ vec3 c=textureLod(tC,uv,0.).rgb; vec2 s=1./uSal; vec3 a=textureLod(
 const FS_COPIA = `in vec2 uv; uniform sampler2D tC; out vec4 o; void main(){ o=textureLod(tC,uv,0.); }`;
 const FS_VER = CUADRO + `in vec2 uv; uniform sampler2D tG0,tG1,tG2,tD,tAO,tSsr,tVo; uniform int uQ; out vec4 o; void main(){ vec4 a=texture(tG0,uv),b=texture(tG1,uv),c=texture(tG2,uv); float d=texture(tD,uv).r; o=vec4(uQ==1?a.rgb:uQ==2?octN(b.xy)*.5+.5:uQ==3?vec3(b.z):uQ==4?vec3(texture(tAO,uv).r*a.a):uQ==5?c.rgb:uQ==6?vec3(b.w):uQ==7?sqrt(texture(tSsr,uv).rgb):uQ==8?sqrt(texture(tVo,uv).rgb):vec3(log2(lineal(d))/14.),1); }`;
 
+/* Presupuestos por nivel. som: tamano de la sombra, rango: metros de cada cascada, gente/trafico: cuantos se ven a la vez,
+   tope: pixeles de alto de la salida (lo demas lo estira el navegador) */
 export const CALIDADES = {
-  baja: { esc: .6, somN: 3, som: 1024, rango: [22, 90, 380, 380], ao: 0, ssr: 0, vol: 0, mb: 6, nubes: 448, nubesTeselas: 24, nubesPasos: 28, mats: 512, lod0: 110, lod1: 520, lod2: 1700, pasto: 0, arbol: 45, alta: 0 },
-  media: { esc: .75, somN: 4, som: 1536, rango: [20, 80, 300, 1000], ao: 1, ssr: 1, vol: 0, mb: 9, nubes: 640, nubesTeselas: 24, nubesPasos: 36, mats: 512, lod0: 170, lod1: 800, lod2: 2400, pasto: .5, arbol: 65, alta: 0 },
-  alta: { esc: .85, somN: 4, som: 2048, rango: [20, 80, 320, 1300], ao: 2, ssr: 1, vol: 1, mb: 12, nubes: 1024, nubesTeselas: 16, nubesPasos: 48, nubesIni: 5, mats: 1024, lod0: 230, lod1: 1100, lod2: 3200, pasto: 1, arbol: 90, alta: 1 },
-  ultra: { esc: 1, somN: 4, som: 3072, rango: [22, 90, 360, 1600], ao: 3, ssr: 1, vol: 1, mb: 16, nubes: 1408, nubesTeselas: 16, nubesPasos: 60, nubesIni: 4, mats: 1024, lod0: 300, lod1: 1500, lod2: 4200, pasto: 1.5, arbol: 130, alta: 1 },
+  minima: { esc: .7, tope: 620, somN: 3, som: 768, rango: [16, 64, 240, 240], ao: 0, ssr: 0, vol: 0, mb: 4, nubes: 384, nubesTeselas: 48, nubesPasos: 22, nubesIni: 4, mats: 512, lod0: 70, lod1: 330, lod2: 1300, pasto: 0, arbol: 30, trafico: 16, buses: 5, gente: 26, part: 1500, gotas: 3000, alta: 0 },
+  baja: { esc: .7, tope: 760, somN: 3, som: 1024, rango: [18, 80, 300, 300], ao: 0, ssr: 0, vol: 0, mb: 5, nubes: 448, nubesTeselas: 40, nubesPasos: 26, nubesIni: 4, mats: 512, lod0: 95, lod1: 460, lod2: 1700, pasto: .25, arbol: 42, trafico: 20, buses: 6, gente: 38, part: 2500, gotas: 5000, alta: 0 },
+  media: { esc: .75, tope: 960, somN: 4, som: 1536, rango: [20, 80, 300, 1000], ao: 1, ssr: 1, vol: 0, mb: 7, nubes: 640, nubesTeselas: 32, nubesPasos: 34, nubesIni: 5, mats: 512, lod0: 130, lod1: 640, lod2: 2300, pasto: .5, arbol: 58, trafico: 28, buses: 7, gente: 60, part: 5000, gotas: 10000, alta: 0 },
+  alta: { esc: .85, tope: 1200, somN: 4, som: 2048, rango: [20, 80, 320, 1300], ao: 2, ssr: 1, vol: 1, mb: 12, nubes: 1024, nubesTeselas: 24, nubesPasos: 46, nubesIni: 5, mats: 1024, lod0: 200, lod1: 1000, lod2: 3200, pasto: 1, arbol: 90, trafico: 36, buses: 8, gente: 90, part: 9000, gotas: 18000, alta: 1 },
+  ultra: { esc: 1, tope: 1440, somN: 4, som: 3072, rango: [22, 90, 360, 1600], ao: 3, ssr: 1, vol: 1, mb: 16, nubes: 1408, nubesTeselas: 16, nubesPasos: 60, nubesIni: 5, mats: 1024, lod0: 300, lod1: 1500, lod2: 4200, pasto: 1.5, arbol: 130, trafico: 44, buses: 9, gente: 120, part: 14000, gotas: 26000, alta: 1 },
 };
+export const NIVELES = Object.keys(CALIDADES);
+// lo que se puede cambiar sin volver a cargar
+const VIVAS = ['tope', 'somN', 'som', 'rango', 'ao', 'ssr', 'vol', 'mb', 'nubesTeselas', 'nubesPasos', 'nubesIni', 'lod0', 'lod1', 'lod2', 'pasto', 'arbol', 'gente'];
 
 export function crearRender(lienzo, cal) {
-  const R = { lienzo, cal, gbuffer: [], somb: [], delante: [], encima: [], previo: [], t: 0, n: 0, hora: 17, dia: 320, viento: [.8, .6, .35], mojado: 0, lluvia: 0, charcos: 0, neblina: .0, expo: 0, obturador: .5, ver: 0, esc: cal.esc, luces: [], corte: true, fov: 1.05, saturacion: 1.1 };
+  const R = { lienzo, cal, gbuffer: [], somb: [], sombF: [], delante: [], encima: [], previo: [], t: 0, n: 0, hora: 17, dia: 320, viento: [.8, .6, .35], mojado: 0, lluvia: 0, charcos: 0, neblina: .0, expo: 0, obturador: .5, ver: 0, esc: cal.esc, luces: [], corte: true, fov: 1.05, saturacion: 1.1 };
   const datos = new Float32Array(4 * 5 * 4 + 10 * 4 + 64 + 16), ubo = gl.createBuffer(); gl.bindBuffer(gl.UNIFORM_BUFFER, ubo); gl.bufferData(gl.UNIFORM_BUFFER, datos.byteLength, gl.DYNAMIC_DRAW); gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, ubo);
   const C = R.cielo = crearCielo(cal); R.mats = crearMateriales(cal.mats);
   const P = { prof: prog('profundidad', VS_PANT, FS_PROF), ao: prog('oclusion', VS_PANT, FS_AO), aob: prog('oclusion-filtro', VS_PANT, FS_AOB), ssr: prog('reflejos', VS_PANT, FS_SSR), vol: prog('volumen', VS_PANT, FS_VOLU), luz: prog('luz', VS_LUZ, FS_LUZ), fondo: prog('fondo', VS_PANT, FS_FONDO), taa: prog('temporal', VS_PANT, FS_TAA), mb1: prog('mov-azulejo', VS_PANT, FS_MB1), mb2: prog('mov-vecinos', VS_PANT, FS_MB2), mb: prog('mov', VS_PANT, FS_MB), baja: prog('resplandor-baja', VS_PANT, FS_BAJA), sube: prog('resplandor-sube', VS_PANT, FS_SUBE), exp: prog('exposicion', VS_PANT, FS_EXP), fin: prog('revelado', VS_PANT, FS_FIN), copia: prog('copia', VS_PANT, FS_COPIA), ver: prog('ver', VS_PANT, FS_VER) };
   // sombras
-  const nc = cal.somN, so = tex({ f: 'd32', w: cal.som, h: cal.som, d: nc, arr: true, lin: false }), sComp = sampler({ lin: true, comp: true }), fS = Array.from({ length: nc }, (_, i) => fbo([], [so, i])), cas = fS.map(() => ({ M: m4(), c: [0, 0, 0], fecha: -99, an: 1, te: 1, pr: 1, d: [0, 1, 0] }));
-  gl.activeTexture(gl.TEXTURE15); gl.bindTexture(so.b, so.t); gl.texParameteri(so.b, gl.TEXTURE_COMPARE_MODE, gl.NONE);
+  // cada cascada guarda aparte lo que no se mueve (ciudad, postes, arboles) y solo lo vuelve a dibujar cuando la camara ya se alejo; encima van coches y gente
+  let nc = 0, so = null, sF = null, fS = [], fF = []; const sComp = sampler({ lin: true, comp: true }), cas = [0, 1, 2, 3].map(() => ({ M: m4(), c: [0, 0, 0], fecha: -99, te: 1, pr: 1, d: [0, 1, 0], sucia: false, L: null }));
+  const creaSombras = () => { [...fS, ...fF].forEach(borrarFbo); if (so) { borrarTex(so); borrarTex(sF); } nc = cal.somN; so = tex({ f: 'd16', w: cal.som, h: cal.som, d: nc, arr: true, lin: false }); sF = tex({ f: 'd16', w: cal.som, h: cal.som, d: 3, arr: true, lin: false }); for (const t of [so, sF]) { gl.activeTexture(gl.TEXTURE15); gl.bindTexture(t.b, t.t); gl.texParameteri(t.b, gl.TEXTURE_COMPARE_MODE, gl.NONE); } fS = Array.from({ length: nc }, (_, i) => fbo([], [so, i])); fF = [0, 1, 2].map(i => fbo([], [sF, i])); for (const k of cas) k.fecha = -99; }; creaSombras();
+  /** algo cambio a d metros de la camara: esa sombra guardada ya no sirve */
+  R.ensucia = d => { for (let i = 0; i < nc; i++) if (d < cal.rango[i] * 1.2) cas[i].sucia = true; };
   const neg = tex({ f: 'rgba8', w: 1, h: 1, datos: new Uint8Array([0, 0, 0, 255]) }), bla = tex({ f: 'rgba8', w: 1, h: 1, datos: new Uint8Array([255, 255, 255, 255]) }), cero = tex({ f: 'rgba8', w: 1, h: 1, datos: new Uint8Array([0, 0, 0, 0]) }); R.bla = bla; R.neg = neg;
   const exA = [0, 1].map(() => tex({ f: 'rgba16f', w: 1, h: 1, lin: false })), exF = exA.map(t => fbo([t])); let ex = 0;
   // luces puntuales: rejilla de 12 m alrededor de la camara
@@ -135,14 +144,17 @@ export function crearRender(lienzo, cal) {
   const colorSol = y => { const Rg = 6362.6, Rt = 6460, r0 = Rg + .06; if (y < -.06) return [0, 0, 0]; const q = Math.max(y, -.004), d = -r0 * q + Math.sqrt(r0 * r0 * (q * q - 1) + Rt * Rt), o = [0, 0, 0]; for (let i = 0; i < 40; i++) { const a = i / 40, b = (i + 1) / 40, t0 = d * a * a, t1 = d * b * b, t = (t0 + t1) / 2, h = Math.sqrt(r0 * r0 + t * t + 2 * r0 * q * t) - 6360, dR = Math.exp(-h / 8), dM = Math.exp(-Math.max(h - 2.6, 0) / 1.1) * C.mie, dO = Math.max(0, 1 - Math.abs(h - 25) / 15); [5.802, 13.558, 33.1].forEach((v, k) => { o[k] += (t1 - t0) * (v * 1e-3 * dR + 4.5e-3 * dM + [.65, 1.881, .085][k] * 1e-3 * dO); }); } const f = suave(-.006, .012, y); return o.map((v, k) => Math.exp(-v) * E_SOL * [1, .985, .955][k] * f); };
   let VPant = m4(), camAnt = null, mp = [0, 0];
   const sombras = (cam, ctx) => {
-    const L = ctx.luz, arr = Math.abs(L[1]) > .99 ? [1, 0, 0] : [0, 1, 0], r = norm(cruz(arr, L)), u = cruz(L, r), fx = Math.tan(R.fov / 2), dia = Math.hypot(fx, fx * w / h);
-    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true); gl.clearDepth(1); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+    const L = ctx.luz, arr = Math.abs(L[1]) > .99 ? [1, 0, 0] : [0, 1, 0]; let libre = 1; R.nFija = 0;
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true); gl.clearDepth(1); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.6, 2);
     for (let i = 0; i < nc; i++) {
-      const k = cas[i], cada = [1, 1, 2, 6][i], sal = Math.hypot(cam.x - k.c[0], cam.z - k.c[2]) > cal.rango[i] * .4, gi = punto(k.d, L) < .99995; if (k.fecha >= 0 && (R.n + i) % cada && !sal && !gi) continue;
-      // esfera que envuelve la porcion del frustum
-      const n0 = i ? cal.rango[i - 1] * .85 : 0, f0 = cal.rango[i], ce = Math.min(f0, (n0 + f0) / 2 * (1 + dia * dia)), ra = Math.min(f0, Math.max(Math.hypot(f0 - ce, f0 * dia), Math.hypot(ce - n0, n0 * dia))), rad = Math.ceil(Math.min(ra, f0 * 1.0) * 1.03), cen = ra >= f0 ? 0 : ce, te = 2 * rad / cal.som, D = ctx.V.d, cw = [cam.x + D[0] * cen, cam.y + D[1] * cen, cam.z + D[2] * cen], a = Math.round(punto(cw, r) / te) * te, b = Math.round(punto(cw, u) / te) * te, pr = rad * 2 + 260, cl = punto(cw, L), ca = [cam.x, cam.y, cam.z], V = new Float32Array([r[0], u[0], L[0], 0, r[1], u[1], L[1], 0, r[2], u[2], L[2], 0, punto(ca, r) - a, punto(ca, u) - b, punto(ca, L) - cl - rad - 240, 1]);
-      mul(orto(-rad, rad, -rad, rad, 0, pr, cap.rz), V, k.M); k.c = ca; k.fecha = R.n; k.te = te; k.pr = pr; k.d = L.slice(); destino(fS[i]); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.6, 2);
-      const c2 = { ...ctx, M: k.M, i, P: planos(k.M, false).slice(0, 4), rad }; for (const f of R.somb) f(c2);
+      const k = cas[i], ran = cal.rango[i], paso = ran * .15, mv = Math.hypot(cam.x - k.c[0], cam.y - k.c[1], cam.z - k.c[2]), ed = R.n - k.fecha, forz = k.fecha < 0 || mv > paso || punto(k.d, L) < .99985, pide = mv > paso * .7 || k.sucia && ed > [10, 16, 30, 60][i] || punto(k.d, L) < .99996 && ed > 30; let nueva = false;
+      if (forz || pide && libre > 0) { // vuelve a dibujar lo fijo, centrado en la camara
+        libre--; nueva = true; R.nFija++; const r = norm(cruz(arr, L)), u = cruz(L, r), rad = Math.ceil(ran * 1.03 + paso), te = 2 * rad / cal.som, cw = [cam.x, cam.y, cam.z], a = Math.round(punto(cw, r) / te) * te, b = Math.round(punto(cw, u) / te) * te, pr = rad * 2 + 260, cl = punto(cw, L), V = new Float32Array([r[0], u[0], L[0], 0, r[1], u[1], L[1], 0, r[2], u[2], L[2], 0, punto(cw, r) - a, punto(cw, u) - b, punto(cw, L) - cl - rad - 240, 1]);
+        mul(orto(-rad, rad, -rad, rad, 0, pr, cap.rz), V, k.M); k.c = cw; k.fecha = R.n; k.te = te; k.pr = pr; k.d = L.slice(); k.rad = rad; k.sucia = false; destino(i < 3 ? fF[i] : fS[i]); gl.clear(gl.DEPTH_BUFFER_BIT); const c2 = { ...ctx, M: k.M, i, P: planos(k.M, false).slice(0, 4), rad }; for (const f of R.sombF) f(c2);
+      }
+      if (i > 2 || !nueva && R.n % [1, 1, 3][i]) continue; copiaProf(fF[i], fS[i], cal.som); destino(fS[i]);
+      // lo que se mueve: la matriz se corrige porque la camara ya no esta donde se guardo la cascada
+      const M = k.M.slice(), x = cam.x - k.c[0], y = cam.y - k.c[1], z = cam.z - k.c[2]; for (let f = 0; f < 4; f++) M[12 + f] = k.M[f] * x + k.M[4 + f] * y + k.M[8 + f] * z + k.M[12 + f]; const c2 = { ...ctx, M, i, P: planos(M, false).slice(0, 4), rad: k.rad }; for (const f of R.somb) f(c2);
     } gl.disable(gl.POLYGON_OFFSET_FILL);
   };
   const lucesRejilla = (cam, activas) => {
@@ -154,9 +166,14 @@ export function crearRender(lienzo, cal) {
     }
     R.nLuces = n - 1; gl.activeTexture(gl.TEXTURE15); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.bindTexture(gl.TEXTURE_2D, tLd); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, Math.min(MAXL, n + 1) * 3, 1, gl.RGBA, gl.FLOAT, lD); gl.bindTexture(gl.TEXTURE_2D, tLg); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GN * 3, GN, gl.RGBA_INTEGER, gl.UNSIGNED_SHORT, lG);
   };
+  const crono = cronometro(); R.gpu = 0;
+  /** Cambia de nivel sin recargar: todo menos el tamano de las texturas de materiales y del domo de nubes. */
+  R.calidad = n => { const q = CALIDADES[n], a = cal.som + 9 * cal.somN; for (const k of VIVAS) cal[k] = q[k]; if (a !== cal.som + 9 * cal.somN) creaSombras(); else for (const k of cas) k.fecha = -99; crono.limpia(); };
+  /** Cambia de nivel y espera a que la tarjeta termine: lo usa la prueba de arranque */
+  R.espera = () => { const p = new Uint8Array(4); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p); return p[0]; };
   /** Dibuja un cuadro. cam:{x,y,z,yaw,pit,rol,fov} */
   R.cuadro = (cam, dt) => {
-    if (!T) return; R.n++; R.t += dt; R.fov = cam.fov || R.fov; const A = astros(R.dia, R.hora), noc = nochePara(A.sol[1]), deDia = A.sol[1] > -.035, luz = (deDia ? A.sol : A.luna).slice(); if (luz[1] < .035) { luz[1] = .035; const l = Math.hypot(...luz); for (let i = 0; i < 3; i++) luz[i] /= l; } const cs = deDia ? colorSol(A.sol[1]) : [.030, .040, .062].map(v => v * lim((A.luna[1] + .05) * 4) * noc * 2.2), cerca = .08, V = vistaDe(cam.yaw, cam.pit, cam.rol || 0), pro = perspectiva(R.fov, w / h, cerca, cap.rz), j = (R.n % 16) + 1, jx = R.sinTemblor ? 0 : (halton(j, 2) - .5) * 2 / w, jy = R.sinTemblor ? 0 : (halton(j, 3) - .5) * 2 / h, VPn = mul(pro, V.m), pj = pro.slice(); pj[8] -= jx; pj[9] -= jy; const VP = mul(pj, V.m), VPi = inversa(VPn), dc = camAnt ? [cam.x - camAnt[0], cam.y - camAnt[1], cam.z - camAnt[2]] : [0, 0, 0]; if (Math.hypot(...dc) > 60) { R.corte = true; dc.fill(0); } if (R.corte) VPant = VPn;
+    if (!T) return; crono.inicia(); R.n++; R.t += dt; R.fov = cam.fov || R.fov; const A = astros(R.dia, R.hora), noc = nochePara(A.sol[1]), deDia = A.sol[1] > -.035, luz = (deDia ? A.sol : A.luna).slice(); if (luz[1] < .035) { luz[1] = .035; const l = Math.hypot(...luz); for (let i = 0; i < 3; i++) luz[i] /= l; } const cs = deDia ? colorSol(A.sol[1]) : [.030, .040, .062].map(v => v * lim((A.luna[1] + .05) * 4) * noc * 2.2), cerca = .08, V = vistaDe(cam.yaw, cam.pit, cam.rol || 0), pro = perspectiva(R.fov, w / h, cerca, cap.rz), j = (R.n % 16) + 1, jx = R.sinTemblor ? 0 : (halton(j, 2) - .5) * 2 / w, jy = R.sinTemblor ? 0 : (halton(j, 3) - .5) * 2 / h, VPn = mul(pro, V.m), pj = pro.slice(); pj[8] -= jx; pj[9] -= jy; const VP = mul(pj, V.m), VPi = inversa(VPn), dc = camAnt ? [cam.x - camAnt[0], cam.y - camAnt[1], cam.z - camAnt[2]] : [0, 0, 0]; if (Math.hypot(...dc) > 60) { R.corte = true; dc.fill(0); } if (R.corte) VPant = VPn;
     R.noche = noc; R.sol = A.sol; const tapa = Math.min(1, C.cob * 1.05), amp = 1 - .97 * suave(.8, .97, C.cob), lam = R.lamparas = suave(.10, -.02, A.sol[1]) * 1, ho = R.hora, ven = noc * (ho > 17 ? .62 - .5 * suave(21.5, 24, ho) : .12 * suave(4.5, 2, ho) + .07 + .28 * suave(5, 6.5, ho));
     const ctx = R.ctx = { cam, V, VPn, P: planos(VPn, cap.rz), luz, dt, R, d: V.d };
     C.cuadro({ sol: A.sol, luna: A.luna, luz: deDia ? A.sol : A.luna, noche: [noc * lim((A.luna[1] + .1) * 3), noc, noc, R.t], VPi, alt: Math.max(5, cam.y - 2600), dt, cam: [cam.x, cam.y, cam.z], rapido: R.cieloYa }); R.cieloYa = false;
@@ -164,7 +181,7 @@ export function crearRender(lienzo, cal) {
     // bloque uniforme
     let o = 0; const d = datos, p4 = (a, b, c, e) => { d[o++] = a; d[o++] = b; d[o++] = c; d[o++] = e; }; for (const m of [VP, VPn, VPant, VPi, V.m]) { d.set(m, o); o += 16; }
     p4(cam.x, cam.y, cam.z, R.t % 3720); p4(dc[0], dc[1], dc[2], dt); p4(luz[0], luz[1], luz[2], deDia ? 1 : 0); p4(cs[0] * amp, cs[1] * amp, cs[2] * amp, noc); p4(w, h, 1 / w, 1 / h); p4(jx, jy, cerca, R.n % 64); p4(R.mojado, R.lluvia, R.charcos, R.viento[2]); p4(R.viento[0], R.viento[1], C.cob, R.neblina); p4(ho, lam, ven, cal.alta); p4(Math.tan(R.fov / 2), w / h, 0, 0);
-    for (let i = 0; i < 4; i++) { const k = cas[Math.min(i, nc - 1)], m = k.M, q = m.slice(), x = cam.x - k.c[0], y = cam.y - k.c[1], z = cam.z - k.c[2]; for (let f = 0; f < 4; f++) q[12 + f] = m[f] * x + m[4 + f] * y + m[8 + f] * z + m[12 + f]; d.set(q, o); o += 16; } for (let i = 0; i < 4; i++) { const k = cas[Math.min(i, nc - 1)]; p4(cal.rango[i], k.te, k.pr, 0); }
+    for (let i = 0; i < 4; i++) { const k = cas[Math.min(i, nc - 1)], m = k.M, q = m.slice(), x = cam.x - k.c[0], y = cam.y - k.c[1], z = cam.z - k.c[2]; for (let f = 0; f < 4; f++) q[12 + f] = m[f] * x + m[4 + f] * y + m[8 + f] * z + m[12 + f]; d.set(q, o); o += 16; } for (let i = 0; i < 4; i++) { const k = cas[Math.min(i, nc - 1)]; p4(i < nc ? cal.rango[i] : cal.rango[nc - 1], k.te, k.pr, 0); }
     gl.bindBuffer(gl.UNIFORM_BUFFER, ubo); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, d); gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, ubo); lucesRejilla(cam, lam > .01);
     // bufer geometrico
     destino(T.fV); gl.clearBufferfv(gl.COLOR, 0, [-99, -99, 0, 0]); destino(T.fE); gl.depthMask(true); gl.clearDepth(cap.rz ? 0 : 1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(cap.rz ? gl.GREATER : gl.LESS); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
@@ -187,7 +204,7 @@ export function crearRender(lienzo, cal) {
       let le = [0, 0, 0]; const q = VPn, s = A.sol, sw = q[3] * s[0] + q[7] * s[1] + q[11] * s[2]; if (sw > 0 && s[1] > 0 && R.destello) { le = [(q[0] * s[0] + q[4] * s[1] + q[8] * s[2]) / sw * .5 + .5, (q[1] * s[0] + q[5] * s[1] + q[9] * s[2]) / sw * .5 + .5, R.destello * cs[1]]; }
       pantalla(P.fin, { tC: im, tB: T.b[0], tE: exA[ex], uFo: [.3, .018, cal.alta ? .55 : .7, R.saturacion], uSal: [W, H], uLen: le }, null, W, H);
     }
-    gl.depthMask(true); VPant = VPn; camAnt = [cam.x, cam.y, cam.z]; R.corte = false;
+    gl.depthMask(true); VPant = VPn; camAnt = [cam.x, cam.y, cam.z]; R.corte = false; crono.termina(); R.gpu = crono.ms;
   };
   R.proyecta = (x, y, z) => { const m = R.ctx.VPn, c = R.ctx.cam, a = x - c.x, b = y - c.y, e = z - c.z, k = m[3] * a + m[7] * b + m[11] * e + m[15]; return k <= 0 ? null : [((m[0] * a + m[4] * b + m[8] * e + m[12]) / k * .5 + .5), (.5 - (m[1] * a + m[5] * b + m[9] * e + m[13]) / k * .5), k]; };
   return R;

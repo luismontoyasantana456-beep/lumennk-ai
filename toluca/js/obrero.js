@@ -10,7 +10,7 @@ import { extrasLugar, arregla } from './lugares.js';
 import { jardines } from './jardines.js';
 import { azar, hash2 } from './mate.js';
 let B, T; const SW = 256, SH = 64; let lz, cx2;
-const GR = new Uint8Array(256); GR[M.baranda] = GR[M.reja] = GR[M.malla] = GR[M.hoja] = 1; GR[M.vial] = 2;
+const GR = new Uint8Array(256); GR[M.baranda] = GR[M.reja] = GR[M.malla] = GR[M.hoja] = 1; GR[M.vial] = 2; for (const k of ['ventana', 'letrero', 'luz', 'vidrio', 'agua', 'vitral', 'reloj', 'trasluz', 'seto', 'mural']) GR[M[k]] = 4; for (let i = 0; i < 16; i++) GR[M.fachada + i] = 4; const NG = 5;
 
 self.onmessage = async ev => {
   const d = ev.data; try {
@@ -27,10 +27,10 @@ export function bloque(R, cx, cz, lod) {
   extrasLugar(C, R);
   if (lod < 2) { puentes(m, B, T, cx, cz, yb, lod, cub); peatonales(m, B, T, cx, cz, yb, lod, cub, circ); const r = azar(cx * 91 + cz * 7); for (const b of R.bardas) barda(m, b, yS, lod, r); R.obj.forEach((o, i) => objeto(m, o, yS, lod, luces, circ, azar(hash2(Math.round((ox + o[0]) * 8), Math.round((oz + o[1]) * 8))))); jardines(C, R); semaforos(m, B, T, cx, cz, yb, ox, oz, circ, lod); }
   if (!lod) { vialidad(m, topes, B, T, cx, cz, yb); rayas(m, R, ox, oz, yb); }
-  // ordenar triangulos por grupo (opaco, recortado, pintura, suelo) y por celda para descartar lo que no se ve
-  const nc = lod ? lod > 1 ? 1 : 2 : 4, NC = nc * nc, tc = CH / nc, id = m.ind, p = m.p, n = m.ni, cub_ = new Int32Array(4 * NC + 1), lla = new Uint8Array(n / 3), caj = new Float32Array(4 * NC * 8); for (let i = 0; i < 4 * NC; i++) { caj[i * 8 + 2] = caj[i * 8 + 3] = caj[i * 8 + 4] = 1e9; caj[i * 8 + 5] = caj[i * 8 + 6] = caj[i * 8 + 7] = -1e9; }
+  // ordenar triangulos por grupo (muro, recortado, pintura, suelo, especial) y por celda para descartar lo que no se ve
+  const nc = lod ? lod > 1 ? 1 : 2 : 4, NC = nc * nc, tc = CH / nc, id = m.ind, p = m.p, n = m.ni, cub_ = new Int32Array(NG * NC + 1), lla = new Uint8Array(n / 3), caj = new Float32Array(NG * NC * 8); for (let i = 0; i < NG * NC; i++) { caj[i * 8 + 2] = caj[i * 8 + 3] = caj[i * 8 + 4] = 1e9; caj[i * 8 + 5] = caj[i * 8 + 6] = caj[i * 8 + 7] = -1e9; }
   for (let i = 0; i < n; i += 3) { const a = id[i] * 10, b = id[i + 1] * 10, c = id[i + 2] * 10, g = i < niS ? 3 : GR[p[a + 3]], x = (p[a] + p[b] + p[c]) / 192, z = (p[a + 2] + p[b + 2] + p[c + 2]) / 192, k = g * NC + Math.min(nc - 1, Math.max(0, x / tc | 0)) + nc * Math.min(nc - 1, Math.max(0, z / tc | 0)), q = k * 8; lla[i / 3] = k; cub_[k + 1] += 3; for (const v of [a, b, c]) for (let e = 0; e < 3; e++) { const w = p[v + e] / 64; if (w < caj[q + 2 + e]) caj[q + 2 + e] = w; if (w > caj[q + 5 + e]) caj[q + 5 + e] = w; } }
-  for (let i = 0; i < 4 * NC; i++) { caj[i * 8] = cub_[i]; caj[i * 8 + 1] = cub_[i + 1]; cub_[i + 1] += cub_[i]; } const o = new Uint32Array(n), q = cub_.slice(); for (let i = 0; i < n; i += 3) { const a = q[lla[i / 3]]; q[lla[i / 3]] += 3; o[a] = id[i]; o[a + 1] = id[i + 1]; o[a + 2] = id[i + 2]; }
+  for (let i = 0; i < NG * NC; i++) { caj[i * 8] = cub_[i]; caj[i * 8 + 1] = cub_[i + 1]; cub_[i + 1] += cub_[i]; } const o = new Uint32Array(n), q = cub_.slice(); for (let i = 0; i < n; i += 3) { const a = q[lla[i / 3]]; q[lla[i / 3]] += 3; o[a] = id[i]; o[a + 1] = id[i + 1]; o[a + 2] = id[i + 2]; }
   let y0 = 1e9, y1 = -1e9; for (let i = 1; i < m.nv * 10; i += 10) { const y = p[i]; if (y < y0) y0 = y; if (y > y1) y1 = y; } S.y0 = y0 / 64; S.y1 = y1 / 64; S.nc = NC; S.caj = caj; S.nv = m.nv; S.v = m.buf.slice(0, m.nv * 20); S.i = m.nv < 65536 ? new Uint16Array(o).buffer : o.buffer; S.i16 = m.nv < 65536; S.tr.push(S.v, S.i, caj.buffer);
   {
     const na = R.arb.length / 4, A = new Float32Array((na + C.arb.length / 5) * 6); for (let i = 0, k = 0; i < R.arb.length; i += 4) { const x = R.arb[i], z = R.arb[i + 1], h = hash2(Math.round((ox + x) * 4), Math.round((oz + z) * 4)); A[k++] = ox + x; A[k++] = T.y(ox + x, oz + z) + .1; A[k++] = oz + z; A[k++] = R.arb[i + 2]; A[k++] = R.arb[i + 3]; A[k++] = (h & 1023) / 1023; if (!lod) circ.push(x, z, .16 + R.arb[i + 2] * .012, 1e3); } for (let i = 0, k = na * 6; i < C.arb.length; i += 5) { const q = C.arb; A[k++] = ox + q[i]; A[k++] = yb + q[i + 4]; A[k++] = oz + q[i + 1]; A[k++] = q[i + 2]; A[k++] = q[i + 3]; A[k++] = (hash2(Math.round(q[i] * 9), Math.round(q[i + 1] * 9)) & 1023) / 1023; if (!lod) circ.push(q[i], q[i + 1], .14, 1e3); } S.arb = A; S.tr.push(A.buffer); if (lod < 2) { S.autos = autos(R, cx, cz, ox, oz); S.luces = new Float32Array(luces); S.tr.push(S.autos.buffer, S.luces.buffer); }

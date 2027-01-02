@@ -89,7 +89,7 @@ export function crearCielo(cal) {
   const N = cal.nubes, D = [0, 1, 2].map(() => tex({ f: 'rgba16f', w: N, h: N })), fD = D.map(x => fbo([x]));
   const f = {}; for (const k of ['tr', 'ms', 'sv', 'ap', 'cli', 'sh', 'som']) f[k] = fbo([t[k]]); f.env = fbo([t.env]);
   const p = { tr: prog('transmitancia', VS_PANT, FS_TR), ms: prog('multiple', VS_PANT, FS_MS), sv: prog('cielo', VS_PANT, FS_SV), ap: prog('aerea', VS_PANT, FS_AP), vol: prog('ruido3d', VS_PANT, FS_VOL), cli: prog('clima', VS_PANT, FS_CLIMA), nub: prog('nubes', VS_PANT, FS_NUB), som: prog('sombra-nubes', VS_PANT, FS_SOMN), env: prog('entorno', VS_PANT, FS_ENV), sh: prog('armonicos', VS_PANT, FS_SH) };
-  let mieA = -1, fase = 0, TI = cal.nubesTeselas, a = 0, b = 1, c = 2, n = 0, mezcla = 1, tv = -99, off = [0, 0], primera = true;
+  let mieA = -1, fase = 0, TI = cal.nubesTeselas, arr = 0, arrN = 1, a = 0, b = 1, c = 2, n = 0, mezcla = 1, tv = -99, off = [0, 0], primera = true;
   const E = { t, mie: 2.1, cob: .52, den: 24, viento: [.011, .004], mezcla: 0 };
   const atm = () => ({ tTr: t.tr, tMs: t.ms, tSv: t.sv, tAp: t.ap, uMie: E.mie }), nub = () => ({ tBase: t.base, tDet: t.det, tCli: t.cli, uNub: [E.cob, off[0], off[1], E.den] });
   E.uniformes = () => ({ ...atm(), ...nub(), tNA: D[a], tNB: D[b], uNmix: mezcla, uSolD: E.sol, uLunaD: E.luna, uNoche: E.noche, tEnv: t.env, tSH: t.sh, tSomN: t.som });
@@ -110,9 +110,10 @@ export function crearCielo(cal) {
     if (mieA !== E.mie) { pantalla(p.tr, { uMie: E.mie }, f.tr); pantalla(p.ms, atm(), f.ms); mieA = E.mie; }
     pantalla(p.sv, { ...atm(), uSol: o.sol }, f.sv); pantalla(p.ap, { ...atm(), uSol: o.sol, uVPi: o.VPi, uAlt: o.alt / 1000, uGr: suave(.8, .97, E.cob) }, f.ap);
     off = [off[0] + E.viento[0] * o.dt, off[1] + E.viento[1] * o.dt];
-    if (primera || o.rapido) { tesela(a, 0, true, b); for (let i = 1; i < (cal.nubesIni || 6); i++) { tesela(i & 1 ? b : a, i, true, i & 1 ? a : b, 1 / (i + 1)); } mezcla = 1; fase = 0; primera = false; pantalla(p.som, { ...atm(), ...nub(), uLuz: o.luz, uC: [o.cam[0] / 1000, o.cam[2] / 1000] }, f.som); E.somC = [o.cam[0], o.cam[2]]; entorno(); return; }
+    if (primera || o.rapido || arr) { // domo completo, una pasada por cuadro para no congelar la imagen
+      if (o.rapido || primera) { arr = 0; arrN = cal.nubesIni || 6; TI = cal.nubesTeselas; } tesela(a, arr, true, b, 1 / (arr + 1)); [a, b] = [b, a]; arr = arr + 1 < arrN ? arr + 1 : 0; mezcla = 1; fase = 0; primera = false; if (arr > 1) return; pantalla(p.som, { ...atm(), ...nub(), uLuz: o.luz, uC: [o.cam[0] / 1000, o.cam[2] / 1000] }, f.som); E.somC = [o.cam[0], o.cam[2]]; entorno(); return; }
     tesela(c, fase, false, b, .22); fase++; mezcla = Math.min(1, fase / TI);
-    if (fase >= TI) { fase = 0; [a, b, c] = [b, c, a]; mezcla = 0; pantalla(p.som, { ...atm(), ...nub(), uLuz: o.luz, uC: [o.cam[0] / 1000, o.cam[2] / 1000] }, f.som); E.somC = [o.cam[0], o.cam[2]]; }
+    if (fase >= TI) { fase = 0; TI = cal.nubesTeselas; [a, b, c] = [b, c, a]; mezcla = 0; pantalla(p.som, { ...atm(), ...nub(), uLuz: o.luz, uC: [o.cam[0] / 1000, o.cam[2] / 1000] }, f.som); E.somC = [o.cam[0], o.cam[2]]; }
     if (fase % 8 === 4) entorno();
   };
   return E;

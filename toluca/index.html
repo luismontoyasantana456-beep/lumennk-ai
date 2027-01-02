@@ -20,6 +20,7 @@
   <div id="sup"><p id="reloj"><span id="hora">17:10</span> <span id="temp">16 °C</span></p><button id="b-menu" class="redondo" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   <p id="aviso" role="status" aria-live="polite"></p>
   <div id="ruta-hud" hidden><p class="letrero" id="ruta-t"></p><p id="ruta-s"></p></div>
+  <p id="fps" hidden></p>
   <div id="radar-c"><canvas id="radar" width="360" height="300" aria-hidden="true"></canvas><p id="calle"></p></div>
   <div id="tablero" hidden><p><span id="vel">0</span> <span class="uni">km/h</span></p><p id="marcha"></p></div>
   <ul id="sug"></ul>
@@ -77,13 +78,14 @@
     <div class="campo"><label for="c-paso">Paso del tiempo</label><select id="c-paso"><option value="0">Detenido</option><option value="1">Una hora cada 4 minutos</option><option value="4">Una hora por minuto</option><option value="48">Un día en 2 minutos</option></select></div>
   </div>
   <div id="p-aju" role="tabpanel" aria-labelledby="t-aju" hidden>
-    <div class="campo"><label for="a-cal">Calidad gráfica</label><select id="a-cal"><option value="auto">Automática</option><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option><option value="ultra">Ultra</option></select><p id="a-cal-n" class="nota"></p></div>
+    <div class="campo"><label for="a-cal">Calidad gráfica</label><select id="a-cal"><option value="auto">Automática (se ajusta a tu equipo)</option><option value="minima">Mínima</option><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option><option value="ultra">Ultra</option></select><p id="a-cal-n" class="nota"></p></div>
     <div class="campo"><label for="a-mov">Desenfoque de movimiento</label><input id="a-mov" type="range" min="0" max="1" step="0.05"></div>
     <div class="campo"><label for="a-fov">Campo de visión</label><input id="a-fov" type="range" min="50" max="90" step="1"></div>
     <div class="campo"><label for="a-tra">Cantidad de tránsito</label><input id="a-tra" type="range" min="0" max="1.6" step="0.05"></div>
     <div class="campo"><label for="a-vol">Volumen</label><input id="a-vol" type="range" min="0" max="1" step="0.02"></div>
     <div class="campo"><label for="a-sen">Sensibilidad al mirar</label><input id="a-sen" type="range" min="0.3" max="2.5" step="0.05"></div>
-    <label class="palomita"><input type="checkbox" id="a-din"> Bajar la resolución cuando la imagen se trabe</label>
+    <label class="palomita"><input type="checkbox" id="a-din"> Ajustar el detalle solo para que no se trabe</label>
+    <label class="palomita"><input type="checkbox" id="a-fps"> Mostrar los cuadros por segundo</label>
     <label class="palomita"><input type="checkbox" id="a-inv"> Invertir la vista vertical</label>
     <label class="palomita"><input type="checkbox" id="a-rad"> Música cuando vas de pasajero</label>
   </div>

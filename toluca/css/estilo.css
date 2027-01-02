@@ -58,6 +58,7 @@ h1.letrero { font-size: clamp(64px, 11.5vw, 148px); rotate: -1.2deg; padding: .1
 #aviso { position: absolute; top: calc(18px + var(--sa)); left: 50%; transform: translateX(-50%); max-width: min(560px, calc(100% - 210px)); text-align: center; font-weight: 600; opacity: 0; transition: opacity .25s; text-wrap: balance; }
 #aviso.ve { opacity: 1; }
 #hud.conruta #aviso { top: calc(92px + var(--sa)); }
+#fps { position: absolute; top: calc(10px + var(--sa)); left: 50%; transform: translateX(-50%); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 #radar-c { position: absolute; left: calc(18px + var(--si)); bottom: calc(16px + var(--sb)); }
 #radar { display: block; width: 216px; height: 180px; border-radius: 16px; border: 3px solid rgba(251, 252, 248, .88); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); background: #1d3d33; }
 #calle { margin-top: 8px !important; font-weight: 700; font-size: 18px; line-height: 1.2; min-height: 1.2em; width: 216px; text-wrap: balance; }

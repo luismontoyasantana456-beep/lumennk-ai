@@ -11,7 +11,7 @@ export function iniciarGL(lienzo) {
   cap.an = an; cap.aniso = an ? gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT) : 0;
   const cc = gl.getExtension('EXT_clip_control');
   if (cc) { cc.clipControlEXT(cc.LOWER_LEFT_EXT, cc.ZERO_TO_ONE_EXT); cap.rz = true; }
-  cap.par = gl.getExtension('KHR_parallel_shader_compile');
+  cap.par = gl.getExtension('KHR_parallel_shader_compile'); cap.reloj = gl.getExtension('EXT_disjoint_timer_query_webgl2');
   cap.maxTam = gl.getParameter(gl.MAX_TEXTURE_SIZE);
   const d = gl.getExtension('WEBGL_debug_renderer_info');
   cap.gpu = d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : '';
@@ -78,7 +78,7 @@ export function usar(P, u) {
 const F = {
   rgba8: ['RGBA8', 'RGBA', 'UNSIGNED_BYTE'], srgb: ['SRGB8_ALPHA8', 'RGBA', 'UNSIGNED_BYTE'], r8: ['R8', 'RED', 'UNSIGNED_BYTE'], rg8: ['RG8', 'RG', 'UNSIGNED_BYTE'],
   rgba16f: ['RGBA16F', 'RGBA', 'HALF_FLOAT'], rg16f: ['RG16F', 'RG', 'HALF_FLOAT'], r16f: ['R16F', 'RED', 'HALF_FLOAT'], r32f: ['R32F', 'RED', 'FLOAT'], hdr: ['R11F_G11F_B10F', 'RGB', 'UNSIGNED_INT_10F_11F_11F_REV'],
-  rgb10: ['RGB10_A2', 'RGBA', 'UNSIGNED_INT_2_10_10_10_REV'], rgba32f: ['RGBA32F', 'RGBA', 'FLOAT'], d32: ['DEPTH_COMPONENT32F', 'DEPTH_COMPONENT', 'FLOAT'], d24: ['DEPTH_COMPONENT24', 'DEPTH_COMPONENT', 'UNSIGNED_INT'],
+  rgb10: ['RGB10_A2', 'RGBA', 'UNSIGNED_INT_2_10_10_10_REV'], rgba32f: ['RGBA32F', 'RGBA', 'FLOAT'], d32: ['DEPTH_COMPONENT32F', 'DEPTH_COMPONENT', 'FLOAT'], d24: ['DEPTH_COMPONENT24', 'DEPTH_COMPONENT', 'UNSIGNED_INT'], d16: ['DEPTH_COMPONENT16', 'DEPTH_COMPONENT', 'UNSIGNED_SHORT'],
 };
 /** tex({f:'rgba8',w,h,d,datos,lin,mip,rep,arr,vol}) */
 export function tex(o) {
@@ -129,3 +129,11 @@ export function pantalla(P, u, dst, w, h) {
   gl.bindVertexArray(vaoVacio); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 export function bufer(datos, tipo, uso) { const b = gl.createBuffer(); tipo = tipo || gl.ARRAY_BUFFER; gl.bindBuffer(tipo, b); gl.bufferData(tipo, datos, uso || gl.STATIC_DRAW); return b; }
+
+/** Copia de profundidad entre destinos del mismo tamano. */
+export function copiaProf(a, b, n) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, a.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, b.f); gl.blitFramebuffer(0, 0, n, n, 0, 0, n, n, gl.DEPTH_BUFFER_BIT, gl.NEAREST); }
+/** Cronometro de la tarjeta grafica: milisegundos por cuadro, con retraso de unos cuadros. Devuelve 0 si el navegador no lo ofrece. */
+export function cronometro() {
+  const x = cap.reloj, L = []; let abierta = null, ms = 0, libre = [];
+  return { inicia() { if (!x || abierta || L.length > 5) return; abierta = libre.pop() || gl.createQuery(); gl.beginQuery(x.TIME_ELAPSED_EXT, abierta); }, termina() { if (!abierta) return; gl.endQuery(x.TIME_ELAPSED_EXT); L.push(abierta); abierta = null; while (L.length && gl.getQueryParameter(L[0], gl.QUERY_RESULT_AVAILABLE)) { const q = L.shift(), mal = gl.getParameter(x.GPU_DISJOINT_EXT), v = gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6; libre.push(q); if (!mal && v > .05 && v < 900) ms = ms ? ms + (v - ms) * .12 : v; } }, get ms() { return ms; }, limpia() { ms = 0; } };
+}

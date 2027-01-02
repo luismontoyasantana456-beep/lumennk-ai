@@ -1,0 +1,107 @@
+// Templos con huella real y traza aproximada (Santa Veracruz, El Calvario de Metepec) y la graderia pintada de C.U.
+import { Marco, M, caja, cilindro, revolucion, caja2 } from './geo.js';
+import * as A from './arqui.js';
+const PI = Math.PI, BRONCE = [84, 70, 48], HIERRO = [34, 36, 38];
+
+function campana(m, p, r) { m.usa(M.cromo, BRONCE, 0); revolucion(m, p[0], p[1] - r * 1.5, p[2], [[r, 0], [r * .82, r * .25], [r * .62, r * .8], [r * .5, r * 1.3], [.02, r * 1.5]], 10); m.usa(M.madera, [92, 64, 44], 0); caja(m, p[0], p[1], p[2], r * 2.4, .12, .14); }
+function cruz(m, p, h, ya) { m.usa(M.metal, HIERRO, 0); caja(m, p[0], p[1], p[2], .07, h, .07, ya); caja(m, p[0], p[1] + h * .62, p[2], h * .5, .07, .07, ya); }
+
+/** cuerpo de campanas con cuatro vanos, pinaculos, cupulin de media naranja y cruz */
+function torre(C, F, u0, u1, d0, d1, v, o) {
+  const m = C.m, D = C.lod === 0, far = C.lod > 1, nA = D ? 10 : 5, h = o.ht, pi = () => m.usa(M.sillar, o.pie, 0), to = () => m.usa(o.mt, o.ct, o.s), ya = Math.atan2(F.tz, F.tx);
+  for (const G of A.caras(F, u0, u1, d0, d1, v)) {
+    const g = G.L / 2, a = G.L * .36; to(); if (far) { G.r(0, 0, G.L, h); m.usa(M.liso, [24, 24, 26], 200); G.r(g - a / 2, .7, g + a / 2, h * .62, .03); continue; }
+    A.arco(G, 0, 0, G.L, h, g, a, .85, h * .5, .7, nA); pi(); A.arquivolta(G, g, a, .85, h * .5, .2, .1, nA); for (const t of [.38, G.L - .38]) G.caja(t - .28, .3, 0, t + .28, h - .5, .16); G.caja(0, 0, 0, G.L, .32, .22); G.caja(g - a / 2 - .1, .78, -.4, g + a / 2 + .1, .92, .1); A.cornisa(G, -.1, G.L + .1, h - .55, .6, .42); if (D) campana(m, G.P(g, h * .5 + .38, -.85), .4);
+  }
+  pi(); F.arriba(u0 - .42, u1 + .42, v + h + .05, d0 - .42, d1 + .42); const R = (u1 - u0) / 2, q = F.P((u0 + u1) / 2, v + h + .05, (d0 + d1) / 2);
+  if (!far) for (const [i, j] of [[u0, d0], [u1, d0], [u1, d1], [u0, d1]]) { const p = F.P(i, v + h + .05, j); caja(m, p[0], p[1], p[2], .42, .5, .42, ya); revolucion(m, p[0], p[1] + .5, p[2], [[.16, 0], [.21, .1], [.12, .26], [.09, .6], [.01, 1]], 6); }
+  to(); cilindro(m, q[0], q[1], q[2], R * .84, R * .82, R * .55, far ? 8 : 8, false); pi(); revolucion(m, q[0], q[1] + R * .55, q[2], [[R * .82, 0], [R * .94, .06], [R * .94, .22], [R * .8, .26]], far ? 8 : 16); m.usa(M.azulejo, o.cu, 0); A.mediaNaranja(m, q[0], q[1] + R * .55 + .24, q[2], R * .8, R * .9, far ? 8 : 16, D ? 8 : 0); const y = q[1] + R * 1.45 + .2; pi(); revolucion(m, q[0], y, q[2], [[.34, 0], [.3, .08], [.24, .6], [.36, .68], [.2, .9], [.03, 1.15]], 8); cruz(m, [q[0], y + 1.1, q[2]], 1.1, ya);
+}
+
+/** fachada de dos cuerpos entre dos torres. F mira al atrio y su y es el piso del templo */
+function fachada(C, U, F, o) {
+  const m = C.m, D = C.lod === 0, far = C.lod > 1, W = F.L, c = W / 2, tw = o.tw, a = c - tw, nA = D ? 12 : 6, ya = Math.atan2(F.tz, F.tx), e = .9, h1 = o.h1, v2 = h1 + e, v3 = v2 + o.h2, v4 = v3 + e, mu = () => m.usa(o.mat, o.col, o.s), pi = () => m.usa(M.sillar, o.pie, 0);
+  F.ao0 = 2; pi(); F.caja(0, o.base, 0, W, .8, .22, false);
+  if (far) { mu(); F.r(0, .8, W, v4); m.usa(M.porton, [84, 52, 36], 200); F.r(c - 1.25, 0, c + 1.25, 4.6, .24); pi(); F.caja(0, h1, 0, W, v2, .4); F.caja(0, v3, 0, W, v4, .4); }
+  else {
+    mu(); A.arco(F, tw, 0, W - tw, h1, c, 2.5, 0, 3.4, .8, nA); m.usa(M.porton, [98, 62, 42], 200); A.hoja(F, c, 2.5, 0, 3.4, -.7, nA); pi(); A.arquivolta(F, c, 2.5, 0, 3.4, .32, .18, nA); F.caja(c - .2, 4.6, 0, c + .2, 5.25, .3); if (D) F.caja(c - 1.25, -.02, -.7, c + 1.25, .1, .3);
+    const col = o.dobles ? [a - 1.42, a - .5] : [a - .55]; for (const s of [-1, 1]) {
+      for (const x of col) { const u = c + s * x; pi(); F.caja(u - .4, 0, 0, u + .4, 1.25, .86); A.columna(m, F.P(u, 1.25, .46), .27, h1 - 1.25, ya, D ? 12 : 6); F.caja(u - .36, v2, 0, u + .36, v2 + .8, .66); A.columna(m, F.P(u, v2 + .8, .36), .22, o.h2 - .8, ya, D ? 12 : 6); }
+      const u0 = s < 0 ? 0 : W - tw, u1 = u0 + tw, g = (u0 + u1) / 2; mu(); F.r(u0, .8, u1, h1); F.r(u0, v2, u1, v3); pi(); for (const t of [u0 + .36, u1 - .36]) { F.caja(t - .34, .8, 0, t + .34, h1, .18); F.caja(t - .3, v2, 0, t + .3, v3, .16); }
+      U.ventana(F, g - .42, 2.9, g + .42, 4.5, .02, 2 | 48, 7 + s); U.marcoV(F, g - .42, 2.9, g + .42, 4.5, .2, .12, M.sillar, o.pie); if (s === o.reloj) { pi(); A.aro(F, g, v2 + o.h2 * .52, .82, .2, .16, 20); m.usa(M.reloj, [255, 255, 255], 0); const r = .8, v = v2 + o.h2 * .52; F.ruv(g - r, v - r, g + r, v + r, .06, 0, 0, 1, 1); } else { pi(); A.aro(F, g, v2 + o.h2 * .52, .55, .18, .14, 16); m.usa(M.vidrio, [60, 66, 72], 7); A.disco(F, g, v2 + o.h2 * .52, .55, .04, 16); }
+    }
+    pi(); A.entablamento(F, 0, W, h1, e, .5, 0, D); A.entablamento(F, tw - .1, W - tw + .1, h1, e, .5, .5, D);
+    mu(); F.hueco(tw, v2, W - tw, v3, c - .8, v2 + 1, c + .8, v2 + 3.1, .5); m.usa(M.vitral, [255, 0, 0], 60); F.r(c - .8, v2 + 1, c + .8, v2 + 3.1, -.45); pi(); U.marcoV(F, c - .8, v2 + 1, c + .8, v2 + 3.1, .26, .14, M.sillar, o.pie); A.entablamento(F, 0, W, v3, e, .5, 0, D); A.entablamento(F, tw - .1, W - tw + .1, v3, e, .5, .36, D);
+  }
+  pi(); A.fronton(F, tw, W - tw, v4, 2.1, .7); mu(); A.cuerpo(F, tw, W - tw, -1.1, -.05, o.h - 1, v4); if (!far) { const p = F.P(c, v4 + 2, .2); pi(); caja(m, p[0], p[1], p[2], .5, .5, .5, ya); cruz(m, [p[0], p[1] + .5, p[2]], 1.3, ya); }
+  for (const s of [-1, 1]) { const u0 = s < 0 ? 0 : W - tw, u1 = u0 + tw; mu(); A.caras(F, u0, u1, -tw, 0, o.base).forEach((G, i) => { if (i) G.r(0, 0, G.L, v4 - o.base); }); pi(); F.arriba(u0, u1, v4 + .02, -tw, 0); torre(C, F, u0 + .14, u1 - .14, -tw + .14, -.14, v4, o); }
+}
+
+/** nave con contrafuertes, ventanas altas y boveda de canon; va de d0 (frente) a d1 (fondo) */
+function nave(C, U, F, u0, u1, d0, d1, o) {
+  const m = C.m, D = C.lod === 0, far = C.lod > 1, H = o.h, mu = () => m.usa(o.mat2 || o.mat, o.col2 || o.col, o.s), pi = () => m.usa(M.sillar, o.pie, 0), S = A.caras(F, u0, u1, d1, d0, 0);
+  S.forEach((G, i) => { if (!i) return; mu(); G.ao0 = 2; G.muro(0, o.base, G.L, H); pi(); if (!far) A.cornisa(G, 0, G.L, H - .5, .55, .36); if (i === 2 || far) return; const n = Math.max(2, Math.round(G.L / 6)), b = G.L / n; for (let j = 0; j < n; j++) { const u = (j + .5) * b; U.ventana(G, u - .55, H * .56, u + .55, H * .56 + 2, .02, 2 | 48, j * 7); U.marcoV(G, u - .55, H * .56, u + .55, H * .56 + 2, .2, .1, M.sillar, o.pie); mu(); G.caja(j * b - .35, o.base, 0, j * b + .35, H - 1.1, .75, false); } });
+  m.usa(M.imper, o.techo, 0); F.arriba(u0, u1, H, d1, d0, .9); const N = S[1]; A.canon(N, 0, N.L, -(u1 - u0) + .5, -.5, H, (u1 - u0) * .2, D ? 12 : 6);
+}
+function domo(C, p, R, o) { // tambor ochavado, media naranja de azulejo y linternilla
+  const m = C.m, D = C.lod === 0, far = C.lod > 1, pi = () => m.usa(M.sillar, o.pie, 0), h = R * .6, n = far ? 10 : 24; m.usa(o.mat2 || o.mat, o.col2 || o.col, o.s); cilindro(m, p[0], p[1], p[2], R * 1.04, R * 1.02, h, 8, false); pi(); revolucion(m, p[0], p[1] + h, p[2], [[R, 0], [R * 1.12, .1], [R * 1.12, .35], [R, .42]], n);
+  if (!far) for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * 2 * PI; m.usa(M.vidrio, [60, 66, 72], 7); caja(m, p[0] + Math.cos(a) * R * .96, p[1] + h * .25, p[2] + Math.sin(a) * R * .96, .12, h * .55, R * .3, a); } m.usa(M.azulejo, o.cu, 0); A.mediaNaranja(m, p[0], p[1] + h + .4, p[2], R, R * .95, n, D ? 8 : 0); const y = p[1] + h + .35 + R * .93; pi(); cilindro(m, p[0], y, p[2], R * .17, R * .16, R * .36, 8, true); revolucion(m, p[0], y + R * .36, p[2], [[R * .22, 0], [R * .2, .1], [R * .1, .5], [.03, .7]], 10); cruz(m, [p[0], y + R * .36 + .65, p[2]], 1.2, 0);
+}
+
+// ---------- Santa Veracruz: primera piedra de 1753; fachada de dos cuerpos y reloj en una torre
+export function veracruz(e, C, B, U) {
+  const y = B.y0 + .25, F = new Marco(C.m, 74.7 - C.ox, 70.2 - C.oz, 74.9 - C.ox, 86.1 - C.oz, y), o = { mat: M.aplanado, col: [240, 230, 210], s: 40, pie: [224, 206, 188], cu: [226, 190, 120], mt: M.sillar, ct: [236, 222, 204], techo: [196, 92, 68], tw: 4.1, h1: 6.2, h2: 4.4, h: 11, ht: 4.4, base: -1.2, dobles: 1, reloj: 1 }, m = C.m;
+  fachada(C, U, F, o); nave(C, U, F, 0, F.L, -4.1, -42.9, o); domo(C, F.P(F.L / 2, o.h + 1.2, -31), 5, o);
+  // sacristia al sureste y pasillo al poniente
+  for (const [u0, u1, d1, d0, h] of [[17.1, 25.7, -43.1, -22.9, 6], [16.1, 20.2, -4, 8.9, 4.2]]) { m.usa(M.aplanado, o.col, 40); for (const G of A.caras(F, u0, u1, d1, d0, -1.2)) { m.usa(M.aplanado, o.col, 40); G.r(0, 0, G.L, h + 1.2); if (C.lod < 2 && G.L > 6) for (let k = 0; k < Math.floor(G.L / 4); k++) { const u = 2 + k * 4; U.ventana(G, u - .5, 2.4, u + .5, 4, .02, 2 | 8 | 16, k * 5); } m.usa(M.sillar, o.pie, 0); G.caja(0, h + .8, 0, G.L, h + 1.2, .12); } m.usa(M.imper, o.techo, 0); F.arriba(u0, u1, h - .2, d1, d0, .9); }
+  return true;
+}
+
+// ---------- El Calvario, en el cerro de Los Magueyes: escalinata larga, torres rojas y mural de barro del arbol de la vida
+export function calvario(e, C, B, U) {
+  const m = C.m, D = C.lod === 0, far = C.lod > 1, F = new Marco(m, 5425.3 - C.ox, 4680.4 - C.oz, 5412.5 - C.ox, 4678.8 - C.oz, 0), W = F.L, c = W / 2, pc = F.P(c, 0, 0), g0 = C.yS(pc[0], pc[2]), y = F.y = g0 + 2, o = { mat: M.tabique, col: [236, 178, 158], s: 0, mat2: M.aplanado, col2: [226, 198, 160], pie: [242, 232, 214], cu: [214, 84, 62], mt: M.aplanado, ct: [186, 66, 50], techo: [188, 84, 64], tw: 3.5, h1: 5.7, h2: 3.9, h: 9.4, ht: 4, base: -5, dobles: 0, reloj: -1 };
+  fachada(C, U, F, o); nave(C, U, F, 1.5, 10.8, -3.5, -22, o); domo(C, F.P(6.1, o.h + .9, -19), 3.7, o);
+  for (const [u, d, r, h] of [[10.6, -21.5, 3.7, 7], [.9, -21.5, 3.7, 7], [6.1, -26.3, 4.5, 8]]) { const p = F.P(u, 0, d), n = D ? 20 : 8; m.usa(M.aplanado, o.col2, 0); cilindro(m, p[0], p[1] - 3, p[2], r, r, h + 3, n, false); m.usa(M.sillar, o.pie, 0); revolucion(m, p[0], p[1] + h - .3, p[2], [[r, 0], [r + .22, .1], [r + .22, .4], [r - .1, .45]], n); m.usa(M.azulejo, o.cu, 0); A.mediaNaranja(m, p[0], p[1] + h + .1, p[2], r, r * .55, n, D ? 8 : 0); }
+  // atrio: plataforma, balaustrada y primer tramo
+  const ca = () => m.usa(M.cantera, [240, 226, 212], 0), q0 = -3.2, q1 = W + 3.2, s0 = c - 3.3, s1 = c + 3.3, da = 6.6; ca(); m.usa(M.tezontle, [255, 250, 246], 0); for (const [i, G] of A.caras(F, q0, q1, -3, da, -5).entries()) { if (!i) { G.r(0, 0, s0 - q0, 5); G.r(s1 - q0, 0, G.L, 5); } else if (i !== 2) G.r(0, 0, G.L, 5); } ca(); F.arriba(q0, q1, .01, -3, da); const gy = d => { const p = F.P(c, 0, d); return C.yS(p[0], p[2]) - y; }; let ng = 4; while (ng < 60 && -ng * .162 > gy(da + ng * .32) + .08) ng++; const d1 = da + ng * .32, a = F.P(c, 0, -3), b = F.P(c, 0, da), k = F.P(c, gy(d1) + .05, d1); C.cub.push(a[0] + C.ox, a[1] + C.yb, a[2] + C.oz, b[0] + C.ox, b[1] + C.yb, b[2] + C.oz, W / 2 + 3.2, b[0] + C.ox, b[1] + C.yb, b[2] + C.oz, k[0] + C.ox, k[1] + C.yb, k[2] + C.oz, 3.3);
+  const X = F.sale(da - .34); m.usa(M.sillar, o.pie, 0); if (!far) { A.balaustrada(X, q0, s0, .02, .95, 0, D); A.balaustrada(X, s1, q1, .02, .95, 0, D); for (const s of [0, 1]) { const u = s ? s1 : s0, v = s ? q1 : q0; for (const t of [u, v]) X.caja(t - .3, 0, -.15, t + .3, 1.35, .45); const p = X.P(u, 1.35, .15); revolucion(m, p[0], p[1], p[2], [[.2, 0], [.34, .15], [.38, .4], [.2, .5]], 10); const i = X.P(u, 0), j = X.P(v, 0), l = F.P(v, 0, -3); C.muros.push(i[0], i[2], j[0], j[2], j[0], j[2], l[0], l[2]); } ca(); A.gradas(F, s0, s1, 0, da, ng, .32, .162); }
+  // escalinata sobre la ladera, con jardineras y palmas
+  const paso = D ? .9 : 2.7, fin = 66; if (!far) { for (let d = d1 + .02; d < fin; d += paso) { const t = Math.max(gy(d), gy(d + paso)) + .05; ca(); F.caja(s0, t - .7, d, s1, t, d + paso, false); } for (const s of [-1, 1]) for (let d = d1 + .3; d < fin - 2; d += 3.2) { const u = c + s * 4, t = gy(d) + .5; m.usa(M.aparente, [226, 214, 198], 0); F.caja(u - .55, t - 1.4, d, u + .55, t, d + 3.1, false); m.usa(M.seto, [92, 128, 64], (d * 9 & 127) + 30); F.caja(u - .42, t, d + .12, u + .42, t + .35, d + 2.98, false); } }
+  for (const s of [-1, 1]) for (let d = da + 7, i = 0; d < fin; d += 9.5, i++) { const p = F.P(c + s * 6.2, 0, d); C.arb.push(p[0], p[2], 7.5 + (i * 7 % 5) * .6, 5, C.yS(p[0], p[2])); }
+  // muro con el arbol de la vida al pie de la escalinata
+  { const d = 52, p = F.P(c + 11, 0, d), G = Object.assign(F.sale(d), { y: C.yS(p[0], p[2]) }), u0 = c + 5.2, u1 = u0 + 12; m.usa(M.tezontle, [255, 250, 246], 0); G.caja(u0, -1.5, -.6, u1, 5.3, 0); m.usa(M.sillar, o.pie, 0); G.caja(u0 - .15, 5.3, -.7, u1 + .15, 5.55, .12); m.usa(M.mural, [0, 0, 0], 0); G.ruv(u0 + .3, .75, u1 - .3, 5.05, .03, 0, 0, 11.4, 4.3); const i = G.P(u0, 0), j = G.P(u1, 0), l = G.P(u1, 0, -.6), n = G.P(u0, 0, -.6); C.muros.push(i[0], i[2], j[0], j[2], j[0], j[2], l[0], l[2], l[0], l[2], n[0], n[2], n[0], n[2], i[0], i[2]); }
+  return true;
+}
+
+// ---------- kiosco ochavado de la plaza de Metepec: basa de cantera, columnas de hierro y cubierta de lamina con remate
+export function kiosco(e, C, B, U) {
+  const m = C.m, D = C.lod === 0, far = C.lod > 1, b0 = caja2(B.p), x = b0.cx, z = b0.cz, R = 3.7, y = C.yS(x, z), h = 1.15, n = 8, V = (r, i, k = .5) => { const a = (i + k) / n * 2 * PI; return [x + Math.cos(a) * r, z + Math.sin(a) * r]; }, ver = [44, 92, 66], pi = () => m.usa(M.sillar, [226, 210, 194], 0); e.abierto = true;
+  for (let i = 0; i < n; i++) {
+    const a = V(R, i + 1), b = V(R, i), F = new Marco(m, a[0], a[1], b[0], b[1], y), L = F.L, esc = i === 5; pi(); F.r(0, -.6, L, h); F.caja(0, h - .16, 0, L, h, .12); F.caja(0, 0, 0, L, .2, .1); m.usa(M.azulejo, [226, 198, 150], 0); m.tri(m.vert(x, y + h, z, 0, 1, 0, 0, 0), m.vert(a[0], y + h, a[1], 0, 1, 0, a[0] - x, a[1] - z), m.vert(b[0], y + h, b[1], 0, 1, 0, b[0] - x, b[1] - z)); if (esc) { pi(); A.gradas(F, L / 2 - .9, L / 2 + .9, h, 0, 7, .3, .165); const p = F.P(L / 2, h, 0), q = F.P(L / 2, 0, 2.2); C.cub.push(p[0] + C.ox, p[1] + C.yb, p[2] + C.oz, q[0] + C.ox, q[1] + C.yb, q[2] + C.oz, .9); }
+    const c = V(R - .25, i); m.usa(M.metal, ver, 30); if (far) caja(m, c[0], y + h, c[1], .16, 3.1, .16, 0); else { revolucion(m, c[0], y + h, c[1], [[.17, 0], [.17, .3], [.11, .42], [.075, .6], [.065, 2.6], [.1, 2.72], [.14, 2.9], [.16, 3.1]], D ? 10 : 6); if (!esc) { m.usa(M.baranda, ver, 0); F.ruv(.1, h, L - .1, h + 1, -.22, 0, 0, L - .2, 1); } m.usa(M.metal, ver, 30); for (const s of [0, 1]) for (let k = 0; k < 4; k++) { const t0 = k / 4, t1 = (k + 1) / 4, G = F.sale(-.2), u = t => s ? L - .15 - t * .9 : .15 + t * .9, w = t => h + 2.25 + .8 * Math.sin(t * PI / 2); G.caja(Math.min(u(t0), u(t1)), w(t0), -.03, Math.max(u(t0), u(t1)), w(t1) + .05, .03); } }
+    m.usa(M.metal, ver, 30); F.caja(-.1, h + 3.1, -.3, L + .1, h + 3.38, .12); m.usa(M.lamina, [150, 66, 50], 0); const P = [[R + .75, 3.3], [R * .72, 3.95], [R * .36, 4.75], [.5, 5.35]]; for (let k = 0; k < 3; k++) { const [r0, v0] = P[k], [r1, v1] = P[k + 1], p = V(r0, i), q = V(r0, i + 1), r = V(r1, i + 1), s = V(r1, i), g = (i + 1) / n * 2 * PI, t = Math.hypot(v1 - v0, r0 - r1), nx = Math.cos(g) * (v1 - v0) / t, nz = Math.sin(g) * (v1 - v0) / t, ny = (r0 - r1) / t, w0 = Math.hypot(p[0] - q[0], p[1] - q[1]) / 2, w1 = Math.hypot(r[0] - s[0], r[1] - s[1]) / 2; m.cuad(m.vert(q[0], y + h + v0, q[1], nx, ny, nz, -w0, 0), m.vert(p[0], y + h + v0, p[1], nx, ny, nz, w0, 0), m.vert(s[0], y + h + v1, s[1], nx, ny, nz, w1, t), m.vert(r[0], y + h + v1, r[1], nx, ny, nz, -w1, t)); if (!k && !far) { m.usa(M.madera, [206, 170, 130], 0); m.tri(m.vert(p[0], y + h + v0 - .03, p[1], 0, -1, 0, 0, 0, .7), m.vert(q[0], y + h + v0 - .03, q[1], 0, -1, 0, 2, 0, .7), m.vert(x, y + h + v0 + .5, z, 0, -1, 0, 1, 3, .5)); m.usa(M.lamina, [150, 66, 50], 0); } }
+    if (i !== 5) { const u = F.P(0, 0), v = F.P(L, 0); C.muros.push(u[0], u[2], v[0], v[2]); }
+  }
+  m.usa(M.lamina, [150, 66, 50], 0); cilindro(m, x, y + h + 5.3, z, .52, .46, .55, 8, false); revolucion(m, x, y + h + 5.85, z, [[.72, 0], [.42, .3], [.12, .62], [.07, .9], [.14, 1], [.02, 1.35]], 8); C.cub.push(x - R * .92 + C.ox, y + h + C.yb, z + C.oz, x + R * .92 + C.ox, y + h + C.yb, z + C.oz, R * .92);
+  return true;
+}
+
+// ---------- Estadio universitario: graderia poniente en la ladera con el mural Aratmosfera, que sigue sobre las rocas del cerro
+const GR = { x: -2093, z0: 888, z1: 760, n: 32, g: .92, p: .36, alto: 1.1, fondo: 104 };
+export const LIMPIA_CU = [[-2206, 756, -2092, 892, 99, 1]];
+export function extrasTemplos(C) {
+  const m = C.m, far = C.lod > 1, x0 = C.ox, z0 = C.oz; if (!(x0 <= GR.x && x0 + 256 > GR.x && z0 <= GR.z1 + 8 && z0 + 256 > GR.z1 + 8)) return;
+  const F = new Marco(m, GR.x - x0, GR.z0 - z0, GR.x - x0, GR.z1 - z0, 0), L = F.L, pc = F.P(L / 2, 0, 0), y = F.y = C.yS(pc[0], pc[2]) + .1, V = GR.alto + GR.n * GR.p, dt = GR.n * GR.g, cen = F.P(0, 0, 0), mu = () => m.usa(M.mural, [0, 0, 255], 0), Y = (u, d) => { const p = F.P(u, 0, -d); return C.yS(p[0], p[2]) - y; };
+  m.usa(M.concreto, [214, 210, 202], 0); F.r(0, -2, L, GR.alto); mu(); const cu = (u0, u1, v0, d0, v1, d1, nv, nd, s0, s1) => m.cuad(F.vt(u0, v0, -d0, 0, nv, nd, u0, s0), F.vt(u1, v0, -d0, 0, nv, nd, u1, s0), F.vt(u1, v1, -d1, 0, nv, nd, u1, s1), F.vt(u0, v1, -d1, 0, nv, nd, u0, s1));
+  if (far) { const l = Math.hypot(GR.p, GR.g); cu(0, L, GR.alto, 0, V, dt, GR.g / l, GR.p / l, 0, dt); } else for (let i = 0; i < GR.n; i++) { const d = i * GR.g, v = GR.alto + i * GR.p; cu(0, L, v, d, v, d + GR.g, 1, 0, d, d + GR.g); cu(0, L, v, d + GR.g, v + GR.p, d + GR.g, 0, 1, d + GR.g, d + GR.g + .02); }
+  // cerro: de la ultima grada sube a una cresta y baja hasta encontrar el terreno; a los lados tambien se apaga
+  const N = far ? 8 : 22, K = far ? 6 : 15, cr = 78, az_ = (a, b) => { const t = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return t - Math.floor(t); }, ru = (x, z) => { const i = Math.floor(x), j = Math.floor(z), f = x - i, g = z - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (az_(i, j) * (1 - u) + az_(i + 1, j) * u) * (1 - v) + (az_(i, j + 1) * (1 - u) + az_(i + 1, j + 1) * u) * v; };
+  const sua = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, H = (u, d) => { const t = Y(u, d) + .05, k = d < cr ? V + (d - dt) * .23 + (d > dt + .5 ? 1.5 * (ru(u / 7, d / 7) - .35) * sua((d - dt) / 10) : 0) : t + (V + (cr - dt) * .23 - t) * (1 - sua((d - cr) / (GR.fondo - cr))), l = sua((u + 30) / 30) * sua((L + 30 - u) / 30); return Math.max(t, t + (k - t) * l); };
+  const us = Array.from({ length: N + 1 }, (_, i) => -30 + (L + 60) * i / N), g = (i, j) => { const u = us[i], d = dt + (GR.fondo - dt) * j / K; return [u, d, H(u, d)]; }, nor = (u, d) => { const a = H(u + 1.5, d) - H(u - 1.5, d), b = H(u, d + 1.5) - H(u, Math.max(dt, d - 1.5)), l = Math.hypot(a / 3, 1, b / 3); return [-a / 3 / l, 1 / l, b / 3 / l]; }; mu(); for (let j = 0; j < K; j++) for (let i = 0; i < N; i++) { const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => { const [u, d, v] = g(a, b), k = nor(u, d); return F.vt(u, v, -d, k[0], k[1], k[2], u, d); }); m.cuad(...q); }
+  { for (const q of [[[0, GR.fondo], [0, dt - 1], [-28, dt], [-30, GR.fondo], [0, GR.fondo]], [[L, GR.fondo], [L, dt - 1], [L + 28, dt], [L + 30, GR.fondo], [L, GR.fondo]]]) for (let i = 1; i < q.length; i++) { const a = F.P(q[i - 1][0], 0, -q[i - 1][1]), b = F.P(q[i][0], 0, -q[i][1]); C.muros.push(a[0], a[2], b[0], b[2]); } m.usa(M.aparente, [196, 188, 176], 0); for (const s of [0, 1]) { const n = 6; for (let i = 0; i < n; i++) { const a = s ? L + 30 * i / n : -30 * i / n, b = s ? L + 30 * (i + 1) / n : -30 * (i + 1) / n, u0 = Math.min(a, b), u1 = Math.max(a, b), v0 = H(u0, dt), v1 = H(u1, dt), w0 = Y(u0, dt) - .6, w1 = Y(u1, dt) - .6, k = (u, v) => F.vt(u, v, -dt, 0, 0, 1, u, v, .9); m.cuad(k(u0, w0), k(u1, w1), k(u1, v1), k(u0, v0)); } } }
+  // costados: muro de piedra entre el terreno y la pintura
+  m.usa(M.aparente, [206, 200, 190], 0); for (const s of [0, 1]) { const u = s ? L : 0, k = s ? 1 : -1; for (let j = 0; j < 12; j++) { const a = dt * j / 12, b = dt * (j + 1) / 12, h = d => d < dt ? GR.alto + Math.ceil(d / GR.g - .01) * GR.p : V, va = h(a), vb = h(b), ya = Math.min(Y(u, a), va) - .6, yb = Math.min(Y(u, b), vb) - .6, q = (d, v) => F.vt(u, v, -d, k, 0, 0, d, v, .9); if (va - ya < .62 && vb - yb < .62) continue; s ? m.cuad(q(a, ya), q(b, yb), q(b, vb), q(a, va)) : m.cuad(q(b, yb), q(a, ya), q(a, va), q(b, vb)); } const p = F.P(u, 0, 0), r = F.P(u, 0, -dt); C.muros.push(p[0], p[2], r[0], r[2]); }
+  if (!far) { m.usa(M.metal, [210, 212, 214], 40); for (let u = 16; u < L; u += 16) for (let i = 0; i < GR.n; i += 2) { const d = (i + .5) * GR.g, p = F.P(u, GR.alto + i * GR.p, -d); cilindro(m, p[0], p[1], p[2], .03, .03, .95, 4, false); } }
+  const a = F.P(L / 2, GR.alto, 0), b = F.P(L / 2, V, -dt), k = F.P(L / 2, V + (cr - dt) * .23 - .2, -cr), k2 = F.P(L / 2, Y(L / 2, GR.fondo) + .3, -GR.fondo); C.cub.push(a[0] + x0, a[1] + C.yb, a[2] + z0, b[0] + x0, b[1] + C.yb, b[2] + z0, L / 2, b[0] + x0, b[1] + C.yb, b[2] + z0, k[0] + x0, k[1] + C.yb, k[2] + z0, L / 2, k[0] + x0, k[1] + C.yb, k[2] + z0, k2[0] + x0, k2[1] + C.yb, k2[2] + z0, L / 2); const w0 = F.P(0, 0, 0), w1 = F.P(L / 2 - 2, 0, 0), w2 = F.P(L / 2 + 2, 0, 0), w3 = F.P(L, 0, 0); C.muros.push(w0[0], w0[2], w1[0], w1[2], w2[0], w2[2], w3[0], w3[2]);
+  m.usa(M.concreto, [214, 210, 202], 0); A.gradas(F, L / 2 - 2, L / 2 + 2, GR.alto, 0, 7, .32, .16); const e0 = F.P(L / 2, GR.alto, 0), e1 = F.P(L / 2, 0, 2.3); C.cub.push(e0[0] + x0, e0[1] + C.yb, e0[2] + z0, e1[0] + x0, e1[1] + C.yb, e1[2] + z0, 2);
+}

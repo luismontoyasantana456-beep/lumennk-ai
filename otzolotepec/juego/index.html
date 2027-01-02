@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Otzolotepec a pie</title>
+<meta name="claude:search" content="Videojuego 3D para caminar por Villa Cuauhtémoc y San Mateo Mozoquilpan, en Otzolotepec, Estado de México. Incluye la iglesia de San Mateo, la calle Adolfo López Mateos, la parroquia de San Bartolomé, la plaza, el palacio municipal y los portales. Se juega en computadora y en celular, con mapa, lugares por descubrir, día y noche y modo fiesta.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lilita+One&family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root { --tinta: #1f2328; --gris: #59616b; --cal: #fff; --rosa: #d6006f; --rosa2: #a80057; --verde: #0c5a42; --linea: #d9dde2; --fondo: #f3f5f6; --s: env(safe-area-inset-top, 0px); --d: env(safe-area-inset-right, 0px); --a: env(safe-area-inset-bottom, 0px); --i: env(safe-area-inset-left, 0px); color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #7fa6cf; color: var(--tinta); font: 400 16px/1.45 Overpass, system-ui, sans-serif; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+[hidden] { display: none !important; }
+#lienzo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
+h1, h2, h3 { font-family: 'Lilita One', Overpass, sans-serif; font-weight: 400; margin: 0; line-height: 1.08; text-wrap: balance; }
+p { margin: 0; }
+.boton { min-height: 48px; padding: 10px 20px; border: 0; border-radius: 12px; background: var(--rosa); color: #fff; font-weight: 800; }
+.boton:hover { background: var(--rosa2); }
+.boton:active { transform: translateY(1px); }
+.boton.claro { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--linea); }
+.boton.claro:hover { background: var(--fondo); }
+.boton:disabled { background: #8b949e; cursor: default; }
+
+/* ---- en pantalla ---- */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud button { pointer-events: auto; }
+.placa { position: absolute; top: calc(14px + var(--s)); left: calc(14px + var(--i)); max-width: min(64vw, 440px); background: var(--verde); color: #fff; border-radius: 7px; padding: 10px 16px 9px; box-shadow: inset 0 0 0 2px var(--verde), inset 0 0 0 4px rgb(255 255 255 / .85), 0 2px 8px rgb(0 0 0 / .28); }
+.placa strong { display: block; font-weight: 800; font-size: clamp(16px, 2.1vw, 21px); line-height: 1.15; }
+.placa span { display: block; font-size: 14px; line-height: 1.3; opacity: .92; }
+#cuenta { position: absolute; top: calc(84px + var(--s)); left: calc(18px + var(--i)); color: #fff; font-size: 15px; font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / .75), 0 0 10px rgb(0 0 0 / .4); font-variant-numeric: tabular-nums; }
+.mini { position: absolute; top: calc(14px + var(--s)); right: calc(14px + var(--d)); width: 148px; height: 148px; padding: 0; border: 4px solid #fff; border-radius: 50%; overflow: hidden; background: #e9ead8; box-shadow: 0 2px 10px rgb(0 0 0 / .35); }
+.mini canvas { width: 100%; height: 100%; display: block; }
+.mini b { position: absolute; top: 1px; left: 50%; translate: -50% 0; font-size: 13px; line-height: 18px; color: var(--tinta); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+#bMenu { position: absolute; top: calc(172px + var(--s)); right: calc(40px + var(--d)); width: 96px; min-height: 44px; padding: 6px 12px; box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
+#acciones { position: absolute; left: 50%; bottom: calc(15vh + var(--a)); translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: max-content; max-width: 86vw; }
+#acciones .boton { display: flex; align-items: center; gap: 10px; box-shadow: 0 3px 14px rgb(0 0 0 / .35); }
+#acciones .claro kbd { background: var(--tinta); color: #fff; }
+#acciones kbd { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 6px; background: #fff; color: var(--rosa); font: 800 15px/1 Overpass, sans-serif; padding-top: 2px; }
+#tarjeta { position: absolute; left: calc(14px + var(--i)); top: calc(118px + var(--s)); width: min(370px, calc(100vw - 28px)); background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 26px rgb(0 0 0 / .34); animation: sube .45s cubic-bezier(.2, .8, .2, 1); }
+#tarjeta svg { display: block; width: 100%; height: 26px; }
+#tarjeta div { padding: 6px 18px 16px; }
+#tarjeta small { display: block; font-size: 14px; color: var(--rosa2); font-weight: 600; }
+#tarjeta h2 { font-size: 24px; margin: 1px 0 6px; }
+#tarjeta p { font-size: 16px; }
+#dice { position: absolute; z-index: 1; left: 0; top: 0; max-width: 260px; background: #fff; border-radius: 12px; padding: 8px 13px; font-size: 15px; line-height: 1.35; box-shadow: 0 2px 10px rgb(0 0 0 / .3); will-change: transform; }
+#dice::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; background: #fff; rotate: 45deg; translate: -50% 0; }
+#aviso { position: absolute; left: 50%; top: calc(22px + var(--s)); translate: -50% 0; background: rgb(25 30 36 / .88); color: #fff; border-radius: 10px; padding: 9px 16px; font-size: 15px; max-width: min(420px, 80vw); text-align: center; }
+#ayuda { position: absolute; left: 50%; bottom: calc(20px + var(--a)); translate: -50% 0; color: #fff; font-size: 15px; font-weight: 600; text-align: center; width: max-content; max-width: 90vw; text-shadow: 0 1px 3px rgb(0 0 0 / .8), 0 0 12px rgb(0 0 0 / .5); transition: opacity .6s; }
+#ayuda kbd { font: inherit; background: rgb(255 255 255 / .94); color: var(--tinta); text-shadow: none; padding: 3px 8px 1px; border-radius: 6px; }
+@keyframes sube { from { transform: translateX(-24px); opacity: 0; } }
+
+/* ---- controles de dedo ---- */
+#palanca { position: absolute; left: 0; top: 0; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; background: rgb(255 255 255 / .2); box-shadow: inset 0 0 0 3px rgb(255 255 255 / .7); opacity: 0; transition: opacity .15s; }
+#palanca i { position: absolute; left: 36px; top: 36px; width: 60px; height: 60px; border-radius: 50%; background: rgb(255 255 255 / .9); box-shadow: 0 2px 6px rgb(0 0 0 / .3); }
+#pista { position: absolute; left: calc(34px + var(--i)); bottom: calc(44px + var(--a)); width: 116px; height: 116px; border-radius: 50%; box-shadow: inset 0 0 0 3px rgb(255 255 255 / .55); display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / .8); text-align: center; line-height: 1.2; }
+.dedo { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .9); box-shadow: 0 2px 8px rgb(0 0 0 / .3); display: grid; place-items: center; font-size: 13px; font-weight: 800; padding: 2px 0 0; user-select: none; -webkit-user-select: none; }
+.dedo[aria-pressed=true] { background: var(--rosa); color: #fff; }
+#dSalta { right: calc(22px + var(--d)); bottom: calc(34px + var(--a)); width: 76px; height: 76px; }
+#dBici { right: calc(110px + var(--d)); bottom: calc(28px + var(--a)); }
+#dVista { right: calc(28px + var(--d)); bottom: calc(122px + var(--a)); }
+body.dedos #acciones { bottom: calc(206px + var(--a)); }
+body.dedos #tarjeta { top: calc(110px + var(--s)); width: min(390px, calc(100vw - 168px)); }
+body.dedos #acciones kbd { display: none; }
+
+/* ---- portada ---- */
+#inicio { position: fixed; inset: 0; display: grid; align-content: end; isolation: isolate; overflow: auto; }
+#inicio::after { content: ''; position: fixed; inset: 0; z-index: -1; background: url(img/portada.jpg) center / cover #7fa6cf; transition: opacity 1s; }
+@media (max-aspect-ratio: 4/5) { #inicio::after { background-image: url(img/portada-alta.jpg); } }
+#inicio.viva::after { opacity: 0; }
+#inicio::before { content: ''; position: fixed; inset: 0; background: linear-gradient(to top, rgb(14 22 30 / .88), rgb(14 22 30 / .55) 34%, transparent 66%); }
+.picado { position: fixed; inset: 0 0 auto; height: clamp(70px, 13vh, 128px); width: 100%; pointer-events: none; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .25)); }
+.picado g { transform-box: fill-box; transform-origin: 50% 0; animation: mece 4.6s ease-in-out infinite alternate; }
+.picado g:nth-child(2n) { animation-duration: 5.4s; animation-delay: -2s; }
+.picado g:nth-child(3n) { animation-duration: 6.1s; animation-delay: -3.3s; }
+@keyframes mece { from { transform: rotate(-1.6deg) skewX(-1.5deg); } to { transform: rotate(1.6deg) skewX(1.5deg); } }
+.portada { position: relative; padding: 24px calc(28px + var(--d)) calc(30px + var(--a)) calc(28px + var(--i)); color: #fff; max-width: 1180px; width: 100%; margin-inline: auto; display: grid; gap: 18px; }
+.portada h1 { font-size: clamp(50px, 11.5vw, 148px); letter-spacing: -.01em; line-height: .88; text-shadow: .045em .045em 0 var(--rosa); }
+.portada .lema { font-size: clamp(18px, 2.3vw, 25px); max-width: 32em; line-height: 1.35; }
+.carga { display: grid; gap: 8px; max-width: 460px; min-height: 168px; align-content: start; }
+.carga .tira { height: 12px; border-radius: 6px; background: rgb(255 255 255 / .28); overflow: hidden; }
+.carga .tira i { display: block; height: 100%; width: 0; background: var(--rosa); border-radius: 6px; transition: width .2s; }
+.carga p { font-variant-numeric: tabular-nums; }
+.salida { display: grid; gap: 14px; min-height: 168px; align-content: start; }
+.salida fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.salida legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.op { position: relative; display: block; }
+.op input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.op span { display: block; padding: 10px 16px 8px; min-height: 48px; border-radius: 12px; background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .55); font-weight: 600; line-height: 1.3; }
+.op span small { display: block; font-size: 14px; font-weight: 400; }
+.op input:checked + span { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 2px #fff; }
+.op input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+#entrar { font-size: 20px; padding: 12px 30px; min-height: 56px; }
+
+/* ---- menú y mapa ---- */
+.hoja { position: fixed; inset: 0; background: rgb(14 22 30 / .55); display: grid; }
+.panel { background: #fff; overflow: auto; overscroll-behavior: contain; padding: calc(22px + var(--s)) calc(24px + var(--d)) calc(28px + var(--a)) calc(24px + var(--i)); width: min(470px, 100%); height: 100%; display: grid; gap: 22px; align-content: start; }
+.panel h2 { font-size: 34px; }
+.panel h3 { font-size: 20px; margin-bottom: 9px; }
+.panel section { display: grid; gap: 8px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg label { position: relative; flex: 1 1 auto; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.seg span { display: grid; place-items: center; min-height: 44px; padding: 8px 12px 6px; border-radius: 10px; background: var(--fondo); font-weight: 600; font-size: 15px; text-align: center; }
+.seg input:checked + span { background: var(--tinta); color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid var(--rosa); outline-offset: 2px; }
+.desl { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center; }
+.desl output { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 7ch; text-align: right; }
+.desl input { grid-column: 1 / -1; width: 100%; height: 32px; accent-color: var(--rosa); margin: 0; }
+.int { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 48px; cursor: pointer; }
+.int input { appearance: none; -webkit-appearance: none; flex: none; width: 58px; height: 34px; border-radius: 17px; background: #aab2bb; position: relative; margin: 0; cursor: pointer; transition: background .2s; }
+.int input::after { content: ''; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: translate .2s; }
+.int input:checked { background: var(--rosa); }
+.int input:checked::after { translate: 24px 0; }
+.int small, .nota { color: var(--gris); font-size: 15px; display: block; }
+dl.teclas { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 15px; }
+dl.teclas dt { font-weight: 800; white-space: nowrap; }
+dl.teclas dd { margin: 0; }
+details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+details p, details li { font-size: 15px; }
+details ul { padding-left: 20px; margin: 6px 0; display: grid; gap: 4px; }
+#mapa { grid-template-columns: minmax(300px, 380px) 1fr; }
+#mapa .panel { width: auto; gap: 14px; }
+.carta { position: relative; overflow: hidden; background: #e9ead8; touch-action: none; cursor: grab; }
+.carta:active { cursor: grabbing; }
+.carta canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pin { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -40px 0 0 -22px; border: 0; background: none; padding: 0; }
+.pin svg { width: 30px; height: 38px; display: block; margin: 2px auto 0; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .35)); }
+.pin path { fill: #6c757f; stroke: #fff; stroke-width: 2; }
+.pin.si path { fill: var(--rosa); }
+.pin circle { fill: #fff; }
+.zoom { position: absolute; right: calc(14px + var(--d)); bottom: calc(18px + var(--a)); display: grid; gap: 8px; }
+.zoom button { width: 48px; height: 48px; border: 0; border-radius: 12px; background: #fff; font-size: 24px; font-weight: 600; line-height: 1; box-shadow: 0 2px 8px rgb(0 0 0 / .25); padding-top: 4px; }
+#lista { list-style: none; margin: 0; padding: 0; display: grid; }
+#lista li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 9px 0; border-top: 1px solid var(--linea); }
+#lista b { font-weight: 600; line-height: 1.25; }
+#lista small { font-size: 14px; color: var(--gris); display: block; }
+#lista li.si small { color: var(--rosa2); }
+#lista button { min-height: 44px; padding: 6px 16px; border-radius: 10px; }
+#velo { position: fixed; inset: 0; background: #10171d; color: #fff; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .32s; font-family: 'Lilita One', sans-serif; font-size: clamp(24px, 5vw, 46px); text-align: center; padding: 24px; }
+#velo.si { opacity: 1; pointer-events: auto; }
+#error { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; background: #10171d; color: #fff; padding: 28px; text-align: center; justify-items: center; }
+#error p { max-width: 34em; }
+
+@media (max-width: 1000px) { #aviso { top: calc(84px + var(--s)); } }
+@media (max-width: 720px) {
+  #aviso { left: calc(14px + var(--i)); top: calc(118px + var(--s)); translate: none; max-width: calc(100vw - 150px); text-align: left; }
+  #inicio::before { background: linear-gradient(to top, rgb(14 22 30 / .92), rgb(14 22 30 / .74) 48%, rgb(14 22 30 / .4) 66%, transparent 82%); } body.dedos #tarjeta { top: calc(190px + var(--s)); width: auto; right: calc(14px + var(--d)); }
+  .mini { width: 108px; height: 108px; } #bMenu { top: calc(130px + var(--s)); right: calc(20px + var(--d)); }
+  .portada { padding-inline: calc(20px + var(--i)) calc(20px + var(--d)); gap: 14px; } .op { flex: 1 1 100%; } .op span { padding-block: 9px 6px; }
+  #mapa { grid-template-columns: 1fr; grid-template-rows: 46dvh 1fr; } #mapa .carta { order: -1; } #mapa .panel { height: auto; padding-top: 16px; }
+  .panel h2 { font-size: 28px; }
+}
+@media (max-height: 480px) {
+  #inicio::before { background: linear-gradient(to right, rgb(14 22 30 / .78), rgb(14 22 30 / .55) 58%, transparent 86%), linear-gradient(to top, rgb(14 22 30 / .8), transparent 70%); }
+  #aviso { left: 56%; top: calc(14px + var(--s)); translate: -50% 0; max-width: min(360px, 46vw); text-align: center; } body.dedos #tarjeta, #tarjeta { top: calc(106px + var(--s)); right: auto; width: min(350px, 50vw); } #tarjeta div { padding: 2px 16px 11px; } #tarjeta h2 { font-size: 20px; margin-bottom: 3px; } #tarjeta p { font-size: 14px; line-height: 1.38; } #tarjeta svg { height: 20px; }
+  .mini { width: 92px; height: 92px; } #bMenu { top: calc(112px + var(--s)); right: calc(12px + var(--d)); } .portada { gap: 9px; } .portada h1 { font-size: 46px; } .picado { height: 48px; } .carga, .salida { min-height: 0; gap: 8px; } .op { flex: 1 1 auto; } .op span { font-size: 14.5px; padding: 13px 12px 9px; } .op span small { display: none; }
+  #dVista { right: calc(188px + var(--d)); bottom: calc(28px + var(--a)); } body.dedos #acciones { bottom: calc(104px + var(--a)); } #mapa { grid-template-columns: 300px 1fr; grid-template-rows: 1fr; } #mapa .carta { order: 0; } #mapa .panel { height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="lienzo" tabindex="-1" aria-label="Mundo 3D de Villa Cuauhtémoc y San Mateo Mozoquilpan"></canvas>
+
+<div id="hud" hidden>
+  <div class="placa"><strong id="calle"></strong><span id="loc"></span></div>
+  <p id="cuenta"></p>
+  <button id="bMapa" class="mini" aria-label="Abrir el mapa"><canvas id="mini" width="296" height="296"></canvas><b aria-hidden="true">N</b></button>
+  <button id="bMenu" class="boton claro">Menú</button>
+  <p id="aviso" role="status" hidden></p>
+  <p id="dice" hidden></p>
+  <div id="dedos" hidden>
+    <div id="pista" aria-hidden="true">Camina<br>aquí</div>
+    <div id="palanca" aria-hidden="true"><i></i></div>
+    <button id="dVista" class="dedo">Vista</button>
+    <button id="dBici" class="dedo" aria-pressed="false">Bici</button>
+    <button id="dSalta" class="dedo">Saltar</button>
+  </div>
+  <div id="acciones"><button id="accion" class="boton" hidden><kbd>E</kbd><span></span></button><button id="accion2" class="boton claro" hidden><kbd>Q</kbd><span></span></button></div>
+  <article id="tarjeta" aria-live="polite" hidden>
+    <svg viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#d6006f" d="M0 0h390v12q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0t-16.25 0q-8 14-16.25 0T0 12z"/></svg>
+    <div><small></small><h2></h2><p></p></div>
+  </article>
+  <p id="ayuda"></p>
+</div>
+
+<section id="inicio">
+  <svg class="picado" id="picado" preserveAspectRatio="xMidYMin slice" viewBox="0 0 1600 130" aria-hidden="true"></svg>
+  <div class="portada">
+    <h1>Otzolotepec</h1>
+    <p class="lema">Camina por Villa Cuauhtémoc y San Mateo Mozoquilpan: sus calles, sus casas y sus dos iglesias, a tamaño real.</p>
+    <div class="carga" id="carga"><div class="tira" role="progressbar" aria-label="Avance de la carga" aria-valuemin="0" aria-valuemax="100"><i></i></div><p></p></div>
+    <form class="salida" id="salida" hidden>
+      <fieldset><legend>¿Dónde empiezas?</legend>
+        <label class="op"><input type="radio" name="desde" value="igsm" checked><span>Iglesia de San Mateo<small>El atrio y la calle principal</small></span></label>
+        <label class="op"><input type="radio" name="desde" value="alm"><span>Calle Adolfo López Mateos<small>San Mateo Mozoquilpan</small></span></label>
+        <label class="op"><input type="radio" name="desde" value="plaza"><span>Plaza Hidalgo<small>Villa Cuauhtémoc</small></span></label>
+      </fieldset>
+      <div class="fila"><button class="boton" id="entrar">Entrar al pueblo</button><p id="modoDeUso"></p></div>
+    </form>
+  </div>
+</section>
+
+<section id="menu" class="hoja" hidden aria-label="Menú">
+  <div class="panel">
+    <h2>Menú</h2>
+    <button class="boton" id="seguir">Seguir caminando</button>
+    <section><h3>Hora del día</h3>
+      <div class="desl"><label for="hora">El sol sale y se pone donde de verdad lo hace</label><output id="horaT"></output><input type="range" id="hora" min="5" max="23" step="0.25"></div>
+      <div class="seg" id="momentos"></div></section>
+    <section><label class="int"><span><b>Modo fiesta patronal</b><small>Papel picado, feria, tianguis, banda y cohetes</small></span><input type="checkbox" id="fiesta" role="switch"></label></section>
+    <section><h3>Pintura de la iglesia</h3><div class="seg" id="epocas"></div></section>
+    <section><h3>Cómo te mueves</h3><div class="seg" id="modos"></div><div class="seg" id="vistas"></div>
+      <div class="desl"><label for="sens">Velocidad de la mirada</label><output id="sensT"></output><input type="range" id="sens" min="0.3" max="2.5" step="0.1"></div></section>
+    <section><h3>Sonido</h3><div class="desl"><label for="vol">Volumen</label><output id="volT"></output><input type="range" id="vol" min="0" max="100" step="5"></div></section>
+    <section><h3>Calidad de imagen</h3><div class="seg" id="calidades"></div><p class="nota" id="calidadT"></p></section>
+    <section><h3>Controles</h3><dl class="teclas" id="teclas"></dl></section>
+    <details><summary>De dónde salió este mundo</summary>
+      <p>Las calles, las casas y el relieve están en su lugar y a su tamaño con datos abiertos. Las dos iglesias, el palacio, la plaza, el arco y la calle Adolfo López Mateos se modelaron a mano mirando fotos, videos y vistas de calle.</p>
+      <p>Lo que ninguna foto enseña (colores de muchas casas, patios, interiores y varios letreros) es una interpretación.</p>
+      <ul><li>© colaboradores de OpenStreetMap (ODbL)</li><li>Overture Maps Foundation y Microsoft Building Footprints</li><li>Google Open Buildings (CC BY 4.0)</li><li>Relieve: Copernicus DEM © DLR y Airbus, provisto por la ESA</li><li>Imagen de fondo: contiene datos modificados de Copernicus Sentinel-2</li><li>Árboles: altura del dosel, Meta y World Resources Institute (CC BY 4.0)</li><li>three.js (licencia MIT)</li></ul></details>
+  </div>
+</section>
+
+<section id="mapa" class="hoja" hidden aria-label="Mapa">
+  <div class="panel"><h2>Mapa</h2><button class="boton" id="cierraMapa">Seguir caminando</button><p class="nota" id="mapaT"></p><ul id="lista"></ul></div>
+  <div class="carta" id="carta"><canvas id="grande"></canvas><div id="pines"></div><div class="zoom"><button id="zMas" aria-label="Acercar">+</button><button id="zMenos" aria-label="Alejar">−</button></div></div>
+</section>
+
+<div id="velo" role="status"></div>
+<div id="error" hidden><h2>No se pudo abrir el mundo</h2><p></p></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

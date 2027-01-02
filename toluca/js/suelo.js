@@ -2,7 +2,7 @@
 import earcut from './earcut.js';
 import { Malla, Marco, M, tubo, cilindro, area } from './geo.js';
 import { CH, X0, Z0, sobre } from './datos.js';
-import { azar, lim } from './mate.js';
+import { azar, lim, hash2 } from './mate.js';
 // material visual, tinte y elevacion por tipo de suelo
 const S = [[M.asfalto, [255, 255, 255]], [M.adoquin, [255, 250, 245]], [M.terraceria, [235, 225, 210]], [M.banqueta, [255, 253, 248]], [M.pasto, [255, 255, 255]], [M.concreto, [235, 232, 225]], [M.cantera, [255, 255, 255]], [M.andador, [255, 250, 245]], [M.pasto, [255, 255, 255]], [M.seco, [255, 255, 255]], [M.concreto, [215, 208, 196]], [M.asfalto, [225, 225, 228]], [M.pasto, [235, 255, 225]], [M.concreto, [120, 165, 135]], [M.seco, [215, 205, 180]], [M.agua, [255, 255, 255]], [M.concreto, [225, 218, 205]], [M.grava, [255, 255, 255]], [M.concreto, [190, 92, 70]], [M.pasto, [235, 245, 225]]];
 export const elev = m => m < 3 || m === 11 ? 0 : m === 15 ? -.35 : .15;
@@ -26,7 +26,7 @@ export function suelo(R, T, cx, cz, yb, lod) {
     for (let i = 0; i < t.length; i += 3) porTerreno(T, ox, oz, [[d[t[i] * 2], d[t[i] * 2 + 1]], [d[t[i + 1] * 2], d[t[i + 1] * 2 + 1]], [d[t[i + 2] * 2], d[t[i + 2] * 2 + 1]]], P => { let s = 0; for (let k = 2; k < P.length; k++) s += (P[k - 1][0] - P[0][0]) * (P[k][1] - P[0][1]) - (P[k][0] - P[0][0]) * (P[k - 1][1] - P[0][1]); if (Math.abs(s) < 1e-4) return; const q = P.map(p => vt(p[0], p[1])); for (let k = 2; k < q.length; k++) if (q[0] !== q[k] && q[k] !== q[k - 1] && q[0] !== q[k - 1]) s > 0 ? m.tri(q[0], q[k], q[k - 1]) : m.tri(q[0], q[k - 1], q[k]); });
     if (lod < 2 && e > 0) for (const a of pg.an) { // guarnicion
       const p = a.p, k = p.length / 2, inv = area(p) > 0 === (a === pg.an[0]); for (let i = 0; i < k; i++) {
-        if (!a.f[i]) continue; const j0 = (i + 1) % k, ia = inv ? j0 : i, j = inv ? i : j0, ax = p[ia * 2], az = p[ia * 2 + 1], bx = p[j * 2], bz = p[j * 2 + 1], L = Math.hypot(bx - ax, bz - az); if (L < .05) continue; const tx = (bx - ax) / L, tz = (bz - az) / L, nx = -tz, nz = tx, am = pg.m === 4 ? rnd() < .5 : rnd() < .2; m.usa(am ? M.pintura : M.concreto, am ? [214, 168, 42] : [222, 218, 208], am ? 90 : 0);
+        if (!a.f[i]) continue; const j0 = (i + 1) % k, ia = inv ? j0 : i, j = inv ? i : j0, ax = p[ia * 2], az = p[ia * 2 + 1], bx = p[j * 2], bz = p[j * 2 + 1], L = Math.hypot(bx - ax, bz - az); if (L < .05) continue; const tx = (bx - ax) / L, tz = (bz - az) / L, nx = -tz, nz = tx, am = hash2(Math.floor((ox + (ax + bx) / 2) / 46) * 7 + 3, Math.floor((oz + (az + bz) / 2) / 46) * 13 + 5) % 100 < (pg.m === 4 ? 62 : 74); m.usa(am ? M.pintura : M.concreto, am ? [214, 168, 42] : [222, 218, 208], am ? 90 : 0);
         const c = lod ? [0, 1] : cortes(ax, az, bx, bz); for (let q = 1; q < c.length; q++) { const X = ax + (bx - ax) * c[q - 1], Z = az + (bz - az) * c[q - 1], U = ax + (bx - ax) * c[q], V = az + (bz - az) * c[q], y0 = T.y(ox + X, oz + Z) - yb, y1 = T.y(ox + U, oz + V) - yb, u0 = c[q - 1] * L, u1 = c[q] * L; m.cuad(m.vert(X, y0 - .05, Z, nx, 0, nz, u0, 0, .6), m.vert(U, y1 - .05, V, nx, 0, nz, u1, 0, .6), m.vert(U, y1 + .155, V, nx, 0, nz, u1, .2, .95), m.vert(X, y0 + .155, Z, nx, 0, nz, u0, .2, .95)); if (!lod) m.cuad(m.vert(X, y0 + .155, Z, 0, 1, 0, u0, 0), m.vert(U, y1 + .155, V, 0, 1, 0, u1, 0), m.vert(U - nx * .15, y1 + .158, V - nz * .15, 0, 1, 0, u1, .15), m.vert(X - nx * .15, y0 + .158, Z - nz * .15, 0, 1, 0, u0, .15)); }
       }
     }
@@ -50,7 +50,7 @@ export function vialidad(m, topes, B, T, cx, cz, yb) {
     const ne = e.ow ? Math.max(1, Math.round(W / 3.35)) : Math.max(2, 2 * Math.round(W / 6.9)), ca = W / ne, za = e.ga > 1 && a < L * .4, zb = e.gb > 1 && b > L * .6, im = e.c <= 3, paso = (e.c <= 2 || e.c === 3 && e.n % 3 === 0 || e.sa >= 0 || e.sb >= 0);
     const i0 = a + (za && paso ? 4.6 : 0), i1 = b - (zb && paso ? 4.6 : 0);
     if (im && i1 - i0 > 4) {
-      if (!e.ow) { if (e.c <= 2) { tira(e, i0, i1, .14, .1, AM); tira(e, i0, i1, -.14, .1, AM); } else for (let s = i0; s < i1 - 2; s += 7) tira(e, s, Math.min(s + 3, i1), 0, .11, AM); } else if (e.c <= 2) { tira(e, i0, i1, -e.hw + .28, .1, AM); tira(e, i0, i1, e.hw - .28, .1, BL); }
+      if (!e.ow) { if (e.c <= 2) { tira(e, i0, i1, .14, .1, AM); tira(e, i0, i1, -.14, .1, AM); } else for (let s = i0; s < i1 - 2; s += 7) tira(e, s, Math.min(s + 3, i1), 0, .11, AM); } else if (e.c <= 1) { tira(e, i0, i1, -e.hw + .28, .1, AM); tira(e, i0, i1, e.hw - .28, .1, BL); }
       for (let k = 1; k < ne; k++) { const l = -e.hw + k * ca; if (!e.ow && Math.abs(l) < .3) continue; for (let s = i0 + 1; s < i1 - 1; s += 8) tira(e, s, Math.min(s + 3, i1), l, .1, BL); if (zb || za) tira(e, Math.max(i0, i1 - 12), i1, l, .1, BL); }
     }
     if (paso && L > 16) { const ceb = (s, al) => { const n = E((W - .5) / 1.0); for (let k = 0; k < n; k++) cuadro(e, s, -e.hw + .25 + (k + .5) * (W - .5) / n, 2.7, .5, e.n % 4 === 1 ? AM : BL); }; if (za) { ceb(a + 1.7); if (!e.ow) cuadro(e, a + 3.9, -e.hw / 2, .42, e.hw - .3, BL); } if (zb) { ceb(b - 1.7); cuadro(e, b - 3.9, e.ow ? 0 : e.hw / 2, .42, e.ow ? W - .5 : e.hw - .3, BL); } }

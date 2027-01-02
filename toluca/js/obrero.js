@@ -4,13 +4,15 @@ import { abrirBase, Terreno, leerBloque, inflar, CH, X0, Z0, sobre } from './dat
 import { Malla, M } from './geo.js';
 import { suelo, vialidad, puentes, elev } from './suelo.js';
 import { edificio, UTILES } from './edificios.js';
+import { mirada } from './fachadas.js';
+import { avenidas, cables } from './cableado.js';
 import { libraTorres, barda, objeto, semaforos, BANCAS } from './calle.js';
 import { pintaLetrero } from './rotulos.js';
 import { extrasLugar, arregla } from './lugares.js';
 import { jardines } from './jardines.js';
 import { azar, hash2 } from './mate.js';
 let B, T; const SW = 256, SH = 64; let lz, cx2;
-const GR = new Uint8Array(256); GR[M.baranda] = GR[M.reja] = GR[M.malla] = GR[M.hoja] = 1; GR[M.vial] = 2; for (const k of ['ventana', 'letrero', 'luz', 'vidrio', 'agua', 'vitral', 'reloj', 'trasluz', 'seto', 'mural']) GR[M[k]] = 4; for (let i = 0; i < 16; i++) GR[M.fachada + i] = 4; const NG = 5;
+const GR = new Uint8Array(256); GR[M.baranda] = GR[M.reja] = GR[M.malla] = GR[M.hoja] = GR[M.herreria] = 1; GR[M.vial] = 2; for (const k of ['ventana', 'letrero', 'luz', 'vidrio', 'agua', 'vitral', 'reloj', 'trasluz', 'seto', 'mural']) GR[M[k]] = 4; for (let i = 0; i < 16; i++) GR[M.fachada + i] = 4; const NG = 5;
 
 self.onmessage = async ev => {
   const d = ev.data; try {
@@ -22,7 +24,7 @@ export function usarBase(b, t) { B = b; T = t; }
 
 export function bloque(R, cx, cz, lod) {
   const ox = X0 + cx * CH, oz = Z0 + cz * CH; let lo = 1e9; for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) lo = Math.min(lo, T.y(ox + i * 32, oz + j * 32)); const yb = Math.floor(lo), yS = (x, z) => T.y(ox + x, oz + z) + .15 - yb;
-  BANCAS.length = 0; arregla(R, ox, oz); despeja(R, B, ox, oz); if (lod < 2) libraTorres(R, B, cx, cz, ox, oz); const S = { lod, yb, tr: [] }, m = lod < 2 ? suelo(R, T, cx, cz, yb, lod) : new Malla(4096), niS = m.ni, circ = [], luces = [], cub = [], topes = [], C = { m, T, ox, oz, yb, lod, letreros: [], cub, circ, luces, B, cx, cz, yS, muros: [], muh: [], arb: [], chor: [], cuar: [], R, U: UTILES };
+  BANCAS.length = 0; arregla(R, ox, oz); if (lod < 2) avenidas(R, B, cx, cz); despeja(R, B, ox, oz); if (lod < 2) libraTorres(R, B, cx, cz, ox, oz); const S = { lod, yb, tr: [] }, m = lod < 2 ? suelo(R, T, cx, cz, yb, lod) : new Malla(4096), niS = m.ni, circ = [], luces = [], cub = [], topes = [], C = { m, T, ox, oz, yb, lod, letreros: [], cub, circ, luces, B, cx, cz, yS, muros: [], muh: [], arb: [], chor: [], cuar: [], mufa: [], tel: lod ? null : [], R, U: UTILES }, sup = superficie(R); mirada(R, sup);
   for (const e of R.edif) edificio(e, C);
   extrasLugar(C, R);
   if (lod < 2) { puentes(m, B, T, cx, cz, yb, lod, cub); peatonales(m, B, T, cx, cz, yb, lod, cub, circ); const r = azar(cx * 91 + cz * 7); for (const b of R.bardas) barda(m, b, yS, lod, r); R.obj.forEach((o, i) => objeto(m, o, yS, lod, luces, circ, azar(hash2(Math.round((ox + o[0]) * 8), Math.round((oz + o[1]) * 8))))); jardines(C, R); semaforos(m, B, T, cx, cz, yb, ox, oz, circ, lod); }
@@ -36,15 +38,10 @@ export function bloque(R, cx, cz, lod) {
     const na = R.arb.length / 4, A = new Float32Array((na + C.arb.length / 5) * 6); for (let i = 0, k = 0; i < R.arb.length; i += 4) { const x = R.arb[i], z = R.arb[i + 1], h = hash2(Math.round((ox + x) * 4), Math.round((oz + z) * 4)); A[k++] = ox + x; A[k++] = T.y(ox + x, oz + z) + .1; A[k++] = oz + z; A[k++] = R.arb[i + 2]; A[k++] = R.arb[i + 3]; A[k++] = (h & 1023) / 1023; if (!lod) circ.push(x, z, .16 + R.arb[i + 2] * .012, 1e3); } for (let i = 0, k = na * 6; i < C.arb.length; i += 5) { const q = C.arb; A[k++] = ox + q[i]; A[k++] = yb + q[i + 4]; A[k++] = oz + q[i + 1]; A[k++] = q[i + 2]; A[k++] = q[i + 3]; A[k++] = (hash2(Math.round(q[i] * 9), Math.round(q[i + 1] * 9)) & 1023) / 1023; if (!lod) circ.push(q[i], q[i + 1], .14, 1e3); } S.arb = A; S.tr.push(A.buffer); if (lod < 2) { S.autos = autos(R, cx, cz, ox, oz); S.luces = new Float32Array(luces); S.tr.push(S.autos.buffer, S.luces.buffer); }
   }
   if (!lod) {
-    S.ban = new Float32Array(BANCAS); for (let i = 0; i < S.ban.length; i += 4) { S.ban[i] += ox; S.ban[i + 1] += yb; S.ban[i + 2] += oz; } S.tr.push(S.ban.buffer); S.chor = new Float32Array(C.chor); S.tr.push(S.chor.buffer); S.cuar = C.cuar.map(q => [q[0] + ox, q[1] + yb, q[2] + oz, ...q.slice(3)]); for (const b of R.bardas) { const y = yS((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); C.muh.push(b[0], b[1], b[2], b[3], y - 2, y + b[5]); } S.muh = new Float32Array(C.muh); S.tr.push(S.muh.buffer); S.cab = cables(R, yS); S.topes = new Float32Array(topes); S.cub = new Float32Array(cub); S.circ = new Float32Array(circ); const sg = []; for (const e of R.edif) { if (e.s === 13 || e.s === 14 || e.abierto) continue; const k = e.f.length; for (let i = 0; i < k; i++) { const j = (i + 1) % k; sg.push(e.p[i * 2], e.p[i * 2 + 1], e.p[j * 2], e.p[j * 2 + 1]); } } for (let i = 0; i < C.muros.length; i++) sg.push(C.muros[i]); S.seg = new Float32Array(sg); S.sup = superficie(R); S.tr.push(S.cab.buffer, S.topes.buffer, S.cub.buffer, S.circ.buffer, S.seg.buffer, S.sup.buffer);
+    S.ban = new Float32Array(BANCAS); for (let i = 0; i < S.ban.length; i += 4) { S.ban[i] += ox; S.ban[i + 1] += yb; S.ban[i + 2] += oz; } S.tr.push(S.ban.buffer); S.chor = new Float32Array(C.chor); S.tr.push(S.chor.buffer); S.cuar = C.cuar.map(q => [q[0] + ox, q[1] + yb, q[2] + oz, ...q.slice(3)]); for (const b of R.bardas) { const y = yS((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); C.muh.push(b[0], b[1], b[2], b[3], y - 2, y + b[5]); } S.muh = new Float32Array(C.muh); S.tr.push(S.muh.buffer); S.cab = cables(R, yS, C.mufa); S.topes = new Float32Array(topes); S.cub = new Float32Array(cub); S.circ = new Float32Array(circ); const sg = []; for (const e of R.edif) { if (e.s === 13 || e.s === 14 || e.abierto) continue; const k = e.f.length; for (let i = 0; i < k; i++) { const j = (i + 1) % k; sg.push(e.p[i * 2], e.p[i * 2 + 1], e.p[j * 2], e.p[j * 2 + 1]); } } for (let i = 0; i < C.muros.length; i++) sg.push(C.muros[i]); S.seg = new Float32Array(sg); S.sup = sup; S.tr.push(S.cab.buffer, S.topes.buffer, S.cub.buffer, S.circ.buffer, S.seg.buffer, S.sup.buffer);
     if (C.letreros.length) { const k = C.letreros.length; lz = lz || (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(SW, SH) : null); S.let = C.letreros.map(l => l.k); if (lz) { cx2 = cx2 || lz.getContext('2d', { willReadFrequently: true }); const D = [0, 1, 2, 3, 4].map(i => new Uint8Array((SW >> i) * (SH >> i) * 4 * k)); C.letreros.forEach((l, i) => { const W = SH * Math.max(1, l.w / l.h); cx2.setTransform(SW / W, 0, 0, 1, 0, 0); pintaLetrero(cx2, W, SH, l); let a = cx2.getImageData(0, 0, SW, SH).data, w = SW, h = SH; D[0].set(a, i * SW * SH * 4); for (let n = 1; n < 5; n++) { const w2 = w >> 1, h2 = h >> 1, b = new Uint8Array(w2 * h2 * 4); for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) for (let e = 0; e < 4; e++) { const g = (y * 2 * w + x * 2) * 4 + e; b[(y * w2 + x) * 4 + e] = (a[g] + a[g + 4] + a[g + w * 4] + a[g + w * 4 + 4]) / 4; } D[n].set(b, i * b.length); a = b; w = w2; h = h2; } }); S.letD = D; for (const x of D) S.tr.push(x.buffer); } }
   }
   return S;
-}
-/** cables entre postes como catenarias: [x,y,z, x2,y2,z2, grosor] por tramo */
-function cables(R, yS) {
-  const o = []; for (const [i, dx, dz] of R.cab) { const p = R.obj[i]; if (!p) continue; const x0 = p[0], z0 = p[1], x1 = x0 + dx, z1 = z0 + dz, y0 = yS(x0, z0), y1 = yS(x1, z1), c = Math.cos(p[3]), s = Math.sin(p[3]), L = Math.hypot(dx, dz), f = L * .022; for (const [q, h, k, g] of [[-.95, 8.9, 1, .011], [-.35, 8.9, 1, .011], [.95, 8.9, 1, .011], [.12, 7.2, 1.25, .018], [.1, 6.6, 1.7, .03], [.14, 6.3, 2.1, .022]]) { let a = null; for (let t = 0; t <= 6; t++) { const u = t / 6, v = [x0 + dx * u + c * q, y0 + (y1 - y0) * u + h - 4 * f * k * u * (1 - u), z0 + dz * u + s * q]; if (a) o.push(a[0], a[1], a[2], v[0], v[1], v[2], g); a = v; } } }
-  return new Float32Array(o);
 }
 /** mapa de superficie de 0.5 m: material de suelo por celda, para fisica y sonido */
 function superficie(R) {

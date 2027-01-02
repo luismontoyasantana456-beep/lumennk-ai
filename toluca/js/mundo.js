@@ -3,13 +3,17 @@ import { gl, cap, prog, usar, tex, bufer, pantalla, fbo, VS_PANT } from './gl.js
 import { CUADRO, VS_BLOQUE, FS_BLOQUE, VS_SOMBRA, FS_SOMBRA_REC, GSALIDA } from './sombreado.js';
 import { CH, NX, NZ, X0, Z0, X1, Z1, RAIZ, bajar, abrirBase, Terreno, partirArchivo } from './datos.js';
 import { cajaVisible, lim, hash2 } from './mate.js';
+import { laminaRotulos } from './rotulos.js';
 
 const paso = 20;
 export function crearMundo(R, cal) {
   const W = { bloques: new Map(), cal, pedidos: 0, listos: 0, errores: 0, letras: 0, dib: 0, tri: 0, quietud: 0 }, arch = new Map(), cob = new Uint8Array(NX * NZ), tCob = tex({ f: 'r8', w: NX, h: NZ, lin: false, datos: cob });
   const P = {}; for (const d of [0, 1]) { const df = d ? '#define DISUELVE\n' : ''; for (const [k, n, D] of [['mu', 'muro', 'MURO'], ['su', 'suelo', 'SUELO'], ['es', 'especial', 'ESPECIAL'], ['re', 'recorte', 'RECORTE']]) P[k + d] = prog(n + d, VS_BLOQUE, FS_BLOQUE, { def: df + `#define ${D}\n` }); } P.pi0 = prog('bloque-pintura', VS_BLOQUE, FS_BLOQUE, { def: '#define PINTURA\n' }); P.so = prog('bloque-sombra', VS_SOMBRA, ''); P.sr = prog('bloque-sombra-rec', VS_SOMBRA, FS_SOMBRA_REC);
   // letreros: atlas de 8x32 espacios por capa
-  const NL = cap.movil ? 2 : cal.alta ? 5 : 3, tLe = tex({ f: 'srgb', w: 2048, h: 2048, d: NL, arr: true, mip: 5, aniso: 8 }), libres = []; for (let i = NL * 256 - 1; i > 0; i--) libres.push(i); { const g = new Uint8Array(256 * 64 * 4).fill(150); gl.activeTexture(gl.TEXTURE15); gl.bindTexture(tLe.b, tLe.t); for (let l = 0; l < 5; l++) gl.texSubImage3D(tLe.b, l, 0, 0, 0, 256 >> l, 64 >> l, 1, gl.RGBA, gl.UNSIGNED_BYTE, g.subarray(0, (256 >> l) * (64 >> l) * 4)); }
+  const NL = cap.movil ? 3 : cal.alta ? 6 : 4, tLe = tex({ f: 'srgb', w: 2048, h: 2048, d: NL, arr: true, mip: 5, aniso: 8 }), libres = []; for (let i = NL * 256 - 1; i > 255; i--) libres.push(i); { // capa 0: lamina de rotulos genericos con sus reducciones; las filas 18-21 no llevan fondo y se promedian a mano para conservar el borde
+    const hoja = w => { const c = document.createElement('canvas'); c.width = c.height = w; return c; }; let an = hoja(2048); const x0 = laminaRotulos(an), Y = 1152, H = 256; gl.activeTexture(gl.TEXTURE15); gl.bindTexture(tLe.b, tLe.t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); let a = x0.getImageData(0, Y, 2048, H).data, w = 2048, h = H;
+    for (let n = 0; n < 5; n++) { if (n) { const c = hoja(2048 >> n), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(an, 0, 0, 2048 >> n, 2048 >> n); an = c; const w2 = w >> 1, h2 = h >> 1, b = new Uint8Array(w2 * h2 * 4); for (let j = 0; j < h2; j++) for (let i = 0; i < w2; i++) for (let e = 0; e < 4; e++) { const g = (j * 2 * w + i * 2) * 4 + e; b[(j * w2 + i) * 4 + e] = (a[g] + a[g + 4] + a[g + w * 4] + a[g + w * 4 + 4]) / 4; } a = b; w = w2; h = h2; } gl.texSubImage3D(tLe.b, n, 0, 0, 0, 2048 >> n, 2048 >> n, 1, gl.RGBA, gl.UNSIGNED_BYTE, an); if (n) gl.texSubImage3D(tLe.b, n, 0, Y >> n, 0, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, a); }
+  }
   // cables
   const vC = gl.createVertexArray(); P.ca = prog('cables', CUADRO + `layout(location=0) in vec4 aA; layout(location=1) in vec3 aB; uniform vec3 uO; out vec3 vN; out float vCo; void main(){ vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1); vec3 p=mix(aA.xyz,aB,q.x)+uO,d=normalize(aB-aA.xyz),s=normalize(cross(d,p)+1e-5); float z=dot(p,-vec3(VM[0].z,VM[1].z,VM[2].z)),px=z*ext.x*res.w,g=max(aA.w,px*.8); vCo=aA.w/g; vec3 w=p+s*(q.y*2.-1.)*g; vN=normalize(vec3(0,1,0)+.4*s*(q.y*2.-1.)); gl_Position=VP*vec4(w,1.); }`, CUADRO + GSALIDA + `in vec3 vN; in float vCo; void main(){ if(vCo<.98&&vCo<ignT(gl_FragCoord.xy)) discard; salida(vec3(.028),vN,.7,0.,1.,0.,0.,0); }`);
   // ---- terreno por cuadros

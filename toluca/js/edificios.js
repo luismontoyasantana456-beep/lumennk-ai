@@ -2,107 +2,15 @@
 import { Malla, Marco, M, caja, cilindro, tubo, revolucion, losa, desfase, area, dentro, caja2 } from './geo.js';
 import { azar, hash2, lim } from './mate.js';
 import { lugar } from './lugares.js';
+import { ventana, marcoV, balcon, tejado, toldo, cortina, letrero, ponLetreros, azotea, elige } from './piezas.js';
+import { traza, predio, predioLejos } from './fachadas.js';
 
 const PINT = [[238, 233, 222], [231, 219, 192], [217, 190, 146], [207, 154, 98], [198, 112, 76], [172, 76, 56], [221, 163, 142], [233, 198, 116], [190, 204, 186], [146, 178, 154], [166, 192, 206], [110, 148, 178], [205, 203, 198], [172, 167, 158], [243, 241, 237], [233, 224, 205], [124, 66, 54], [212, 124, 82], [172, 192, 126], [238, 214, 152], [226, 208, 208], [190, 140, 150]];
 const PW = [14, 13, 9, 6, 5, 3, 5, 6, 3, 3, 4, 2, 7, 5, 12, 9, 2, 4, 2, 5, 3, 1], PT = PW.reduce((a, b) => a + b);
 const COLON = [[196, 92, 62], [214, 150, 74], [232, 222, 202], [176, 62, 48], [226, 184, 108], [205, 120, 92], [240, 234, 222], [150, 60, 60], [120, 140, 150], [222, 166, 126]];
 const pinta = r => { let k = r() * PT; for (let i = 0; i < PW.length; i++) if ((k -= PW[i]) < 0) return PINT[i]; return PINT[0]; };
-export const elige = (r, a) => a[Math.floor(r() * a.length)];
+export { elige };
 const osc = (c, k) => c.map(v => Math.round(v * k)), BLANCO = [240, 238, 233], GRIS = [200, 197, 190], CANT = [226, 214, 200];
-const METAL = [[250, 248, 244], [58, 60, 62], [96, 62, 44], [30, 32, 34], [150, 152, 156], [72, 88, 70], [110, 40, 36]];
-
-// ---------- piezas de fachada
-/** ventana: color = (ancho/8, alto/8, tipo) ; tipo: bits 0-2 color de marco, 3 reja, 4-5 division, 6 cortina */
-export function ventana(F, a0, b0, a1, b1, d, tipo, s) { const m = F.m; m.usa(M.ventana, [lim(Math.round((a1 - a0) * 31.875), 1, 255), lim(Math.round((b1 - b0) * 31.875), 1, 255), tipo], s); F.ruv(a0, b0, a1, b1, d, 0, 0, a1 - a0, b1 - b0); }
-function marcoV(F, a0, b0, a1, b1, g, d, mat, c) { const m = F.m; m.usa(mat, c, 0); F.caja(a0 - g, b1, 0, a1 + g, b1 + g, d, true); F.caja(a0 - g, b0 - g * .7, 0, a1 + g, b0, d * 1.5, true); F.caja(a0 - g, b0, 0, a0, b1, d, false); F.caja(a1, b0, 0, a1 + g, b1, d, false); }
-function balcon(F, a0, a1, v, d, c, h = 1) { const m = F.m; m.usa(M.concreto, GRIS, 0); F.caja(a0, v - .14, 0, a1, v, d); m.usa(M.baranda, c, 0); F.ruv(a0, v, a1, v + h, d - .04, 0, 0, a1 - a0, h); F.sale(0); m.cuad(F.vt(a1, v, d - .04, 1, 0, 0, 0, 0, 1), F.vt(a1, v, 0, 1, 0, 0, d, 0, 1), F.vt(a1, v + h, 0, 1, 0, 0, d, h, 1), F.vt(a1, v + h, d - .04, 1, 0, 0, 0, h, 1)); m.cuad(F.vt(a0, v, 0, -1, 0, 0, 0, 0, 1), F.vt(a0, v, d - .04, -1, 0, 0, d, 0, 1), F.vt(a0, v + h, d - .04, -1, 0, 0, d, h, 1), F.vt(a0, v + h, 0, -1, 0, 0, 0, h, 1)); }
-function tejado(F, u0, u1, v, d, h) { const m = F.m; m.usa(M.teja, [255, 250, 245], 0); const l = Math.hypot(d, h), ny = d / l, nd = h / l; m.cuad(F.vt(u0, v, d, 0, ny, nd, u0, 0, 1), F.vt(u1, v, d, 0, ny, nd, u1, 0, 1), F.vt(u1, v + h, 0, 0, ny, nd, u1, l, 1), F.vt(u0, v + h, 0, 0, ny, nd, u0, l, 1)); m.usa(M.madera, [120, 84, 58], 0); F.abajo(u0, u1, v, 0, d, .5); F.r(u0, v - .08, u1, v + .01, d); m.usa(M.teja, [235, 225, 215], 0); m.tri(F.vt(u1, v, d, 1, 0, 0, 0, 0), F.vt(u1, v, 0, 1, 0, 0, d, 0), F.vt(u1, v + h, 0, 1, 0, 0, d, h)); m.tri(F.vt(u0, v, 0, -1, 0, 0, 0, 0), F.vt(u0, v, d, -1, 0, 0, d, 0), F.vt(u0, v + h, 0, -1, 0, 0, 0, h)); }
-function toldo(F, u0, u1, v, d, h, c) { const m = F.m; m.usa(M.liso, c, 200); const l = Math.hypot(d, h), ny = d / l, nd = h / l, q = (s) => { const a = F.vt(u0, v, d, 0, ny * s, nd * s, u0, 0, .95), b = F.vt(u1, v, d, 0, ny * s, nd * s, u1, 0, .95), e = F.vt(u1, v + h, 0, 0, ny * s, nd * s, u1, l, .95), f = F.vt(u0, v + h, 0, 0, ny * s, nd * s, u0, l, .95); s > 0 ? m.cuad(a, b, e, f) : m.cuad(b, a, f, e); }; q(1); q(-1); F.r(u0, v - .22, u1, v, d); }
-/** letrero con texto; lo dibuja obrero.js en un lienzo */
-function letrero(C, F, u, v, w, h, L, prof = .12) { const m = F.m; if (!L.x) { w = Math.min(w, F.L - .1); u = lim(u, w / 2 + .05, F.L - w / 2 - .05); } if (L.c > 40) { C.letreros.push({ n: L.n, c: L.c, w, h, k: m.nv }); m.usa(M.letrero, [255, 255, 255], 254); F.ruv(u - w / 2, v, u + w / 2, v + h, prof, 0, 0, 1, 1); return; } m.usa(M.metal, [70, 72, 74], 0); F.caja(u - w / 2, v, 0, u + w / 2, v + h, prof); C.letreros.push({ n: L.n, c: L.c, w, h, k: m.nv }); m.usa(M.letrero, [255, 255, 255], 255); F.ruv(u - w / 2 + .03, v + .03, u + w / 2 - .03, v + h - .03, prof + .012, 0, 0, 1, 1); }
-
-// ---------- azotea
-function azotea(C, p, H, pre, mat, col, mcol, mmat, k) {
-  const m = C.m, q = desfase(p, .14), n = p.length / 2; m.usa(mat, col, 0); losa(m, [pre > .05 ? q : p], H, true, .9);
-  if (pre > .05) { for (let i = 0; i < n; i++) { const j = (i + 1) % n, F = new Marco(m, q[j * 2], q[j * 2 + 1], q[i * 2], q[i * 2 + 1], H); m.usa(mmat, mcol, 0); F.ao0 = .6; F.r(0, 0, F.L, pre); const y = H + pre; m.usa(M.concreto, [214, 210, 202], 0); m.cuad(m.vert(p[i * 2], y, p[i * 2 + 1], 0, 1, 0, 0, 0), m.vert(p[j * 2], y, p[j * 2 + 1], 0, 1, 0, 1, 0), m.vert(q[j * 2], y, q[j * 2 + 1], 0, 1, 0, 1, .14), m.vert(q[i * 2], y, q[i * 2 + 1], 0, 1, 0, 0, .14)); } }
-  if (!k) return; const r = C.rnd, b = caja2(p), A = Math.abs(area(p)), pon = (fx, fz) => { for (let t = 0; t < 6; t++) { const a = (fx + (r() - .5) * .3) * b.l, c = (fz + (r() - .5) * .3) * b.w, x = b.cx + a * b.ux - c * b.uz, z = b.cz + a * b.uz + c * b.ux; if (dentro(q, x, z)) return [x, z]; } return null; }, yaw = Math.atan2(b.uz, b.ux); let t;
-  if (r() < k.caseta && A > 45 && (t = pon(-.28, -.15))) { const c = r() < .5 ? [M.block, [255, 255, 255]] : [M.aplanado, mcol]; m.usa(c[0], c[1], 0); caja(m, t[0], H, t[1], 2.5, 2.35, 2.6, yaw); m.usa(M.imper, col, 0); }
-  for (let i = 0; i < (A > 160 ? 3 : 1); i++) if (r() < k.tinaco && (t = pon(.25 - i * .3, .22 - i * .2))) { const hb = r() < .4 ? 1.6 : .35; m.usa(M.block, [245, 245, 245], 0); caja(m, t[0], H, t[1], 1.25, hb, 1.25, yaw); m.usa(M.liso, r() < .72 ? [26, 27, 29] : [206, 190, 158], 120); cilindro(m, t[0], H + hb, t[1], .54, .54, 1.02, 12, false); cilindro(m, t[0], H + hb + 1.02, t[1], .54, .2, .24, 12); cilindro(m, t[0], H + hb + 1.26, t[1], .22, .2, .07, 8); }
-  if (r() < .55 * k.tinaco && (t = pon(.1, -.3))) { m.usa(M.liso, r() < .5 ? [236, 236, 232] : [190, 192, 192], 90); const c = Math.cos(yaw) * .55, s = Math.sin(yaw) * .55; tubo(m, [t[0] - c, H + .45, t[1] - s], [t[0] + c, H + .45, t[1] + s], .28, 10); for (const g of [-1, 1]) cilindro(m, t[0] + c * g * .6, H, t[1] + s * g * .6, .05, .05, .25, 4, false); }
-  if (r() < .5 && (t = pon(-.1, .3))) { m.usa(M.metal, [150, 150, 150], 0); const h = 1.6 + 2 * r(); tubo(m, [t[0], H, t[1]], [t[0], H + h, t[1]], .022, 4); for (let i = 0; i < 4; i++) tubo(m, [t[0] - .4 + i * .05, H + h - .1 - i * .16, t[1]], [t[0] + .4 - i * .05, H + h - .1 - i * .16, t[1]], .012, 3); }
-  if (r() < k.varilla) for (let i = 0; i < n; i++) if (r() < .7) { m.usa(M.corteza, [150, 86, 56], 0); const x = q[i * 2] * .97 + b.cx * .03, z = q[i * 2 + 1] * .97 + b.cz * .03, h = .6 + .7 * r(); m.usa(M.concreto, GRIS, 0); caja(m, x, H, z, .24, pre + .25, .24, yaw); m.usa(M.corteza, [170, 92, 58], 0); for (const a of [-.07, .07]) for (const c of [-.07, .07]) tubo(m, [x + a, H + pre + .2, z + c], [x + a * 1.6, H + pre + .25 + h, z + c * 1.6], .011, 3); }
-}
-
-// ---------- tipos de celda de planta baja
-function cortina(F, u0, u1, v1, c, s, abierta) { const m = F.m; if (abierta) { ventana(F, u0, 0, u1, v1 - .35, -.5, 128 + 1, s); m.usa(M.metal, [120, 122, 124], 0); F.r(u0, v1 - .35, u1, v1, -.12); F.abajo(u0, u1, v1 - .35, -.5, -.12, .4); } else { m.usa(M.cortina, c, s); F.ruv(u0, 0, u1, v1, -.12, 0, 0, u1 - u0, v1); } }
-function plantaCasa(F, K, r, e, ed, C) {
-  const m = F.m, W = F.L, h = K.hp, n = Math.max(1, Math.round(W / 3.1)), bw = W / n; const mu = () => m.usa(K.mat, K.c1, K.s), co = elige(r, METAL); const plan = []; let z = W > 5.2 ? (r() < .78 ? 1 : 0) : r() < .25 ? 1 : 0;
-  for (let i = 0; i < n; i++) plan.push('v'); if (z) { const k = r() < .5 ? 0 : n - 1; plan[k] = 'z'; if (n > 2 && r() < .35) plan[k ? k - 1 : 1] = 'z'; } const lib = plan.map((q, i) => q === 'v' ? i : -1).filter(i => i >= 0); if (lib.length) plan[lib[Math.floor(r() * lib.length)]] = 'p'; if (K.tienda && lib.length) plan[lib[0]] = 'c';
-  for (let i = 0; i < n; i++) {
-    const u0 = i * bw, u1 = u0 + bw, t = plan[i]; mu();
-    if (t === 'z') { const a = lim(bw - .5, 1.6, 3.4) / 2, c = (u0 + u1) / 2, b = Math.min(h - .35, 2.45); F.hueco(u0, 0, u1, h, c - a, 0, c + a, b, .18); m.usa(M.porton, co, hash2(i, K.s) & 255); F.ruv(c - a, 0, c + a, b, -.14, 0, 0, a * 2, b); }
-    else if (t === 'p') { if (bw > 2.5) { const d = u0 + .35, x = d + 1.25, y = u1 - .35; F.hueco(u0, 0, x - .1, h, d, 0, d + .95, 2.15, .16); m.usa(M.porton, co, 130 + (K.s & 63)); F.ruv(d, 0, d + .95, 2.15, -.13, 0, 0, .95, 2.15); mu(); if (y - x > .7) { F.hueco(x - .1, 0, u1, h, x, 1, y, 2.15, .14); ventana(F, x, 1, y, 2.15, -.1, K.tv | 8, K.s + i); } else F.muro(x - .1, 0, u1, h); } else { const c = (u0 + u1) / 2; F.hueco(u0, 0, u1, h, c - .47, 0, c + .47, 2.15, .16); m.usa(M.porton, co, 130 + (K.s & 63)); F.ruv(c - .47, 0, c + .47, 2.15, -.13, 0, 0, .95, 2.15); } }
-    else if (t === 'c') { const c = (u0 + u1) / 2, a = Math.min(bw - .4, 2.8) / 2; F.hueco(u0, 0, u1, h, c - a, 0, c + a, 2.4, .2); cortina(F, c - a, c + a, 2.4, elige(r, [[196, 198, 200], [236, 234, 230], [70, 96, 140], [150, 60, 50]]), K.s + i, r() < .45); }
-    else { const a = lim(bw * .46, .7, 1.7) / 2, c = (u0 + u1) / 2; F.hueco(u0, 0, u1, h, c - a, .95, c + a, 2.15, .14); ventana(F, c - a, .95, c + a, 2.15, -.1, K.tv | (r() < .8 ? 8 : 0), K.s + i * 7); if (K.marcos) marcoV(F, c - a, .95, c + a, 2.15, .12, .04, K.mm, K.c2); }
-  }
-  if (K.dado) { m.usa(K.dm, K.dado, K.s); for (let i = 0; i < n; i++) if (plan[i] === 'v') F.r(i * bw, 0, (i + 1) * bw, .85, .025); }
-  return n;
-}
-function pisosCasa(F, K, r, n0) { // pisos altos
-  const m = F.m, W = F.L, n = Math.max(1, Math.round(W / (K.tv & 32 ? 3.6 : 3.0))), bw = W / n, bal = r() < K.balc ? Math.floor(r() * n) : -1;
-  for (let f = 1; f < K.pisos; f++) { const v0 = K.hp + (f - 1) * K.hu; for (let i = 0; i < n; i++) {
-    const u0 = i * bw, u1 = u0 + bw, c = (u0 + u1) / 2; m.usa(f >= K.obra ? M.block : K.mat, f >= K.obra ? [255, 255, 255] : K.c1, K.s);
-    if (i === bal && bw > 2) { const a = .85; F.hueco(u0, v0, u1, v0 + K.hu, c - a, v0 + .05, c + a, v0 + 2.2, .16); ventana(F, c - a, v0 + .05, c + a, v0 + 2.2, -.12, K.tv & 7 | 16 | 64, K.s + i + f * 9); balcon(F, c - a - .3, c + a + .3, v0 + .05, .75, elige(r, METAL)); continue; }
-    const a = lim(bw * K.av, .5, 2.2) / 2, b0 = v0 + K.sill, b1 = v0 + K.dint; F.hueco(u0, v0, u1, v0 + K.hu, c - a, b0, c + a, b1, .13); ventana(F, c - a, b0, c + a, b1, -.09, K.tv | (r() < K.rejas ? 8 : 0) | (r() < .7 ? 64 : 0), K.s + i * 5 + f * 31); if (K.marcos) marcoV(F, c - a, b0, c + a, b1, .12, .04, K.mm, K.c2); else { m.usa(M.concreto, K.c2, 0); F.caja(c - a - .06, b0 - .07, 0, c + a + .06, b0, .07); }
-  } }
-}
-/** reparte letreros del lado ed a la altura v */
-function ponLetreros(C, F, e, ed, v, h, d = 0) { const l = e.let.filter(q => q.ed === ed); if (!l.length) return false; const G = d ? F.sale(d) : F, mx = Math.min(4.3, F.L / l.length - .15); for (const q of l) letrero(C, G, q.t * F.L, v, lim(.9 + q.n.length * .24, 1.6, mx), h, q); return true; }
-
-function casa(C, e, B) {
-  const r = C.rnd, m = C.m, s9 = e.s === 9, obra = e.s === 0 && r() < .2, com = e.s === 1;
-  const c1 = s9 ? elige(r, [BLANCO, BLANCO, [238, 230, 214], [226, 212, 186], [214, 196, 166], [205, 203, 198], [222, 178, 130], [240, 226, 190]]) : pinta(r);
-  const K = { pisos: e.pisos, hp: com ? 3.2 : 2.95, hu: 2.75, c1, c2: r() < .6 ? BLANCO : osc(c1, .68), mat: obra && e.pisos === 1 ? M.block : r() < .07 ? M.tabique : M.aplanado, s: B.sem & 255, tv: elige(r, [0, 0, 1, 1, 2, 3]) | (r() < .3 ? 32 : 16), av: .36 + .3 * r(), sill: .9 + .15 * r(), dint: 2.1 + .2 * r(), rejas: s9 ? .25 : .5, balc: s9 ? .4 : .28, marcos: r() < (s9 ? .3 : .38), mm: r() < .3 ? M.sillar : M.aplanado, tienda: com, obra: obra ? Math.max(1, e.pisos - 1) : 99, dado: r() < (s9 ? .2 : .42) ? (r() < .35 ? [255, 255, 255] : osc(c1, .55)) : null, dm: M.aplanado };
-  if (K.mat !== M.aplanado) K.c1 = [255, 255, 255]; if (K.dado && K.dado[0] === 255) K.dm = M.sillar; const pre = obra ? .1 : s9 ? .5 + .5 * r() : .3 + .8 * r(), vol = e.pisos > 1 && r() < (s9 ? .3 : .42) && e.cls < 9 ? .45 + .45 * r() : 0, teja = !obra && r() < (s9 ? .34 : .24), H = K.hp + (e.pisos - 1) * K.hu, lat = r(), ml = lat < .5 ? M.block : lat < .8 ? M.aplanado : M.concreto, cl = lat < .5 ? [255, 255, 255] : lat < .8 ? c1 : GRIS;
-  for (let i = 0; i < B.n; i++) {
-    const F = B.F(i); if (F.L < .05) continue; const f = e.f[i];
-    if (f === 1 && F.L > 2.4) {
-      plantaCasa(F, K, r, e, i, C); const G = vol ? F.sale(vol) : F; if (B.base > .02) { m.usa(M.concreto, GRIS, 0); F.r(0, -B.base, F.L, 0, 0, .5); }
-      if (e.pisos > 1) { pisosCasa(G, K, r); if (vol) { m.usa(e.pisos > K.obra ? M.block : K.mat, K.c1, K.s); F.lado(0, K.hp, H + pre, 0, vol, -1, .95); F.lado(F.L, K.hp, H + pre, 0, vol, 1, .95); m.usa(M.concreto, c1, 0); F.abajo(0, F.L, K.hp, 0, vol, .5); m.usa(M.imper, B.cr, 0); F.arriba(0, F.L, H, 0, vol, .9); } }
-      m.usa(obra ? M.block : K.mat, obra ? [255, 255, 255] : K.c1, K.s); G.r(0, H, F.L, H + pre); if (!obra) { m.usa(M.aplanado, K.c2, 0); G.caja(-.02, H + pre - .1, 0, F.L + .02, H + pre, .05); } if (vol) { m.usa(M.aplanado, K.c1, 0); const I = new Marco(m, ...[G.P(F.L, 0), G.P(0, 0)].flatMap(q => [q[0], q[2]]), B.y0); I.r(0, H, F.L, H + pre, -.14); m.usa(M.concreto, GRIS, 0); G.arriba(0, F.L, H + pre, -.14, 0); }
-      if (teja) tejado(G, -.05, F.L + .05, r() < .5 || e.pisos < 2 ? H + pre - .5 : K.hp - .1, .55, .42); ponLetreros(C, F, e, i, Math.min(K.hp - .72, 2.5), .68, 0);
-    } else if (f === 2 && e.pisos < 4) { m.usa(ml, cl, K.s); F.muro(0, -B.base, F.L, K.hp); if (e.pisos > 1) { const KK = { ...K, mat: ml, c1: cl, marcos: false, balc: 0, rejas: .15, obra: 99, av: .32 }; pisosCasa(F, KK, r); } m.usa(ml, cl, K.s); F.r(0, H, F.L, H + pre); }
-    else { m.usa(ml, cl, K.s); F.muro(0, -B.base, F.L, H + pre); }
-  }
-  azotea(C, B.p, B.y0 + H, pre, M.imper, B.cr, ml === M.aplanado ? c1 : cl, ml, { caseta: e.pisos > 1 ? .34 : .2, tinaco: .8, varilla: s9 ? 0 : e.s === 0 ? .3 : .12 });
-}
-
-function comercio(C, e, B) { // locales de avenida
-  const r = C.rnd, m = C.m, c1 = pinta(r), hp = 3.7, hu = 2.9, H = hp + (e.pisos - 1) * hu, pre = .5 + .7 * r(), lat = r() < .6 ? [M.block, [255, 255, 255]] : [M.aplanado, c1], tv = elige(r, [0, 1, 3]) | 16, fran = r() < .5, K = { pisos: e.pisos, hp, hu, c1, c2: r() < .5 ? BLANCO : osc(c1, .6), mat: M.aplanado, s: B.sem & 255, tv, av: .55 + .3 * r(), sill: .8, dint: 2.35, rejas: .12, balc: .12, marcos: r() < .2, mm: M.aplanado, obra: 99 }, cz = elige(r, [[200, 202, 204], [238, 236, 232], [66, 92, 138], [148, 58, 48], [60, 60, 62], [214, 170, 70]]);
-  for (let i = 0; i < B.n; i++) {
-    const F = B.F(i); if (e.f[i] !== 1 || F.L < 2.4) { m.usa(lat[0], lat[1], K.s); F.muro(0, -B.base, F.L, H + pre); continue; }
-    if (B.base > .02) { m.usa(M.concreto, GRIS, 0); F.r(0, -B.base, F.L, 0, 0, .5); } const n = Math.max(1, Math.round(F.L / 3.4)), bw = F.L / n;
-    for (let j = 0; j < n; j++) { const u0 = j * bw, a = .22; m.usa(r() < .2 ? M.azulejo : M.aplanado, c1, K.s); F.hueco(u0, 0, u0 + bw, hp, u0 + a, 0, u0 + bw - a, 2.65, .22); cortina(F, u0 + a, u0 + bw - a, 2.65, r() < .7 ? cz : [200, 202, 204], K.s + j * 13, r() < .62); }
-    if (e.pisos > 1) { if (fran) { for (let f = 1; f < e.pisos; f++) { const v = hp + (f - 1) * hu; m.usa(M.aplanado, c1, K.s); F.r(0, v, F.L, v + .95); F.r(0, v + 2.35, F.L, v + hu); ventana(F, .0, v + .95, F.L, v + 2.35, -.05, tv & 7 | 32 | 64, K.s + f); } } else pisosCasa(F, K, r); }
-    m.usa(M.aplanado, c1, K.s); F.r(0, H, F.L, H + pre); m.usa(M.aplanado, K.c2, 0); F.caja(-.02, H + pre - .16, 0, F.L + .02, H + pre, .08); if (!ponLetreros(C, F, e, i, 2.72, .85) && r() < .4) { m.usa(M.liso, elige(r, [[206, 40, 38], [242, 200, 40], [30, 80, 160], [240, 240, 240], [20, 120, 80]]), 90); F.caja(F.L * .1, 2.75, 0, F.L * .9, 3.45, .1); } if (r() < .22) toldo(F, F.L * .05, F.L * .95, 2.35, 1.1, .5, elige(r, [[190, 40, 40], [30, 90, 60], [40, 70, 130], [230, 226, 214]]));
-  }
-  azotea(C, B.p, B.y0 + H, pre, M.imper, B.cr, lat[1], lat[0], { caseta: .3, tinaco: .7, varilla: .1 });
-}
-
-function colonial(C, e, B) {
-  const r = C.rnd, m = C.m, c1 = elige(r, COLON), ph = 4.15, pisos = Math.min(e.pisos, 3), H = ph * pisos, pre = .55, mad = elige(r, [[120, 74, 48], [92, 58, 40], [70, 52, 42], [60, 84, 70]]), tv = 2 | 32, s = B.sem & 255;
-  for (let i = 0; i < B.n; i++) {
-    const F = B.F(i); if (e.f[i] !== 1 || F.L < 2.4) { m.usa(M.aplanado, e.f[i] ? c1 : [214, 206, 192], s); F.muro(0, -B.base, F.L, H + pre); continue; }
-    if (B.base > .02) { m.usa(M.sillar, [255, 255, 255], 0); F.r(0, -B.base, F.L, 0, 0, .5); } const n = Math.max(1, Math.round(F.L / 3.1)), bw = F.L / n, puerta = Math.floor(r() * n), loc = e.let.some(q => q.ed === i);
-    for (let f = 0; f < pisos; f++) for (let j = 0; j < n; j++) {
-      const u0 = j * bw, u1 = u0 + bw, c = (u0 + u1) / 2, v0 = f * ph, a = Math.min(.62, bw * .3); m.usa(M.aplanado, c1, s);
-      if (!f && (j === puerta || loc)) { const q = Math.min(bw * .36, 1.05), t = 2.95; F.hueco(u0, 0, u1, ph, c - q, 0, c + q, t, .3); m.usa(M.porton, mad, 200); F.ruv(c - q, 0, c + q, t, -.28, 0, 0, q * 2, t); marcoV(F, c - q, 0, c + q, t, .2, .06, M.sillar, [255, 252, 246]); }
-      else { const b0 = v0 + (f ? .12 : .95), b1 = v0 + 3.05; F.hueco(u0, v0, u1, v0 + ph, c - a, b0, c + a, b1, .26); ventana(F, c - a, b0, c + a, b1, -.24, tv | (f ? 64 : 8), s + j + f * 7); marcoV(F, c - a, b0, c + a, b1, .17, .06, M.sillar, [255, 252, 246]); if (f) balcon(F, c - a - .28, c + a + .28, b0, .5, [34, 36, 38], .95); }
-    }
-    m.usa(M.sillar, [250, 244, 236], 0); for (let j = 0; j < n; j++) if (!(j === puerta || loc)) F.caja(j * bw, 0, 0, (j + 1) * bw, .8, .05, false); for (let f = 1; f <= pisos; f++) F.caja(-.02, f * ph - .12, 0, F.L + .02, f * ph + .1, f === pisos ? .22 : .09); m.usa(M.aplanado, c1, s); F.r(0, H, F.L, H + pre); m.usa(M.sillar, [250, 244, 236], 0); F.caja(-.02, H + pre - .14, 0, F.L + .02, H + pre, .12); ponLetreros(C, F, e, i, 3.3, .6);
-  }
-  azotea(C, B.p, B.y0 + H, pre, M.imper, B.cr, [214, 206, 192], M.aplanado, { caseta: .3, tinaco: .5, varilla: 0 });
-}
 
 function mixto(C, e, B, todos) { // edificios de varios pisos del centro, oficinas y gobierno
   const r = C.rnd, m = C.m, hp = 4, hu = 3.1, n = e.pisos, H = hp + (n - 1) * hu, pre = .9, t = e.s === 11 || e.s === 19 ? 1 : Math.floor(r() * 4), c1 = t === 1 ? [232, 226, 214] : pinta(r), s = B.sem & 255, sp = t === 0 ? [M.aplanado, c1] : t === 2 ? [M.tabique, [255, 255, 255]] : t === 3 ? [M.azulejo, pinta(r)] : [M.aparente, [250, 246, 238]], tv = elige(r, [0, 1, 4 - 1]) | 32;
@@ -190,8 +98,9 @@ export function edificio(e, C) {
   if (fr >= 0) { const j = (fr + 1) % n; y0 = Math.max(yS(p[fr * 2], p[fr * 2 + 1]), yS(p[j * 2], p[j * 2 + 1])); } else { let q = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n, l = Math.hypot(p[j * 2] - p[i * 2], p[j * 2 + 1] - p[i * 2 + 1]); if (l > q) { q = l; fr = i; } } }
   const B = { p, n, y0, base: Math.max(.02, y0 - lo + .1), sem, frente: fr, cr: C.rnd() < .5 ? AZ[sem % 3] : AZ[3 + sem % 5], F: i => { const j = (i + 1) % n; return new Marco(C.m, p[i * 2], p[i * 2 + 1], p[j * 2], p[j * 2 + 1], y0); }, L: i => { const j = (i + 1) % n; return Math.hypot(p[j * 2] - p[i * 2], p[j * 2 + 1] - p[i * 2 + 1]); } };
   const s = e.s; if (s > 15 && lugar(e, C, B, UTILES)) return;
+  if (s < 5 || s === 9) { const A = traza(e, sem, C.ox + p[0], C.oz + p[1]); return C.lod ? predioLejos(C, e, B, A, C.lod) : predio(C, e, B, A); }
   if (C.lod > 0 && s !== 10 && s !== 13 && s !== 14) return lejano(C, e, B, C.lod); if (C.lod > 1) return lejano(C, e, B, 2);
-  if (s === 0 || s === 1 || s === 9) casa(C, e, B); else if (s === 2) comercio(C, e, B); else if (s === 3) colonial(C, e, B); else if (s === 4) mixto(C, e, B, false); else if (s === 11) mixto(C, e, B, true); else if (s === 5 || s === 6) torre(C, e, B); else if (s === 7) nave(C, e, B); else if (s === 8) escuela(C, e, B); else if (s === 10) iglesia(C, e, B); else if (s === 12) tienda(C, e, B); else if (s === 13) techumbre(C, e, B, false); else if (s === 14) techumbre(C, e, B, true); else mixto(C, e, B, true);
+  if (s === 11) mixto(C, e, B, true); else if (s === 5 || s === 6) torre(C, e, B); else if (s === 7) nave(C, e, B); else if (s === 8) escuela(C, e, B); else if (s === 10) iglesia(C, e, B); else if (s === 12) tienda(C, e, B); else if (s === 13) techumbre(C, e, B, false); else if (s === 14) techumbre(C, e, B, true); else mixto(C, e, B, true);
 }
 /** herramientas de fachada que comparten los lugares emblematicos */
 export const UTILES = { escuela, mixto, tienda, azotea, ventana, letrero, campanario, cupula, marcoV, balcon, tejado, toldo, cortina };

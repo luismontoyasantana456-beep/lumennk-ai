@@ -15,8 +15,8 @@ export function avenidas(R, B, cx, cz) {
 }
 const LINEA = [[-.95, 8.9, 1, .011], [-.35, 8.9, 1, .011], [.95, 8.9, 1, .011], [.12, 7.2, 1.25, .018], [.1, 6.6, 1.7, .03], [.14, 6.3, 2.1, .022], [.13, 6.05, 1.5, .016], [.1, 5.8, 2.4, .034], [.16, 5.62, 1.9, .014]];
 /** catenarias [x,y,z, x2,y2,z2, grosor] por tramo */
-export function cables(R, yS, mufa) {
-  const o = [], tiende = (x0, y0, z0, x1, y1, z1, f, n, g) => { let a = null; for (let t = 0; t <= n; t++) { const u = t / n, v = [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - 4 * f * u * (1 - u), z0 + (z1 - z0) * u]; if (a) o.push(...a, ...v, g); a = v; } }, ps = R.obj.filter(q => !q[2]);
+export function cables(R, yS, mufa, hilo = []) {
+  const o = hilo.slice(), tiende = (x0, y0, z0, x1, y1, z1, f, n, g) => { let a = null; for (let t = 0; t <= n; t++) { const u = t / n, v = [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u - 4 * f * u * (1 - u), z0 + (z1 - z0) * u]; if (a) o.push(...a, ...v, g); a = v; } }, ps = R.obj.filter(q => !q[2]);
   for (const [x, y, z] of mufa) { let d = 27, p = null; for (const q of ps) { const l = Math.hypot(q[0] - x, q[1] - z); if (l < d) { d = l; p = q; } } if (p && d > 1.5) { tiende(p[0], yS(p[0], p[1]) + 6.75, p[1], x, y, z, .25 + d * .02, 4, .012); if (h1(x * 3.1 + z) < .6) tiende(p[0], yS(p[0], p[1]) + 6, p[1], x + .1, y - .15, z, .4 + d * .03, 4, .008); } }
   for (const [i, dx, dz] of R.cab) { const p = R.obj[i]; if (!p || p[2] === 99) continue; const x0 = p[0], z0 = p[1], y0 = yS(x0, z0), y1 = yS(x0 + dx, z0 + dz), c = Math.cos(p[3]), s = Math.sin(p[3]), L = Math.hypot(dx, dz), f = L * .022; for (let k = 0; k < 9; k++) { const [q, h, e, g] = LINEA[k], v = h1(x0 * 1.7 + z0 * 2.3 + k * 9.1); if (k > 5 && v < .25) continue; tiende(x0 + c * q, y0 + h, z0 + s * q, x0 + dx + c * q, y1 + h, z0 + dz + s * q, f * e * (k > 3 ? .75 + .6 * v : 1), 6, g); } }
   return new Float32Array(o);

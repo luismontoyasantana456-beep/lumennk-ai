@@ -149,6 +149,7 @@ export function predio(C, e, B, A) {
   const r = C.rnd, H = A.hp + (A.n - 1) * A.hu, top = H + A.pre, niv = []; for (let f = 1; f <= A.n; f++) niv.push(A.hp + (f - 1) * A.hu);
   for (let i = 0; i < B.n; i++) { const F = B.F(i), f = e.f[i]; if (F.L < .05) continue; if (f === 1 && F.L > 2.2) frente(C, e, B, A, i, F, H, top, niv); else if (f === 3 && F.L > 2.2) lateral(C, A, F, B, H, top, niv, r); else if (f === 2 && A.n < 5 && F.L > 1.6) trasera(C, A, F, B, H, top, niv, r); else ciega(A, F, B, H, top, niv, e.x ? e.x[i] : 1, r); }
   const ml = matLat(A), viv = A.pb === 'casa' || A.pb === 'mixta'; azotea(C, B.p, B.y0 + H, A.pre, M.imper, B.cr, ml[1], ml[0], { caseta: A.n > 1 ? .32 : .16, tinaco: A.t === 'bloque' ? .9 : .82, varilla: A.t === 'res' || A.t === 'bloque' || A.met ? 0 : A.crudo ? .7 : .2, ropa: viv ? .34 : .05, antena: viv ? .4 : .15, cuarto: viv && !A.cen ? .16 : .06 });
+  if (C.per && viv && A.pre < .55 && A.n < 4 && A.rr[10] < .085) for (let i = 0; i < B.n; i++) if (e.f[i] === 1 && B.L(i) > 3) { const F = B.F(i), a = F.P(F.L * (.3 + .4 * A.rr[11]), H, -.42), b = F.P(F.L * .5, H, 1), c = F.P(F.L * .5, H, 0); C.per.push(a[0], a[1], a[2], Math.atan2(b[0] - c[0], c[2] - b[2])); break; }
 }
 
 // ---------- de lejos
@@ -181,5 +182,5 @@ export function mirada(R, sup) {
       for (const u of [.2, .5, .8]) { const x0 = ax + dx * u, z0 = az + dz * u; let t = .7; for (; t < 13; t += .5) { const X = Math.floor((x0 + nx * t) * 2), Y = Math.floor((z0 + nz * t) * 2); if (X < 0 || Y < 0 || X >= N || Y >= N) { fu++; break; } const q = id[Y * N + X]; if (q && q !== k + 1) { if (t < 1.8) pa++; break; } const s = sup[Y * N + X]; if (!q && (s < 4 || s === 6 || s === 7)) { ca++; di = Math.min(di, t); break; } } }
       e.x[i] = pa > 1 ? 0 : ca > 1 ? 2 : 1; if (ca > 1 && e.s < 20 && L > 2.2) { const cerca = di < (sin ? 4.5 : 2.6); e.f[i] = cerca ? 1 : 3; }
     }
-  });
+  }); return id;
 }

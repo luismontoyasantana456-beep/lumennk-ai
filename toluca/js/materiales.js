@@ -4,7 +4,7 @@ import { gl, prog, tex, fbo, pantalla, mips, borrarTex, borrarFbo, VS_PANT } fro
 // indice, tamano del mosaico en metros, relieve en metros
 export const MAT = {
   asfalto: [0, 4, .0032], adoquin: [1, 2, .02], terraceria: [2, 4, .05], banqueta: [3, 4, .008], pasto: [4, 2, .05], concreto: [5, 4, .004],
-  cantera: [6, 4, .008], andador: [7, 2, .012], aplanado: [8, 4, .0022], block: [9, 1.6, .012], tabique: [10, 1.28, .01], sillar: [11, 2.4, .02],
+  cantera: [6, 4, .008], andador: [7, 2, .012], aplanado: [8, 4, .0012], block: [9, 1.6, .012], tabique: [10, 1.28, .01], sillar: [11, 2.4, .02],
   tezontle: [12, 2, .03], imper: [13, 4, .004], lamina: [14, 2, .03], azulejo: [15, 1.2, .003], teja: [16, 2, .07], madera: [17, 2, .006],
   metal: [18, 2, .001], corteza: [19, 1, .03], grava: [20, 2, .05], marmol: [21, 2.4, .001], seco: [22, 4, .04], aparente: [23, 2.4, .006],
 };

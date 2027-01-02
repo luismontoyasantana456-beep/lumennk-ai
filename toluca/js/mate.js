@@ -1,6 +1,8 @@
 // Matematica minima: matrices 4x4 por columnas, vectores y ruido determinista.
 export const PI = Math.PI, TAU = PI * 2, lim = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mezcla = (a, b, t) => a + (b - a) * t;
 export const suave = (a, b, x) => { x = lim((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+/** avanza de a hacia b sin pasarse de s */
+export const hacia = (a, b, s) => a < b ? Math.min(b, a + s) : Math.max(b, a - s);
 export const acerca = (a, b, k, dt) => b + (a - b) * Math.exp(-k * dt);
 export const angDif = (a, b) => { let d = (b - a) % TAU; if (d > PI) d -= TAU; if (d < -PI) d += TAU; return d; };
 export const m4 = () => { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; };

@@ -116,7 +116,7 @@ void main(){
 #ifdef SUELO
  { vec2 r=mat2(.8,.6,-.6,.8)*uvb*tb.y*.37; vec4 a2=texture(tA,vec3(r,tb.x)); float k=m>=24||m==${M.banqueta}||m==${M.cantera}||m==${M.andador}||m==${M.adoquin}?.0:smoothstep(.3,.7,ma.b)*.75; a=mix(a,a2,k); }
 #endif
- Sup S; S.al=a.rgb*vC.rgb; S.n=N; S.ru=b.z; S.me=m==${M.lamina}?.75:m==${M.metal}?.55:0.; S.ao=vAO*b.a; S.em=0.; S.ax=0.; S.cl=0; mat3 F=marcoTBN(N,vR,uvb); vec3 nt=vec3((b.xy*2.-1.)*tb.z*(piso?.5:m==8||m==5?.22:.62),0.); float h=a.a; bool tex=true; vec3 vc=vC.rgb; float s=vC.a; int si=int(vC.a*255.+.5);
+ Sup S; S.al=a.rgb*vC.rgb; S.n=N; S.ru=b.z; S.me=m==${M.lamina}?.75:m==${M.metal}?.55:0.; S.ao=vAO*b.a; S.em=0.; S.ax=0.; S.cl=0; mat3 F=marcoTBN(N,vR,uvb); vec3 nt=vec3((b.xy*2.-1.)*tb.z*(piso?.5:m==8?.09:m==5?.2:.62),0.); float h=a.a; bool tex=true; vec3 vc=vC.rgb; float s=vC.a; int si=int(vC.a*255.+.5);
  if(m<0){}
 #ifdef SUELO
  else if(m==${M.asfalto}){ float gr=ma.r*smoothstep(.42,.7,MA(uvb/83.,-6.4).b)*.6,pa=ma.g; S.al*=mix(1.,.77,step(.3,pa)*(.5+.5*pa)); S.al*=1.-.5*gr; h-=gr*.5; S.al=mix(S.al,vec3(.2,.185,.16),smoothstep(.55,.85,ma.b)*.3); S.ru=mix(S.ru,.97,gr); }
@@ -131,7 +131,7 @@ void main(){
 #ifdef MURO
  else if(m==${M.aplanado}){ float y=uvb.y; float ch=MA(vec2(uvb.x/2.7+s*3.,uvb.y/46.),-2.4).b; float mu=smoothstep(.9,.0,y)*.5*smoothstep(.25,.75,ma.b+.2)+smoothstep(.56,.85,ch)*.32; S.al=mix(S.al,S.al*vec3(.5,.46,.4),clamp(mu,0.,.75)*step(-.5,y)); float de=smoothstep(.70,.74,ma.b*.72+ma.a*.28+.12*smoothstep(1.2,.0,y))*step(.35,h11(s*9.)); vec3 co=vec3(.40,.375,.335)*(.8+.4*a.g); S.al=mix(S.al,co,de*(1.-float(piso))); S.al*=1.-.28*ma.r*step(.72,h11(s*13.)); h-=de*.4; }
  else if(m==${M.liso}){ S.al=vc*(.93+.1*ma.b); S.ru=max(.12,s); S.me=0.; S.al=mix(S.al,S.al*.7,smoothstep(.55,.8,ma.b)*.3); }
- else if(m==${M.metal}){ S.al=mix(S.al,vc*.72*mix(.86,1.05,ma.b),.72); }
+ else if(m==${M.metal}){ S.al=mix(S.al,vc*.72*mix(.86,1.05,ma.b),.72); if(si>249){ S.al=vc*(.66+.16*ma.b); S.me=.8; S.ru=.30+.14*ma.b; nt*=.1; } }
  else if(m==${M.sillar}){ S.al=min(S.al*1.3,vec3(.82)); }
  else if(m==${M.banqueta}||m==${M.concreto}||m==${M.cantera}){ S.al*=1.-.34*ma.r*(m==${M.cantera}?.4:1.); S.al*=mix(.78,1.06,ma.b); }
  else if(m==${M.block}||m==${M.tabique}||m==${M.aparente}){ float ch=MA(vec2(uvb.x/3.1+s*5.,uvb.y/40.),-2.6).b; S.al*=mix(1.05,.62,smoothstep(.5,.85,ch)); S.al*=mix(.8,1.1,ma.b); S.al=mix(S.al,S.al*vec3(.6,.62,.5),smoothstep(.7,.0,uvb.y)*.6*float(!piso)); }

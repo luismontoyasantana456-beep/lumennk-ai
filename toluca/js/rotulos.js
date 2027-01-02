@@ -30,6 +30,8 @@ export const razonRotulo = k => k < 151 ? [3.2, 4.2, 5.4][k % 3] : k < 173 ? [2.
 const GIRO = '1113333333111333333333333333333111122111222222222200000000000000022222222211101111111111111111111112222222222222221112111111211100111332121333330', GIRC = [1, 3, 2, 0, 1, 2, 1, 2, 1, 2, 3, 2, 1, 2, 1, 2];
 export const giroDe = k => +GIRO[(k - 1) % GIRO.length], giroCat = c => GIRC[c] ?? 1;
 /** elige un rotulo: q = negocio, muro, lona, aviso o espectacular; v de 0 a 1 */
+/** numero en la lamina del rotulo que dice t */
+export const rotuloDe = t => { let i = NEG.findIndex(q => q[0] === t); if (i >= 0) return 1 + i; i = LONAS.findIndex(q => q[0] === t); return i >= 0 ? 173 + i : 1; };
 export const queRotulo = (q, v) => q === 'negocio' ? 1 + Math.floor(v * 150) : q === 'muro' ? 151 + Math.floor(v * 22) : q === 'lona' ? 173 + Math.floor(v * 26) : q === 'aviso' ? 199 + Math.floor(v * 24) : 223 + Math.floor(v * 33);
 const FU = ['"Arial Black", Arial, sans-serif', 'Impact, "Arial Narrow", sans-serif', 'Georgia, serif', 'Verdana, sans-serif', '"Trebuchet MS", sans-serif', '"Brush Script MT", "Comic Sans MS", cursive'];
 function texto(x, t, cx, cy, mx, z, f, gr = 'bold ') { x.font = `${gr}${z}px ${f}`; const w = x.measureText(t).width; if (w > mx) { z *= mx / w; x.font = `${gr}${z}px ${f}`; } return z; }

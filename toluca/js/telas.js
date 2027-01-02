@@ -17,7 +17,7 @@ vec3 punto(vec2 u,float t){ int k=int(i1.w+.5); float h=i0.w,f=i2.w*6.2832,V=cla
 const VS = CUADRO + TELA + `out vec2 vU,vM; out vec3 vN,vR; flat out vec4 vC; flat out int vK; flat out vec2 vW; out vec4 vAc,vAn; void main(){ float t=cam.w; vec3 b=i0.xyz-cam.xyz,p=punto(aU,t),x=punto(aU+vec2(.02,0.),t)-p,y=punto(aU+vec2(0.,.02),t)-p; vN=normalize(cross(y,x)); vR=b+p; vU=aU; vC=i2; vK=int(i1.w+.5); vW=vec2(vK==9?i0.w*1.3:length(i1.xyz),i0.w); vM=aU*vW; gl_Position=VP*vec4(vR,1.); vAc=VPn*vec4(vR,1.); vAn=VPa*vec4(b+punto(aU,t-dcam.w)+dcam.xyz,1.); }`;
 const CORTE = `float ca(vec2 p,vec2 b){ vec2 d=abs(p)-b; return max(d.x,d.y); }
 bool fuera(int k,vec2 u,vec2 w,float f,float px){ float x=abs(u.x-.5)*2.;
- if(k==1){ float y=u.y; if(y<.34) return x>.98-.25*max(0.,y-.16)||(x<.26&&y<.05+.05*(1.-x/.26)); return x>.60+.03*y||x>.93-y*.9+.30; }
+ if(k==1){ float y=u.y; if(x<.24&&y<.05+.05*(1.-x/.24)||x>.97||y<(x-.24)*.13) return true; return x>.60+.03*y&&(y<(x-.5)*.34||y>.35+(x-.6)*.16); }
  if(k==2) return x>.72+.24*u.y||(u.y>.40&&x<.05+.16*(u.y-.4));
  if(k==4) return x>1.-u.y;
  if(k==3){ float n=5.,c=abs(fract(u.x*n)-.5)*2.; if(u.y>.88+.11*sqrt(max(0.,1.-c*c))) return true; if(px>.012) return false; vec2 q=(u-vec2(.5,.47))*vec2(w.x/w.y,1.); float r=length(q),a=atan(q.y,q.x); int d=int(f*3.99); if(length((vec2(fract(u.x*n)-.5,0.)*w.x/n+vec2(0.,(u.y-.90)*w.y)))<.012) return true; if(u.y<.10) return false;
